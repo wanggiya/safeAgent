@@ -7,6 +7,7 @@ java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaV
 dependencies {
     implementation(project(":core"))
     implementation(libs.coroutines)
+    implementation(libs.serialization)
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testRuntimeOnly(libs.junit.launcher)

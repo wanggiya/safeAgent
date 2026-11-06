@@ -3,7 +3,7 @@ package dev.phonedefender.core
 import kotlinx.serialization.Serializable
 import java.net.InetAddress
 
-enum class Mode { SIMULATION, LIVE }
+@Serializable enum class Mode { SIMULATION, LIVE }
 @Serializable enum class Transport { TCP, UDP }
 
 /** Literal addresses only; DNS resolution is never performed for hostnames. */
@@ -26,7 +26,8 @@ data class Destination(val ip: String, val port: Int, val transport: Transport) 
     }
 }
 
-enum class EvidenceKind { METADATA, ENABLED_RULE_MATCH, ENDPOINT_ARRIVAL, REQUEST_ATTEMPT }
+@Serializable enum class EvidenceKind { METADATA, ENABLED_RULE_MATCH, ENDPOINT_ARRIVAL, REQUEST_ATTEMPT }
+@Serializable
 data class Observation(
     val id: String,
     val incidentId: String,
@@ -50,6 +51,7 @@ data class Proposal(
     val evidenceIds: List<String>,
     val rationale: String
 )
+@Serializable
 data class Policy(
     val version: String,
     val mode: Mode,
@@ -60,6 +62,7 @@ data class Policy(
     val requireApproval: Boolean = false,
     val enabled: Boolean = true
 )
+@Serializable
 data class Approval(
     val actionDigest: String,
     val policyVersion: String,
@@ -93,23 +96,32 @@ class ValidatedAction internal constructor(
     val mode: Mode,
     val digest: String
 )
-enum class IncidentState {
+@Serializable enum class IncidentState {
     OBSERVED, INVESTIGATING, CHALLENGING, PROPOSING, VALIDATING,
     AWAITING_APPROVAL, EXECUTING, VERIFYING, CLOSED, CLOSED_NO_ACTION,
     REJECTED, INCONCLUSIVE, ROLLING_BACK, UNRESOLVED
 }
-data class TimelineEvent(val sequence: Int, val state: IncidentState, val detail: String)
-data class ActionReceipt(val actionId: String, val ruleId: String, val mode: Mode)
-enum class Outcome { SUPPORTED, FAILED, INCONCLUSIVE }
+@Serializable data class TimelineEvent(val sequence: Int, val state: IncidentState, val detail: String)
+@Serializable data class ActionReceipt(val actionId: String, val ruleId: String, val mode: Mode)
+@Serializable enum class Outcome { SUPPORTED, FAILED, INCONCLUSIVE }
+@Serializable
 data class Verification(val outcome: Outcome, val mode: Mode, val evidenceIds: List<String>)
 
 interface Clock { fun nowMillis(): Long }
 interface Enforcer {
     suspend fun apply(action: ValidatedAction): ActionReceipt
     suspend fun removeOwnedRule(ruleId: String)
+    /** UNKNOWN must never be interpreted as not applied. Receipts survive rule removal. */
+    suspend fun inspect(actionId: String): EnforcementStatus = EnforcementStatus.Unknown
+}
+sealed interface EnforcementStatus {
+    data object Unknown : EnforcementStatus
+    data object NotApplied : EnforcementStatus
+    data class Applied(val receipt: ActionReceipt, val digest: String, val active: Boolean) : EnforcementStatus
 }
 interface Verifier { suspend fun check(receipt: ActionReceipt): Verification }
 enum class Role { INVESTIGATOR, CHALLENGER, PLANNER }
+@Serializable
 data class InvestigationContext(
     val incidentId: String,
     val observations: List<Observation>,

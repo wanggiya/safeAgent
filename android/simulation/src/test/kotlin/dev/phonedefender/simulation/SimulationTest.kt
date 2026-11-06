@@ -166,4 +166,21 @@ class SimulationTest {
         assertEquals(IncidentState.CLOSED_NO_ACTION, runner(model).run(context, policy).state)
         assertEquals(Role.entries.toList(), calls)
     }
+
+    @Test fun recoveryTimeoutAndCancellationKeepDurableIntent() = runTest {
+        val store = MemoryWorkflowStore()
+        Investigation(clock, PolicyEngine(), FakeModelProvider(proposal), enforcer, successVerifier,
+            store = store, epoch = "first").run(context, policy)
+        val hanging = object : Enforcer by enforcer {
+            override suspend fun inspect(actionId: String): EnforcementStatus = awaitCancellation()
+        }
+        assertEquals(RecoveryReport(0, 1), RecoveryCoordinator(store, hanging, clock, "second").reconcile())
+        assertNotEquals(ActionPhase.RESOLVED, store.snapshot().actions.getValue("p").phase)
+        val cancelled = launch { RecoveryCoordinator(store, hanging, clock, "second").reconcile() }
+        yield()
+        cancelled.cancelAndJoin()
+        assertTrue(cancelled.isCancelled)
+        assertEquals(RecoveryReport(1, 0), RecoveryCoordinator(store, enforcer, clock, "second").reconcile())
+        assertTrue(enforcer.allows(target))
+    }
 }

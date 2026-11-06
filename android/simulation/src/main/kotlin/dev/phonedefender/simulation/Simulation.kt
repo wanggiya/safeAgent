@@ -19,19 +19,29 @@ class SimulatedEnforcer(private val clock: Clock) : Enforcer {
     private data class Rule(val destination: Destination, val expires: Long)
     private val rules = mutableMapOf<String, Rule>()
     private val receipts = mutableMapOf<String, ActionReceipt>()
+    private val digests = mutableMapOf<String, String>()
     var applyCount: Int = 0
         private set
     override suspend fun apply(action: ValidatedAction): ActionReceipt {
         require(action.mode == Mode.SIMULATION)
+        require(digests[action.proposal.id] == null || digests[action.proposal.id] == action.digest) {
+            "Action ID reused with changed payload"
+        }
         return receipts.getOrPut(action.proposal.id) {
             require(clock.nowMillis() < action.proposal.expiresAtMillis) { "Expired action" }
             applyCount++
+            digests[action.proposal.id] = action.digest
             val id = "rule-" + action.proposal.id
             rules[id] = Rule(action.proposal.destination, clock.nowMillis() + action.proposal.ttlSeconds * 1000L)
             ActionReceipt(action.proposal.id, id, Mode.SIMULATION)
         }
     }
     override suspend fun removeOwnedRule(ruleId: String) { rules.remove(ruleId) }
+    override suspend fun inspect(actionId: String): EnforcementStatus {
+        rules.entries.removeAll { it.value.expires <= clock.nowMillis() }
+        val receipt = receipts[actionId] ?: return EnforcementStatus.NotApplied
+        return EnforcementStatus.Applied(receipt, digests.getValue(actionId), receipt.ruleId in rules)
+    }
     fun allows(destination: Destination): Boolean {
         rules.entries.removeAll { it.value.expires <= clock.nowMillis() }
         val canonical = destination.canonical() ?: return false

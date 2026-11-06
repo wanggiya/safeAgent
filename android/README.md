@@ -1,6 +1,6 @@
 # Phone Defender implementation
 
-This is the first in-memory implementation slice of DEVELOPMENT_PLAN.md. It provides a tested Kotlin core, an executable simulator, and an Android Compose source skeleton. It does not provide live phone protection.
+This checkpoint implements the durable workflow/recovery slice of DEVELOPMENT_PLAN.md. It provides a Kotlin core, disk-backed JVM validation, an executable simulator, an Android Room adapter, and a Compose source skeleton. It does not provide live phone protection.
 
 ## Run JVM checks and the simulation
 
@@ -10,6 +10,7 @@ Windows PowerShell, from this directory:
 
     .\gradlew.bat :core:test :simulation:test
     .\gradlew.bat :simulation:run
+    .\gradlew.bat :simulation:run --args=--recovery
 
 Linux/macOS:
 
@@ -35,21 +36,20 @@ The UI is intentionally an initial source skeleton: ViewModel/StateFlow integrat
 - app: permanent simulation banner and a timeline rendered from actual simulator results.
 - Tests: rejected actions never reach enforcement; evidence scope; approval binding; timeouts; concurrent duplicate investigation; expiry; rollback; malformed output; prompt-injection metadata; reproducibility.
 
-Investigation runs are serialized within one coordinator. Consumed incident IDs, action IDs and destination cooldowns are in memory. They do not survive process restart and must not be treated as a production authorization ledger. Approval can be evaluated by the policy engine, but the coordinator currently stops at AWAITING_APPROVAL; resumption is pending. There is no durable outbox, background scheduling, persistent evidence store or live adapter.
+Investigation and recovery coordinators share a WorkflowStore. Action intents, role-call budgets, cooldowns, approvals, receipts and append-only timelines can survive coordinator replacement through FileWorkflowStore or RoomWorkflowStore. Approval resumption revalidates current policy and consumes approval with the action. The default demo still uses MemoryWorkflowStore; persistence must be explicitly injected. There is no live VPN adapter or Android background scheduler.
 
-An execution timeout or adapter error after execution begins returns UNRESOLVED. Temporary simulator rules still expire when requests are evaluated. Structured caller cancellation propagates. Recovery of those states, rollback verification and persisted budgets belong to the next workflow slice.
+An execution timeout or adapter error after intent creation returns UNRESOLVED. Storage failures propagate and retain any committed intent. Recovery inspects the enforcer and confirms removal of previous-runtime rules; it never extends or blindly reapplies an old rule. Caller cancellation propagates. See RECOVERY_VALIDATION.md for exact scope, crash tests, local removal evidence, and Android validation gates.
 
 ## Next work
 
-1. Add durable workflow store and action intent/outbox interfaces with crash-window/restart tests.
-2. Implement approval resumption and persist budget/cooldown consumption.
-3. Add rule reconciliation across runtime epochs, conservative restart cleanup and rollback verification.
-4. Add the Room adapter and Android ViewModel, then verify the APK and UI on an emulator/device.
-5. Evaluate live forwarding libraries and owned-endpoint verification separately.
+1. Build and execute the Room instrumentation tests with an Android SDK/device.
+2. Wire one application-scoped store and enforcer into a ViewModel and restore persisted timelines.
+3. Validate real Android process recreation and add explicit retention/compaction.
+4. Evaluate live forwarding libraries and independent endpoint verification.
 
 ## Dependency choices
 
-Pinned versions are in gradle/libs.versions.toml. This baseline uses Kotlin 2.2.20, Gradle 8.13 and optional AGP 8.13.0, with Java 17 bytecode. Versions are deliberate pins, not claims of being the newest releases.
+Pinned library versions are in gradle/libs.versions.toml; AGP is conditionally pinned in the root build.gradle.kts. This baseline uses Kotlin 2.2.20, Gradle 8.13 and optional AGP 8.13.0, with Java 17 bytecode. Versions are deliberate pins, not claims of being the newest releases.
 
 Compatibility references:
 - https://kotlinlang.org/docs/gradle-configure-project.html

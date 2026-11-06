@@ -133,3 +133,7 @@ Room stores incidents, observations, hypotheses, proposals, approvals, actions/o
 Planned commands, to be finalized with the actual build layout: JVM core/simulation tests through the committed wrapper; Android debug assembly and lint; Room instrumented tests on an available emulator/device. Record unavailable toolchains or devices as unverified, not passed. No broad coverage percentage target; prioritize boundary checks and side-effect invariants. Map simulation cases to relevant V01/V03/V08/V09/V11/V13/V15 ideas in VALIDATION_PLAN.md while retaining those live acceptance gates as pending.
 
 Before M2, document forwarding-library license/version/native-build provenance, supported traffic and existing-flow semantics. Use an owned server ledger and allowed controls for live verification. M1 simulator results cannot establish phone-wide filtering, attack detection accuracy, battery cost, live latency or ESP32 security.
+
+## 2026-11-06 recovery checkpoint
+
+The durable workflow/recovery contract, disk-backed JVM adapter, approval resumption and conservative restart cleanup are implemented. The Room adapter and instrumentation sources exist, but Android validation is blocked by a missing SDK configuration and the Compose demo has not yet been wired to Room. See IMPLEMENTATION_STATUS.md and android/RECOVERY_VALIDATION.md for exact gates, commands and scope. Reconciliation confirms local enforcement state only; independent live connectivity remains an M2 acceptance requirement.

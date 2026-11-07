@@ -25,9 +25,9 @@ The Android project is opt-in so JVM checks never configure AGP or require an SD
 
     .\gradlew.bat -PwithAndroid=true :app:assembleDebug :app:lintDebug
 
-Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its three buttons run a successful temporary-block simulation, benign traffic, or a malformed provider response. No APK or emulator result has been verified yet in this workspace.
+Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its test lab offers temporary block, harmless traffic, unsafe response and restart recovery scenarios. No APK or emulator result has been verified yet in this workspace.
 
-The UI is intentionally an initial source skeleton: ViewModel/StateFlow integration, Room persistence, evidence detail navigation and configuration-change recovery remain pending. Scenario state is currently in memory and virtual time advances automatically.
+The phone demo now has scenario selection, results, timeline details and saved history, with an application-scoped Room store and a lifecycle-aware ViewModel. See ../PHONE_DEMO.md for the phone walkthrough. The Compose screen and Room integration still require Android build/device validation. The command-line demo remains in memory unless a persistent adapter is injected.
 
 ## Implemented boundaries
 
@@ -43,7 +43,7 @@ An execution timeout or adapter error after intent creation returns UNRESOLVED. 
 ## Next work
 
 1. Build and execute the Room instrumentation tests with an Android SDK/device.
-2. Wire one application-scoped store and enforcer into a ViewModel and restore persisted timelines.
+2. Validate the new ViewModel/Room-backed phone interface, saved history and configuration changes on Android.
 3. Validate real Android process recreation and add explicit retention/compaction.
 4. Evaluate live forwarding libraries and independent endpoint verification.
 

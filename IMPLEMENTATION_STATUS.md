@@ -1,4 +1,4 @@
-﻿# Implementation status
+# Implementation status
 
 Updated 2026-11-06. The agreed design is in DEVELOPMENT_PLAN.md. Build instructions are in android/README.md and the recovery validation matrix is in android/RECOVERY_VALIDATION.md.
 
@@ -8,14 +8,14 @@ Updated 2026-11-06. The agreed design is in DEVELOPMENT_PLAN.md. Build instructi
 - M1.1-M1.2: typed domain, policy checks and deterministic provider/simulator remain available.
 - M1.3: workflow-store contract, atomic incident/action reservations, persisted model-call counts, action IDs, cooldowns, approval consumption, receipts and append-only timelines implemented. Approval resumption revalidates current policy and evidence. Recovery inspects unfinished actions, confirms removal/expiry, preserves uncertain states, and never replays an old block.
 - M1.4: disk-backed JVM adapter and crash/restart validation implemented. The command-line recovery demo reopens the store and replaces the coordinator while retaining the simulated enforcer ledger.
-- M1.5: Room adapter and two Android database integration tests written. Android compilation/instrumentation and UI integration remain pending. The existing Compose demo still uses a fresh in-memory simulation for each run.
+- M1.5: phone demo interface implemented with four scenario cards, a run button, plain-language results, timeline/details and saved history. An application-scoped Room store/session is connected through a lifecycle-aware ViewModel. Room and Compose instrumentation tests are written; Android build/device validation remains pending.
 - M1.6: run instructions, test matrix, result summary and remaining limitations updated.
 
 M1 remains in progress until Android database/UI and process-recreation gates are validated. Live TODO.md gates are unchanged; no phone-wide protection or ESP32 functionality is claimed.
 
 ## Validation results
 
-All 37 JVM tests passed: 7 policy tests, 12 simulation/workflow tests, and 18 file-backed recovery integration tests. There were zero failures, errors or skipped tests.
+All 41 JVM tests passed: 7 policy tests, 12 simulation/workflow tests, 18 file-backed recovery integration tests and 4 phone-demo session tests. There were zero failures, errors or skipped tests.
 
 From android/:
 
@@ -34,6 +34,8 @@ Attempted:
 
 Fixed the shared Kotlin/Android plugin classloader configuration during this check. The final attempt reached Android storage task dependency resolution and stopped with: SDK location not found. Configure ANDROID_HOME or android/local.properties with sdk.dir.
 
+An additional SDK location was found at D:\Android\android-sdk, containing platforms 31/33 and build tools 32. API 36/build tools 35 installation was attempted and stopped at the unaccepted Google SDK license. A license-acceptance question is pending; no license was accepted automatically. The ignored android/local.properties now points to this SDK.
+
 No Room compilation, instrumentation result, APK launch or actual Android process-death behavior is marked passed. Room schema export and later migration tests must be verified with the SDK. The two instrumentation tests cover database close/reopen and rollback when the audit insert fails after a candidate snapshot update.
 
 ## Persistence scope
@@ -46,7 +48,11 @@ No power-loss, hostile file tampering, multi-process dispatch, retention/compact
 
 ## Next steps
 
-1. Configure Android SDK platform 36 and run Room build/instrumentation tests on an emulator or device.
-2. Wire one application-scoped Room store and enforcer into the Android ViewModel; restore persisted timelines and run recovery before reporting rule state.
+1. Obtain the user SDK-license decision, install API 36/build tools 35, and build the phone APK and Android tests.
+2. Validate the phone interface and Room transactions on a device/emulator; confirm saved history and rotation/process-recreation behavior.
 3. Validate actual Android process recreation; add explicit evidence-retention/compaction behavior.
 4. Evaluate forwarding libraries and establish the live manual-rule/owned-endpoint baseline.
+
+## Phone interface
+
+See PHONE_DEMO.md for the no-terminal tester walkthrough. Four JVM-tested scenarios drive the existing policy/recovery core; they are not prerecorded timelines. A test-completion event is persisted only after its checks finish. Tests cover all scenarios, saved-history restoration, serialized runs and interrupted tests remaining incomplete. The app restores only inactive simulated receipt history after process startup; this is not a live VPN recovery implementation.

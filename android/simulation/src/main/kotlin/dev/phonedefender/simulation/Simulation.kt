@@ -37,6 +37,16 @@ class SimulatedEnforcer(private val clock: Clock) : Enforcer {
         }
     }
     override suspend fun removeOwnedRule(ruleId: String) { rules.remove(ruleId) }
+    /** Phone demo only: process death destroys all synthetic rules; restore inactive receipt history. */
+    fun restoreInactiveReceipts(actions: Collection<ActionIntent>) {
+        require(rules.isEmpty() && receipts.isEmpty())
+        actions.filter { it.mode == Mode.SIMULATION }.forEach { intent ->
+            intent.receipt?.let { receipt ->
+                receipts[receipt.actionId] = receipt
+                digests[receipt.actionId] = intent.digest
+            }
+        }
+    }
     override suspend fun inspect(actionId: String): EnforcementStatus {
         rules.entries.removeAll { it.value.expires <= clock.nowMillis() }
         val receipt = receipts[actionId] ?: return EnforcementStatus.NotApplied

@@ -1,4 +1,4 @@
-﻿# Recovery validation
+# Recovery validation
 
 This checkpoint validates durable JVM workflow state and conservative restart cleanup. It does not establish live VPN behavior, Android process-death behavior, or power-loss durability.
 
@@ -61,6 +61,6 @@ Once an Android SDK platform 36 and compatible device/emulator exist:
 
 Two Room instrumentation tests are included: database close/reopen with preserved budget/timeline, and an audit insert failure that must roll back a previously saved candidate snapshot. They are not considered passed until executed on Android.
 
-The Room adapter is not yet wired into the existing Compose demo. The UI still uses per-run in-memory simulation. Next integration must use one application-scoped store and enforcer, run recovery before reporting rule state, restore timeline data from storage, and then exercise actual process recreation. Do not treat repeated button presses in the current UI as persistent recovery validation.
+The phone demo now wires an application-scoped Room store and PhoneDemoSession through a ViewModel, with saved history and results screens. This integration still needs Android build/instrumentation and actual process-recreation validation. The JVM-tested phone-session behavior alone does not validate Android lifecycle or Room transactions. See ../PHONE_DEMO.md.
 
 Reference for Room 2.8.4: https://developer.android.com/jetpack/androidx/releases/room

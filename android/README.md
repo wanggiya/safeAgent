@@ -25,9 +25,9 @@ The Android project is opt-in so JVM checks never configure AGP or require an SD
 
     .\gradlew.bat -PwithAndroid=true :app:assembleDebug :app:lintDebug
 
-Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its test lab offers temporary block, harmless traffic, unsafe response and restart recovery scenarios. No APK or emulator result has been verified yet in this workspace.
+Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its test lab offers temporary block, harmless traffic, unsafe response and restart recovery scenarios. A signed debug APK and both Android test packages now compile. Android lint passes. No emulator/device execution has been verified; see ../ANDROID_BUILD_REPORT.md.
 
-The phone demo now has scenario selection, results, timeline details and saved history, with an application-scoped Room store and a lifecycle-aware ViewModel. See ../PHONE_DEMO.md for the phone walkthrough. The Compose screen and Room integration still require Android build/device validation. The command-line demo remains in memory unless a persistent adapter is injected.
+The phone demo now has scenario selection, results, timeline details and saved history, with an application-scoped Room store and a lifecycle-aware ViewModel. See ../PHONE_DEMO.md for the phone walkthrough. The Compose screen and Room integration compile successfully; device execution still needs validation. The command-line demo remains in memory unless a persistent adapter is injected.
 
 ## Implemented boundaries
 
@@ -42,7 +42,7 @@ An execution timeout or adapter error after intent creation returns UNRESOLVED. 
 
 ## Next work
 
-1. Build and execute the Room instrumentation tests with an Android SDK/device.
+1. Execute the compiled UI and Room instrumentation tests on a device/emulator.
 2. Validate the new ViewModel/Room-backed phone interface, saved history and configuration changes on Android.
 3. Validate real Android process recreation and add explicit retention/compaction.
 4. Evaluate live forwarding libraries and independent endpoint verification.

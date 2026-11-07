@@ -8,6 +8,12 @@ Phone Defender now has a native Compose demo interface. Testers use the phone UI
 - Results: plain-language outcome, check summary, actual investigation timeline, and optional technical/evidence details.
 - History: saved test results on this phone, available after closing and reopening the app.
 
+## Install on a phone
+
+Use the PhoneDefender-Demo.apk build artifact on an Android 8.0 or newer test phone. Copy the APK to the phone's Downloads folder, open it from the phone's file manager, and allow that file source to install the app if Android prompts. Open Phone Defender Demo after installation. This debug APK is for testing; no account, ESP32, API key or VPN setup is needed.
+
+The packaged artifact is copied to artifacts/PhoneDefender-Demo.apk after a successful build; generated APKs are not committed to Git. Build and device-test results are recorded separately in IMPLEMENTATION_STATUS.md.
+
 ## Guided acceptance walkthrough
 
 After installing and opening Phone Defender Demo:

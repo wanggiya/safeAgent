@@ -137,3 +137,7 @@ Before M2, document forwarding-library license/version/native-build provenance, 
 ## 2026-11-06 recovery checkpoint
 
 The durable workflow/recovery contract, disk-backed JVM adapter, approval resumption and conservative restart cleanup are implemented. The Room adapter and instrumentation sources exist, but Android validation is blocked by a missing SDK configuration and the Compose demo has not yet been wired to Room. See IMPLEMENTATION_STATUS.md and android/RECOVERY_VALIDATION.md for exact gates, commands and scope. Reconciliation confirms local enforcement state only; independent live connectivity remains an M2 acceptance requirement.
+
+## 2026-11-07 Android build checkpoint
+
+The user accepted the SDK license; Android API 36/build tools 35 are installed. The phone demo APK, Room adapter, and UI/Room test APKs compile. Android lint reports zero issues and APK signature verification passes. The installable artifact is artifacts/PhoneDefender-Demo.apk; see ANDROID_BUILD_REPORT.md. Device execution and actual lifecycle/database acceptance gates remain pending because no phone or usable emulator is connected.

@@ -115,7 +115,7 @@ I2 SwiftUI shell + CoreBluetooth link. I3 DNS filter via NetworkExtension. I4 Lo
 ---
 
 ## Git maintenance
-### G2 Publish consolidated main and require owner review — `DOING` (2026-11-13)
+### G2 Publish consolidated main and require owner review — `DONE` (2026-11-13)
 Read: AGENTS.md, docs/PROJECT_STRUCTURE.md, docs/status/IMPLEMENTATION_STATUS.md.
 Scope: publish the already staged consolidation using the configured human identity; retain public
 visibility; keep the owner as the only writer; add CODEOWNERS/contribution policy and enforce owner
@@ -123,6 +123,10 @@ review on main. No history rewrite or force push. The user explicitly authorized
 approved proceeding without WSL; Python tests are not rerun in this card.
 Done when: Windows Kotlin checks and staged checks pass, remote main matches local HEAD, branch
 protection requires code-owner approval and actual collaborator access is verified.
+Verified: consolidation commit f8badca pushed to main; GitHub API confirms that commit, valid CODEOWNERS
+with no errors, only @wanggiya as push/admin collaborator, and enforced code-owner review. The owner
+retains administrator bypass. Windows Kotlin checks passed (8 tasks up-to-date); Python not rerun by
+user agreement. See docs/status/IMPLEMENTATION_STATUS.md for real output and verification details.
 
 ### G1 Prepare Git attribution — `DONE` (2026-11-13)
 Scope: verify existing author/committer identities and co-author trailers; disable Claude Code commit

@@ -26,7 +26,7 @@ Updated 2026-11-13. Plan: ../ROADMAP.md and ../TASKS.md. Core workflow design: .
 - This is a project setting and instruction, not a Git hook enforcing future commit contents. Review
   future commit messages before publishing. Remote GitHub contributor display was not checked.
 
-## 2026-11-13 G2: publish and protect main (in progress)
+## 2026-11-13 G2: publish and protect main (DONE)
 
 - User explicitly authorized commit/push and owner-only editing. The user approved continuing on
   Windows without WSL; Python host tests are NOT RERUN in this card. Earlier reported Python results
@@ -47,7 +47,22 @@ Updated 2026-11-13. Plan: ../ROADMAP.md and ../TASKS.md. Core workflow design: .
 
   Existing test results are 41 tests, zero failures. This was an up-to-date verification, not a forced rerun.
 - VERIFIED remote fetch: local main is three commits ahead and zero behind origin/main before publication.
-  Staged diff checks and author/trailer checks apply before committing. Publication verification follows.
+  Staged diff checks and author/trailer checks passed before committing.
+- VERIFIED publication: commit f8badcab4655852b42a1f25152f864541ef80004 was pushed to GitHub main.
+  Actual output from git push origin main:
+
+      remote: Bypassed rule violations for refs/heads/main:
+      remote: - Changes must be made through a pull request.
+      To https://github.com/wanggiya/safeAgent.git
+         438afb8..f8badca  main -> main
+
+  The bypass is the intentional owner/admin maintenance exception. No force push was used.
+- VERIFIED after push via GitHub API: main SHA matches f8badca; CODEOWNERS contents are `* @wanggiya`;
+  code-owner validation HTTP 200 with errors=[]; branch protection HTTP 200 still requires code-owner
+  review and one approval. Only wanggiya has push/admin access; no invitations or deploy keys.
+- Commit author/committer remain the configured human identity, with no Claude/AI co-author trailer.
+  The completion report is saved as a follow-up documentation commit. No application runtime changes
+  or additional tests are introduced by that report.
 
 ## Current checkpoint (2026-11-07)
 

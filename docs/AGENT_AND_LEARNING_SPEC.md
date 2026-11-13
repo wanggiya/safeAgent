@@ -1,6 +1,8 @@
 # Agent harness, tools, and learning
 
 ## Roles
+Full agent roster (detectors, LLM roles, policy gate, approval companion): ARCHITECTURE.md §4. This section covers the LLM investigation roles.
+
 Investigator: produce competing explanations and needed evidence. Challenger: look for benign alternatives, unsupported claims and missing observations. Response planner: propose a permitted action with verification and rollback. They may share one model sequentially; agreement is not independent evidence.
 
 ## Workflow and limits

@@ -1,6 +1,6 @@
 # Phone Defender implementation
 
-This checkpoint implements the durable workflow/recovery slice of DEVELOPMENT_PLAN.md. It provides a Kotlin core, disk-backed JVM validation, an executable simulator, an Android Room adapter, and a Compose source skeleton. It does not provide live phone protection.
+This checkpoint implements the durable workflow/recovery slice of ../docs/CORE_WORKFLOW_DESIGN.md. It provides a Kotlin core, disk-backed JVM validation, an executable simulator, an Android Room adapter, and a Compose source skeleton. It does not provide live phone protection.
 
 ## Run JVM checks and the simulation
 
@@ -25,9 +25,9 @@ The Android project is opt-in so JVM checks never configure AGP or require an SD
 
     .\gradlew.bat -PwithAndroid=true :app:assembleDebug :app:lintDebug
 
-Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its test lab offers temporary block, harmless traffic, unsafe response and restart recovery scenarios. A signed debug APK and both Android test packages now compile. Android lint passes. No emulator/device execution has been verified; see ../ANDROID_BUILD_REPORT.md.
+Open android/ in Android Studio with the withAndroid project property enabled. Install the debug APK on a suitable emulator or device. The app has no Internet, VPN or USB permissions. Its test lab offers temporary block, harmless traffic, unsafe response and restart recovery scenarios. A signed debug APK and both Android test packages now compile. Android lint passes. No emulator/device execution has been verified; see ../docs/status/ANDROID_BUILD_REPORT.md.
 
-The phone demo now has scenario selection, results, timeline details and saved history, with an application-scoped Room store and a lifecycle-aware ViewModel. See ../PHONE_DEMO.md for the phone walkthrough. The Compose screen and Room integration compile successfully; device execution still needs validation. The command-line demo remains in memory unless a persistent adapter is injected.
+The phone demo now has scenario selection, results, timeline details and saved history, with an application-scoped Room store and a lifecycle-aware ViewModel. See ../docs/status/PHONE_DEMO.md for the phone walkthrough. The Compose screen and Room integration compile successfully; device execution still needs validation. The command-line demo remains in memory unless a persistent adapter is injected.
 
 ## Implemented boundaries
 
@@ -56,4 +56,4 @@ Compatibility references:
 - https://developer.android.com/build/releases/agp-8-13-0-release-notes
 - https://docs.gradle.org/8.13/release-notes.html
 
-SHA256SUMS.txt belongs to the original planning pack. It is not a manifest of generated application sources. The original planning documents have not been edited.
+The original planning pack (with its SHA256SUMS.txt) is preserved unchanged under ../docs/archive/v0-planning-pack/. Project-wide structure, roadmap and agent rules: ../AGENTS.md and ../docs/.

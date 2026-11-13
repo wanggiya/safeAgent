@@ -1,4 +1,23 @@
-# Proposed ESP32 companion protocol
+# ESP32 protocol
+
+Two layers. **§A sensor stream (v1)** is implemented in firmware (untested on hardware). **§B companion
+protocol** is the Phase 5 design for approvals and receipts. Schema: protocol/event.schema.json.
+
+## §A Sensor stream v1 (Phase 1–2)
+- Transport: USB CDC (Android) — newline-delimited JSON, one object per line, UTF-8 (receivers must tolerate
+  invalid bytes: SSIDs are raw). BLE GATT (Phase 5): same objects on a notify characteristic, chunked to MTU
+  with `{"seq":..,"part":i,"last":bool}` framing (to be specified in task F4).
+- Envelope: `v` (=1), `seq` (per-boot counter; gaps = drops), `ts` (sender uptime **ms**), `src`, `type`, `data`.
+- Events: `hello`, `heartbeat`, `ap_seen`, `deauth_rate`, `beacon_rate`, `ble_seen`, `ack`, `error`.
+- Commands phone → ESP32 (one JSON per line, max 256 bytes): `{"cmd":"ping"}`,
+  `{"cmd":"set_channel_mode","mode":"hop"}`, `{"cmd":"set_channel_mode","mode":"fixed","ch":6}`.
+  Unknown commands return `error`. There will never be commands for transmitting frames, shell, or file access.
+- Security status: unauthenticated. Anything on this stream may raise an alert but can never authorize an action.
+- Changing it: edit the schema first, add/adjust fixtures, then firmware + tools/host + android/core in one change.
+
+---
+
+# §B Proposed ESP32 companion protocol (Phase 5)
 
 Status: design outline, not an audited cryptographic protocol. Use reviewed cryptographic libraries and protocol constructions; do not invent a cipher or signature format.
 

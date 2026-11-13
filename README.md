@@ -1,28 +1,47 @@
-# Phone Defender — project document pack
+# safeAgent — ESP32-S3 + phone defensive security assistant
 
-Planning baseline: November 2, 2026. Status: proposed design; no application, firmware, or security effectiveness has been implemented or validated by this pack.
+A **defensive-only** personal cybersecurity assistant: an ESP32-S3 N8R8 board plugged into your phone
+(Android first, iPhone later) plus a multi-agent "brain" on the phone that
 
-## Goal
-Build an installable Android application that observes network activity, applies bounded defensive rules, investigates incidents with model-assisted agents, and records independently checked outcomes. An optional ESP32-S3 companion adds physical approval and accessory-signed evidence receipts.
+- **detects in real time**: nearby Wi-Fi attacks (deauth floods, evil-twin APs, beacon floods), later BLE trackers;
+- **finds loopholes**: risky phone settings and apps (no screen lock, old patch level, USB debugging,
+  sideloaded apps with dangerous permissions, user-added CA certificates, unexpected VPN/proxy);
+- **protects**: DNS/VPN filtering and short, reversible blocks — only after a deterministic policy check,
+  and with your approval (on screen, later by pressing the ESP32's button);
+- **explains** in plain language using a cloud model when online, a local Qwen model when offline, or built-in templates.
 
-## Read in this order
-1. TODO.md — prioritized work, dependencies, deliverables, and completion gates.
-2. ARCHITECTURE.md — components, platform choices, interfaces, and failure behavior.
-3. THREAT_MODEL.md — assets, adversaries, boundaries, and claims we can support.
-4. AGENT_AND_LEARNING_SPEC.md — investigation workflow, tools, and memory lifecycle.
-5. VALIDATION_PLAN.md — test scenarios, independent ground truth, metrics, release gates.
-6. ESP32_PROTOCOL.md — proposed accessory protocol and provisioning requirements.
-7. CODEX_AND_API_CREDITS.md — terminal authentication and billing guidance.
-8. FIRST_CODING_TASK.md — a concrete first task to give Codex.
-9. SOURCES_AND_DECISIONS.md — official references, assumptions, and unresolved choices.
+> Status 2026-11-13: Kotlin policy/investigation core + Android **simulation** demo built (41 JVM tests).
+> ESP32 firmware and phone↔ESP32 link are **untested on hardware**. No live protection yet.
+> See docs/status/IMPLEMENTATION_STATUS.md.
 
-## MVP demonstration
-A test app generates harmless scripted traffic to an owned server. The defender observes it, produces a supported hypothesis, proposes a short-lived destination block, validates the proposal, enforces it, and checks server-side evidence. The incident shows the result and rollback. The accessory can sign a receipt or approve a selected operation.
+## How the pieces fit
+```
+Air (Wi-Fi/BLE) → ESP32-S3 (passive sensor, later trusted button) ─USB-C/BLE→ Phone app
+   Phone app: detectors (rules, always on) → agents (LLM investigate/explain) → policy gate → approval → action
+   Models: cloud API ⇢ local Qwen ⇢ templates
+```
+The ESP32 cannot run Qwen or scan your phone for viruses; it is the radio "eyes" the phone doesn't have.
+Details and honest limits: docs/ARCHITECTURE.md.
 
-## Defaults
-Android: Kotlin/Compose; VpnService plus a reviewed forwarding engine. Harness: explicit Kotlin state machine with Room persistence. Models: one provider first; optional llama.cpp local inference or an authenticated private backend. ESP32: ESP-IDF/TinyUSB. No SD card required.
+## Repo map
+`android/` Kotlin app + core · `firmware/esp32s3/` sensor firmware · `protocol/` message schema + test fixtures ·
+`tools/host/` Python desk tool · `lab/` your own test recordings · `ios/` later · `docs/` everything else.
+Full map: docs/PROJECT_STRUCTURE.md.
 
-Start with software-only enforcement and a deterministic fake model provider. Hardware and live inference follow a working measurement baseline. A two-day event should target a narrow controlled demonstration, not a production defender.
+## Start here
+- Working with AI agents: give them **AGENTS.md** and one card from **docs/TASKS.md**.
+- Timeline: docs/ROADMAP.md. Windows vs WSL: docs/DEV_ENVIRONMENT.md.
 
-## Deliverables and limits
-These are editable Markdown planning documents. The archive includes per-file SHA-256 hashes. It contains no credentials, malware, compiled APK, firmware binary, or production-security certification.
+## Quick checks
+```bash
+# WSL: Python desk tool + shared fixtures
+cd tools/host && python3 -m venv .venv-wsl && .venv-wsl/bin/pip install -e ".[dev]" && .venv-wsl/bin/pytest -q
+.venv-wsl/bin/python -m cyberguard --simulate --no-llm
+```
+```powershell
+# Windows: Kotlin core + simulation tests, Android demo
+cd android; .\gradlew.bat :core:test :simulation:test
+.\gradlew.bat -PwithAndroid=true :app:assembleDebug
+```
+
+Only test against networks and devices you own.

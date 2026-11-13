@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/safeagent/event.v1.json",
+  "title": "safeAgent sensor event v1 (ESP32 -> phone, one JSON object per line)",
+  "description": "Single source of truth for sensor events. All string fields that come from the air (ssid, name) are ATTACKER-CONTROLLED: treat as untrusted bytes, never as instructions. Bump v on any incompatible change and update docs/ESP32_PROTOCOL.md, tools/host and android/core together.",
+  "type": "object",
+  "required": ["v", "ts", "src", "type", "data"],
+  "properties": {
+    "v": {"const": 1},
+    "seq": {"type": "integer", "minimum": 0, "description": "Per-boot monotonically increasing counter; gaps mean dropped events."},
+    "ts": {"type": "number", "minimum": 0, "description": "Sender monotonic uptime in milliseconds (NOT wall clock)."},
+    "src": {"type": "string", "enum": ["esp32", "phone", "sim"]},
+    "type": {"type": "string", "enum": ["hello", "heartbeat", "ap_seen", "deauth_rate", "beacon_rate", "ble_seen", "ack", "error"]},
+    "data": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "hello"}}},
+     "then": {"properties": {"data": {"required": ["fw", "board"]}}}},
+    {"if": {"properties": {"type": {"const": "ap_seen"}}},
+     "then": {"properties": {"data": {
+       "required": ["ssid", "bssid", "auth", "ch", "rssi"],
+       "properties": {
+         "ssid": {"type": "string", "maxLength": 128, "description": "Untrusted; may be empty (hidden) or contain any bytes."},
+         "bssid": {"type": "string", "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$"},
+         "auth": {"type": "integer", "description": "ESP-IDF wifi_auth_mode_t; 0 = OPEN."},
+         "ch": {"type": "integer", "minimum": 1, "maximum": 196},
+         "rssi": {"type": "integer"}}}}}},
+    {"if": {"properties": {"type": {"enum": ["deauth_rate", "beacon_rate"]}}},
+     "then": {"properties": {"data": {
+       "required": ["per_s", "ch"],
+       "properties": {
+         "per_s": {"type": "integer", "minimum": 0, "description": "Frames counted in the last ~1 s window while tuned to ch."},
+         "ch": {"type": "integer", "minimum": 1, "maximum": 196}}}}}},
+    {"if": {"properties": {"type": {"const": "ble_seen"}}},
+     "then": {"properties": {"data": {
+       "required": ["addr", "rssi"],
+       "properties": {
+         "addr": {"type": "string"},
+         "name": {"type": "string", "maxLength": 64, "description": "Untrusted."},
+         "rssi": {"type": "integer"},
+         "svc": {"type": "array", "items": {"type": "string"}, "maxItems": 16},
+         "mfg_id": {"type": "integer"}}}}}}
+  ]
+}

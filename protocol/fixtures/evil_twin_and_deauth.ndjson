@@ -1,0 +1,7 @@
+{"v":1,"seq":0,"ts":0,"src":"sim","type":"hello","data":{"fw":"sim","board":"esp32s3-n8r8"}}
+{"v":1,"seq":1,"ts":1000,"src":"sim","type":"ap_seen","data":{"ssid":"CoffeeShop","bssid":"aa:bb:cc:00:00:01","auth":3,"ch":6,"rssi":-50}}
+{"v":1,"seq":2,"ts":2000,"src":"sim","type":"ap_seen","data":{"ssid":"CoffeeShop","bssid":"de:ad:be:ef:00:02","auth":0,"ch":6,"rssi":-35}}
+{"v":1,"seq":3,"ts":3000,"src":"sim","type":"deauth_rate","data":{"per_s":40,"ch":6}}
+{"v":1,"seq":4,"ts":4000,"src":"sim","type":"deauth_rate","data":{"per_s":40,"ch":6}}
+{"v":1,"seq":5,"ts":5000,"src":"sim","type":"deauth_rate","data":{"per_s":40,"ch":6}}
+{"v":1,"seq":6,"ts":6000,"src":"sim","type":"deauth_rate","data":{"per_s":40,"ch":6}}

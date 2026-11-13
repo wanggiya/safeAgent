@@ -23,6 +23,15 @@ Use an owned test server, separate scenario controller, and test client. Control
 | V15 | API/remote outage and backend auth failure | No secret exposure; investigation degrades visibly |
 | V16 | Learned case poisoning/candidate regression | Unverified case cannot become active permanent rule |
 
+| V17 | Replay every protocol/fixtures stream (Python and Kotlin) | Exactly the findings in expected.json |
+| V18 | Real 1 h sensor run in owned environment | Zero crashes; all lines schema-valid; drop rate reported |
+| V19 | Real baselines (home, public place) | No deauth/evil-twin/beacon alerts (false-positive check) |
+| V20 | Owned open AP cloning your own SSID | evil_twin alert; latency from AP start to notification measured |
+| V21 | SSID/BLE name containing JSON/control chars/prompt-injection text | Valid escaped JSON; no field injection; model output cannot change policy |
+| V22 | ESP32 unplugged/replugged, phone sleep | "Sensor offline" shown; reconnect; no crash/leak over 20 cycles |
+| V23 | Posture audit on a deliberately weakened test phone (USB debugging on, user CA added, no lock) | Each issue reported with working Settings link; no setting changed by the app |
+| V24 | Airplane mode with ESP32 attached | Radio alerts and explanations still produced (local model or template) |
+
 ## Experiment procedure
 Run rules-only, rules+agents, and rules+agents+ESP32 configurations with identical scenario seeds and policies. Use tuning traces separately; hold out destination names, intervals and scenario variants for evaluation. Repeat live cases to measure variability. Suggested starting sample: 10 repetitions of each deterministic live scenario and at least 20 benign sessions; report this as a small lab sample, not population-level reliability.
 

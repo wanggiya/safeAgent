@@ -1,0 +1,4 @@
+{"v":1,"seq":0,"ts":1000,"src":"sim","type":"beacon_rate","data":{"per_s":30,"ch":1}}
+{"v":1,"seq":1,"ts":2000,"src":"sim","type":"beacon_rate","data":{"per_s":350,"ch":1}}
+{"v":1,"seq":2,"ts":3000,"src":"sim","type":"beacon_rate","data":{"per_s":400,"ch":1}}
+{"v":1,"seq":3,"ts":4000,"src":"sim","type":"beacon_rate","data":{"per_s":380,"ch":1}}

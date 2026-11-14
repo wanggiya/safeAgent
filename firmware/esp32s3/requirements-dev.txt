@@ -1,0 +1,2 @@
+# Windows firmware build CLI; isolated in tools/host/.venv-win for this checkout.
+platformio==6.1.18

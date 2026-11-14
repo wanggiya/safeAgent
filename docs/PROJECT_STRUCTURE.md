@@ -28,7 +28,7 @@ safeAgent/
 │   └── fixtures/              ← *.ndjson replay streams + expected.json (shared by Python & Kotlin tests)
 │
 ├── firmware/
-│   └── esp32s3/               ← PlatformIO/Arduino firmware for ESP32-S3 N8R8 (UNTESTED)
+│   └── esp32s3/               ← PlatformIO/Arduino firmware for ESP32-S3 N8R8 (F1 verified on one board)
 │
 ├── android/                   ← Gradle multi-project (Kotlin)
 │   ├── core/                  ← pure Kotlin/JVM: domain, PolicyEngine, Investigation, recovery, ports

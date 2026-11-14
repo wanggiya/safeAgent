@@ -4,8 +4,8 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = []
 [project.optional-dependencies]
-serial = ["pyserial"]
-dev = ["pytest", "pyserial"]
+serial = ["pyserial==3.5"]
+dev = ["pytest==8.4.2", "pyserial==3.5", "jsonschema==4.25.1"]
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"

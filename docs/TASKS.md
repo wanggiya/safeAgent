@@ -29,7 +29,6 @@ No five-cycle reliability pass is claimed. Actual mid-run process interruption, 
 physical rotation timing, controlled scrolling benchmarks and live sensor/protection remain UNVERIFIED.
 No dependencies added, app data cleared, commit or push. Details and historical failures:
 docs/status/P0_PHONE_VALIDATION.md and docs/status/P0_PHONE_PERFORMANCE.md.
-
 ### P0-2 Hardware facts — `TODO` (human)
 Record in IMPLEMENTATION_STATUS.md: board vendor/marking, which port is native USB, BOOT/RST/user button
 and LED GPIOs, phone model/Android version/RAM, whether phone powers the board via OTG.
@@ -37,13 +36,18 @@ and LED GPIOs, phone model/Android version/RAM, whether phone powers the board v
 ---
 
 ## Phase 1 — ESP32 radio sensor
-### F1 Flash and validate sensor stream — `TODO`
+### F1 Flash and validate sensor stream — `DONE`
 Read: firmware/esp32s3/README.md, docs/ESP32_PROTOCOL.md §A, protocol/event.schema.json.
 Do: build/flash on Windows (PlatformIO); fix compile errors; run `tools/host` with `--serial COMx --log`;
 write a small schema validator script in tools/host (`python -m cyberguard.validate FILE`, using `jsonschema` as a dev dependency).
 Done when: 1 h log shows hello/heartbeat/rates/ap_seen; 100% schema-valid; seq gaps counted; free heap stable.
 Constraints: passive only; ArduinoJson for all output.
-
+Verified 2026-11-14 on ESP32-S3 N8R8 / COM5: fw 0.2.2 build/upload, 44 Windows host tests,
+smoke and minimal command checks passed. Full-hour recording: 3605.376 s host / 3604.878 s sensor,
+10459/10459 valid events, zero gaps/resets/clock regressions; all 355 post-warmup heap samples
+296724 bytes. Capture and validator exited 0. First failed run and separate command-session gaps
+remain documented. No claim of phone integration or universal reconnect reliability. No commit/push.
+See docs/status/F1_SENSOR_VALIDATION.md for exact commands, pins, artifact hash and limitations.
 ### F2 Real recordings → fixtures, threshold tuning — `TODO` (needs F1)
 Record ≥30 min in: home, a café/public place (receive-only), and fixed-channel mode on your AP's channel.
 Redact SSIDs/BSSIDs, add to protocol/fixtures with expected.json entries (normally `[]` = no false alarms).

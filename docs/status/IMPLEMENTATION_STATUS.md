@@ -1,6 +1,61 @@
 # Implementation status
 
-Updated 2026-11-13. Plan: ../ROADMAP.md and ../TASKS.md. Core workflow design: ../CORE_WORKFLOW_DESIGN.md, PHONE_DEMO.md for the tester walkthrough, and ANDROID_BUILD_REPORT.md for the APK/toolchain report.
+Updated 2026-11-14. Plan: ../ROADMAP.md and ../TASKS.md. Core workflow design: ../CORE_WORKFLOW_DESIGN.md, PHONE_DEMO.md for the tester walkthrough, and ANDROID_BUILD_REPORT.md for the APK/toolchain report.
+
+## 2026-11-14 F1 (DONE; corrected firmware passed full-hour hardware acceptance)
+
+- Firmware 0.2.2 on ESP32-S3 N8R8, USB-OTG/COM5: VERIFIED 3605.376 s host recording, 3604.878 s
+  sensor span, 10459/10459 schema-valid events, zero sequence gaps/resets/duplicates/missing seq,
+  zero clock regressions or wrong-source events. hello 1, ping ack 1, AP 3367, deauth-rate 3365,
+  beacon-rate 3365, heartbeat 360. All 355 post-warmup heap samples were 296724 bytes (drop/range 0).
+- Actual final commands: `python -m cyberguard.capture --serial COM5 --seconds 3605 --log lab/recordings/f1-soak-02.ndjson --report lab/results/f1/soak-capture-02.json --stop-file lab/results/f1/stop-soak-02`;
+  `python -m cyberguard.validate lab/recordings/f1-soak-02.ndjson --hardware --min-seconds 3600 --report lab/results/f1/soak-validation-02.json`.
+  Both exited 0; capture `passed=true`, validation `passed=true, failedChecks=[]`.
+- Build/upload, 44 Windows host tests, corrected smoke and minimal command checks passed. First
+  failed recording and command-transcript gaps remain preserved/documented; no clean prefix was
+  substituted for the full-hour run. Recording continued through a conversation interruption.
+- Details, pinned dependency reasons, binary hash, exact Windows setup, prior failure and limits:
+  F1_SENSOR_VALIDATION.md. No generated artifacts, raw SSIDs/BSSIDs, secrets or unique board IDs
+  committed. No commit/push performed. Phone integration/reconnect reliability and P0-2 remaining
+  hardware facts are UNVERIFIED; one clean hour does not establish universal reliability.
+
+## 2026-11-13 F1 (DOING; first soak failed, USB buffering correction under test)
+
+Latest: first long recording on fw 0.2.1 FAILED. Mid-stream corruption in an AP burst at ~2611.5 s
+produced five missing sequence positions. Recording was stopped; preserved file: 7735 lines,
+7733 valid, two invalid (original corruption plus forced-stop partial tail), five sequence gaps,
+2728.905 seconds sensor span. Heap remained 297756 bytes; this is NOT a stability acceptance pass.
+FW 0.2.2 adds bounded whole-frame USB writes, 16 KiB TX ring/space pacing, 512-byte RX ring and
+64-result AP burst cap. Capture requests 64 KiB Windows RX, finishes its last line and supports a
+graceful stop file. Exact original trigger is unproven; unchanged validation gates will decide the
+new run. Host tests: 44 passed in 0.27 s. Corrected build passed; reflash/smoke under way. Full-hour
+acceptance remains UNVERIFIED. Evidence and method: F1_SENSOR_VALIDATION.md. Earlier results follow.
+
+Correction follow-up: FW 0.2.2 build/upload PASSED in 11.51 s (RAM 44696/327680, flash
+694265/3342336 bytes). Fresh 95-second smoke PASSED: 281/281 schema-valid events, zero gaps/resets,
+post-warmup heap 296724 bytes in all 4 samples. Real ping/rejection/fixed-channel/restored-hop
+checks PASSED, but their separate transcript has 24 sequence gaps and is NOT continuity evidence.
+The fresh reset-based 3605-second capture is running in lab/recordings/f1-soak-02.ndjson, using
+the unchanged strict schema/continuity/duration/heap gates. F1 remains DOING until it completes.
+
+- Windows detected USB-OTG serial COM5, VID 303A/PID 1001. esptool identified ESP32-S3 rev v0.2,
+  8 MB flash and 8 MB embedded PSRAM. Board vendor/PCB, button/LED pins and phone OTG power remain
+  UNVERIFIED; P0-2 is not marked done.
+- Fixed imported active scanning to passive scanning before flashing; channels 1..11, fixed scan
+  obeys selected channel, counter exchange protected and rate windows restart after scan gaps.
+  No schema or detection-rule change. Pins: PlatformIO Core 6.1.18, Espressif32 6.12.0, ArduinoJson
+  7.4.2; dev-only jsonschema 4.25.1, existing pytest 8.4.2 and pyserial 3.5. Reasons/commands in
+  docs/status/F1_SENSOR_VALIDATION.md. Replay/rules retain stdlib-only runtime; no model/cloud used.
+- VERIFIED Windows host tests: `.venv-win/Scripts/python.exe -m pytest -q`, `44 passed in 0.55s`.
+  Includes shared expected findings and schema rejection of deliberate malformed fixture rows.
+  Kotlin/Android tests not rerun because their inputs/logic are unchanged.
+- VERIFIED build: `python -m platformio run -d firmware/esp32s3`, SUCCESS 174.79 s; static RAM
+  43672/327680 bytes, flash image 693261/3342336 bytes. Upload `-t upload --upload-port COM5`
+  SUCCESS 18.80 s; flash-region hashes verified. No irreversible provisioning operations performed.
+- VERIFIED 95-second live smoke: 295/295 schema-valid lines, zero sequence gaps/resets/missing seq,
+  all required event kinds, ping ack, initialized PSRAM, 4 post-warmup heap samples all 297748 bytes.
+  Full-hour stability remains UNVERIFIED; the 3605-second capture is running, with raw data ignored
+  under lab/recordings and aggregate evidence in lab/results/f1. No commits/pushes performed.
 
 ## 2026-11-13 consolidation (merged esp32-cyberguard.zip)
 

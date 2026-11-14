@@ -1,6 +1,6 @@
 # ESP32 protocol
 
-Two layers. **§A sensor stream (v1)** is implemented in firmware (untested on hardware). **§B companion
+Two layers. **§A sensor stream (v1)** is implemented in firmware (F1 verified on one ESP32-S3; see status/F1_SENSOR_VALIDATION.md). **§B companion
 protocol** is the Phase 5 design for approvals and receipts. Schema: protocol/event.schema.json.
 
 ## §A Sensor stream v1 (Phase 1–2)
@@ -13,6 +13,9 @@ protocol** is the Phase 5 design for approvals and receipts. Schema: protocol/ev
   `{"cmd":"set_channel_mode","mode":"hop"}`, `{"cmd":"set_channel_mode","mode":"fixed","ch":6}`.
   Unknown commands return `error`. There will never be commands for transmitting frames, shell, or file access.
 - Security status: unauthenticated. Anything on this stream may raise an alert but can never authorize an action.
+- F1 baseline firmware 0.2.2 uses passive scans only, channels 1..11. Fixed mode scans its selected
+  channel only. Scans pause rate sampling; counters/windows restart afterward. Events retain the
+  existing schema. Build/flash/smoke evidence and long-soak results: status/F1_SENSOR_VALIDATION.md.
 - Changing it: edit the schema first, add/adjust fixtures, then firmware + tools/host + android/core in one change.
 
 ---

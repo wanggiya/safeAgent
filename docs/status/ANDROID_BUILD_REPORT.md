@@ -2,6 +2,13 @@
 
 Built 2026-11-07 after the user explicitly accepted the Android SDK license.
 
+This is the historical 2026-11-07 build report. P0-1 preparation produced an updated APK on
+2026-11-13; its current fingerprint and validation limits are in P0_PHONE_VALIDATION.md and the ignored
+artifacts/build-manifest.json. The size/hash at the end of this report identify the original build.
+
+A later local non-debuggable comparison APK is documented in P0_PHONE_PERFORMANCE.md. Its separate
+artifact is artifacts/PhoneDefender-Performance.apk; it does not replace the original debug artifact.
+
 ## Installable phone demo
 
 Artifact: artifacts/PhoneDefender-Demo.apk

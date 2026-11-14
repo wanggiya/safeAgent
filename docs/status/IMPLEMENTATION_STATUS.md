@@ -64,6 +64,125 @@ Updated 2026-11-13. Plan: ../ROADMAP.md and ../TASKS.md. Core workflow design: .
   The completion report is saved as a follow-up documentation commit. No application runtime changes
   or additional tests are introduced by that report.
 
+## 2026-11-13 P0-1 (DONE for simulation demo; verification limits recorded)
+
+Acceptance closure: installation/launch, six UI checks, two Room checks, actual process restart
+with saved completed history, user-reported rotation/history and smoother responsiveness are recorded.
+Cycles 3-5 are USER-REPORTED ONLY: the user said all three were completed, but the 180.08-second
+monitor captured zero disconnect/reconnect transitions. Its saved summary was followed by a final
+logging TypeError; the logger was corrected without rerunning or inventing observations.
+The extra ADB reconnect stress check is INCONCLUSIVE, not a five-cycle reliability pass. Final ADB
+check VERIFIED `device`, echo `p0-final-connection-ok`, Stay awake `0`, MainActivity `Status: ok`.
+P0-1 demo acceptance is closed with these limits; actual mid-run process death, precise active-run
+rotation timing, controlled scrolling benchmarks and live sensor/protection remain UNVERIFIED.
+P0-2 remains TODO. See P0_PHONE_VALIDATION.md for current acceptance; subsequent paragraphs retain
+the historical sequence of results. No commit/push performed.
+
+Responsiveness follow-up: user reported no disappearance/freezing on rotation/history, then
+"Noticeably smoother" after the delivered non-debuggable performance build. Added only a local
+release-based build type and matching test-build selector; no dependencies or policy/schema changes.
+R8/resource shrinking remain disabled after candidate instrumentation compatibility failures.
+VERIFIED final build/test assembly and lint: BUILD SUCCESSFUL in 1m; 131 tasks, 30 executed and
+101 up-to-date; lint `No issues found.` Same signing certificate, installs `Success`. All six UI
+tests PASSED on the final build: `Time: 21.031`, `OK (6 tests)`. Three process-cold launch WaitTime
+samples: debug 3714/3641/3684 ms, final 1230/1193/1180 ms (medians 3684/1193 ms). Small ordered
+samples, not a formal benchmark. Manual rendering sample still had 55/203 janky frames; no matched
+before/after scrolling improvement claim. Temporary USB keep-awake restored and read back 0.
+See P0_PHONE_PERFORMANCE.md for exact commands, artifact hash, failed candidates and limits.
+P0-1 remains DOING; three physical reconnect cycles remain. No commit/push performed.
+
+Additional P0-1 checks: connection soak PASSED, 30/30 read-only ADB shell echo probes over 300.05
+seconds, zero failures/timeouts and no recovery commands during the window. Actual demo process
+stop/relaunch PASSED stored-history verification: old process disappearance and replacement verified;
+6 incidents, 3 actions and 47 audit rows retained; both SQLite copies passed integrity checks.
+Existing incident contexts, timelines and completion markers were preserved. Only our app was stopped;
+no app data was cleared. MainActivity was reopened afterward (`Status: ok`). Local evidence and exact
+command scope are in P0_PHONE_VALIDATION.md. Physical reconnects/rotation and human walkthrough remain
+UNVERIFIED, as does actual process interruption during a running simulation.
+Physical reconnect cycle 1/5 subsequently PASSED: ADB `device`, shell echo
+`p0-reconnect-1-ok`, MainActivity `Status: ok`, no ADB recovery needed. Keyguard was showing at
+the subsequent check, so no unlocked UI acceptance is claimed. Four physical cycles remain.
+Cycle 2 subsequently did NOT PASS: phone absent from initial ADB list and six follow-up checks
+over a nominal twenty-second detection window. One ADB restart did not recover detection; Windows
+PnP inspection found no matching phone/ADB interface. No phone setting was changed or UI test run.
+Physical reconnect result is 1 pass, 1 unsuccessful attempt, 3 not attempted. Cause remains undiagnosed.
+Cycle 2 retry recovered after user-reported charging resumed: ADB `device`, echo
+`p0-reconnect-2-retry-ok`, MainActivity `Status: ok`. No additional ADB recovery command was needed.
+Progress is 2/5 completed with cycle 2's initial failure preserved; 3 not attempted. Keyguard still
+showed `showing=true`; no unlocked UI result is claimed. Exact physical failure cause is undiagnosed.
+Subsequent preflight showed authorized ADB and keyguard `showing=false`. Post-reconnect direct
+instrumentation of PhoneDemoUiTest PASSED all six tests: `Time: 49.3`, `OK (6 tests)`.
+Ignored output: lab/results/p0-1/ui-after-reconnect.txt. This confirms UI operation following recovery;
+physical reconnect count remains 2/5 and physical rotation/human walkthrough remain pending.
+
+Latest result: restarting the host ADB server recovered phone authorization. Direct execution of
+`adb -s <phone-serial> shell am instrument -w -r -e class dev.phonedefender.app.PhoneDemoUiTest dev.phonedefender.app.test/androidx.test.runner.AndroidJUnitRunner`
+PASSED: `Time: 38.991`, `OK (6 tests)`. All six UI cases passed on Samsung SM-A037U / Android 13;
+the earlier two Room device tests also passed. This does not claim a subsequent successful aggregate
+Gradle run. Human walkthrough, physical rotation and actual process restart remain UNVERIFIED.
+Final lint rerun: `:app:lintDebug` BUILD SUCCESSFUL in 20s; 74 tasks, 3 executed and 71 up-to-date.
+After testing, restored global `stay_on_while_plugged_in` to 0 and independently read back 0:
+restoration is VERIFIED. Reopening MainActivity returned `Status: ok`.
+
+- User found an old Android phone and authorized starting P0-1. Work is limited to this card;
+  P0-2 board facts, firmware flashing and live sensor features are not part of this change.
+- VERIFIED preflight: adb devices -l runs successfully outside the sandbox, but lists no devices.
+  The user confirmed "Not connected yet"; a second check also returned an empty list.
+- Added five more Compose checks (six total): all demo scenarios, saved history, scenario/result
+  preservation across activity recreation, and technical/evidence details. Added lazy-list test
+  identification and accessible loading/running/ready state so tests wait for actual UI state.
+- Configured android.injected.androidTest.leaveApksInstalledAfterRun=true to avoid automatic app
+  uninstall at test completion. Its actual on-device behavior is UNVERIFIED.
+- VERIFIED Windows command from android/:
+
+      gradlew.bat -PwithAndroid=true :app:assembleDebug :app:lintDebug :app:assembleDebugAndroidTest :storage:assembleDebugAndroidTest --console=plain --no-daemon
+
+  Actual output:
+
+      BUILD SUCCESSFUL in 1m 4s
+      152 actionable tasks: 18 executed, 134 up-to-date
+
+- VERIFIED zero lint issues and successful APK signature check. Updated ignored artifact:
+  artifacts/PhoneDefender-Demo.apk, 10,941,985 bytes, SHA-256
+  67ab13024516f867dd3f3b06f27fb23986a7ceabf69110e1574069b0de67f607.
+- VERIFIED device facts: Samsung SM-A037U, Android 13/API 33, security patch 2024-05-01, MemTotal
+  2,850,444 kB, ARM64 ABI. No unique device identifier is stored in this report.
+- VERIFIED streamed APK install returned Success; explicit MainActivity launch returned Status: ok.
+  No demo package was installed before this run, and no app data was cleared. The app remained
+  installed after the first connected test attempt.
+- First device run: six UI tests failed before scenarios with No compose hierarchies found; Room
+  tests were not reached. Actual output: BUILD FAILED in 1m 36s. Device diagnostics showed a dozing
+  display and keyguard showing=true. Raw XML is local/ignored at lab/results/p0-1/attempt-1-ui.xml.
+- Added a test-only unlocked-phone prerequisite and activity keep-awake flag; startup polling allows
+  an initially absent Compose root without weakening result assertions. No lock bypass/global setting
+  change. Test package rebuild: BUILD SUCCESSFUL in 20s; 75 tasks, 4 executed and 71 up-to-date.
+- Second connected run with --continue: BUILD FAILED in 16s; both modules reported an offline phone
+  and executed no tests. Reconnect now reports unauthorized; the user must approve the phone dialog.
+- Third run had a successful online/unlocked preflight, then the 30,000 ms screen timeout locked the
+  phone before UI execution. All six UI cases failed the explicit keyguard prerequisite. The Room
+  suite ran independently under --continue: VERIFIED 2 tests, 0 failures/errors/skips. Actual aggregate
+  output: BUILD FAILED in 1m 30s; 125 tasks, 2 executed and 123 up-to-date. The aggregate failure is UI,
+  not Room. Raw Room XML is local/ignored at lab/results/p0-1/room-device-results.xml.
+- User authorized temporary USB keep-awake. VERIFIED original setting 0, temporary value 2, USB
+  powered=true. Further transports became offline/unauthorized and finally absent. Retried UI runs
+  executed no tests. RESTORATION IS PENDING: ADB could not restore value 0 while disconnected; the user
+  was asked to turn Developer options -> Stay awake OFF manually. Local backup tracks restorePending.
+  The user subsequently explicitly confirmed "Stay awake is off and phone is reconnected": restoration
+  is USER-REPORTED, with an independent ADB settings read still UNVERIFIED. The latest check showed
+  offline, then unauthorized after `adb reconnect offline`; no further UI tests executed.
+- VERIFIED host diagnostics: one ADB server under the expected Windows account, ADB 34.0.1; Samsung
+  USB/composite/ADB driver error code 0. Physical USB stability remains unresolved; no lock bypass,
+  authorization bypass or app-data clearing was used.
+- UNVERIFIED: six successful UI results, physical rotation, actual process
+  restart and manual walkthrough. No hardware effectiveness, commit or push is claimed.
+- Next human step: unlock the phone and approve Allow USB debugging (optionally always allow on this
+  trusted computer). Then run the Windows command below on that authorized device (no ESP32 required):
+
+      gradlew.bat -PwithAndroid=true :app:connectedDebugAndroidTest :storage:connectedDebugAndroidTest --console=plain --no-daemon
+
+  Full result checklist: docs/status/P0_PHONE_VALIDATION.md. Keep card P0-1 DOING until actual phone
+  acceptance results are recorded. Existing historical JVM results were not rerun for UI-only changes.
+
 ## Current checkpoint (2026-11-07)
 
 - Kotlin policy and investigation core implemented with bounded provider calls, deterministic validation and typed evidence/actions.

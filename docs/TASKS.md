@@ -12,10 +12,23 @@ Order of the next few: **P0-1 → F1 → A1 → F2 → A2 → A3 …** (F-tasks 
 ---
 
 ## Phase 0
-### P0-1 Verify demo APK on phone — `TODO` (human + agent)
+### P0-1 Verify demo APK on phone — `DONE` (simulation-demo acceptance; limits recorded)
 Read: docs/status/PHONE_DEMO.md, docs/status/ANDROID_BUILD_REPORT.md.
 Do: install APK, walkthrough; with phone connected run `gradlew.bat -PwithAndroid=true :app:connectedDebugAndroidTest :storage:connectedDebugAndroidTest` on Windows.
 Done when: results (pass/fail per step) recorded in IMPLEMENTATION_STATUS.md.
+Verified 2026-11-13 on Samsung SM-A037U / Android 13: installation/launch, build/lint, all six UI
+checks and two Room checks. Direct instrumentation passed the final non-debuggable performance
+variant (`OK (6 tests)`, 21.031 s). No successful combined Gradle device run is claimed.
+Actual app process restart retained 6 incidents, 3 actions and 47 audit rows. Connection soak:
+30/30 probes over 300.05 seconds. Rotation/history and smoother responsiveness are USER-REPORTED.
+Final three-launch median WaitTime: 1193 ms versus debug 3684 ms; small ordered diagnostic samples.
+Reconnect evidence: first two cycles have independent post-reconnect probes, with cycle 2's initial
+failure retained. User reported completing cycles 3-5, but the monitor captured zero transitions:
+additional reconnect stress check INCONCLUSIVE. Final ADB echo and launch passed; Stay awake read 0.
+No five-cycle reliability pass is claimed. Actual mid-run process interruption, precise active-run
+physical rotation timing, controlled scrolling benchmarks and live sensor/protection remain UNVERIFIED.
+No dependencies added, app data cleared, commit or push. Details and historical failures:
+docs/status/P0_PHONE_VALIDATION.md and docs/status/P0_PHONE_PERFORMANCE.md.
 
 ### P0-2 Hardware facts — `TODO` (human)
 Record in IMPLEMENTATION_STATUS.md: board vendor/marking, which port is native USB, BOOT/RST/user button

@@ -15,6 +15,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
+    testBuildType = providers.gradleProperty("phoneTestBuildType").getOrElse("debug")
+    buildTypes {
+        create("performance") {
+            initWith(getByName("release"))
+            // Local phone validation only: use the existing debug certificate to preserve demo data.
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            // Keep the shared runtime API intact for the existing Compose instrumentation suite.
+            // Evaluate R8 with an external test harness before enabling it for this variant.
+            isMinifyEnabled = false
+            isShrinkResources = false
+            versionNameSuffix = "-performance"
+            matchingFallbacks += listOf("release")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

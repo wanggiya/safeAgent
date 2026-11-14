@@ -47,4 +47,33 @@ With Android API 36 and build tools installed, and sdk.dir set in the ignored an
 
 The debug APK is generated at android/app/build/outputs/apk/debug/app-debug.apk. Install it on an Android 8.0/API 26 or newer test device, then perform the walkthrough above. Debug builds are test artifacts, not store-ready releases.
 
-The Compose instrumentation test runs the temporary-block scenario, checks its result, and opens saved history. The Room tests cover database reopen and transaction rollback. Source tests are not marked passed until executed on a device/emulator. Build/install results are recorded in IMPLEMENTATION_STATUS.md.
+The six Compose instrumentation tests cover all four scenarios, saved history, activity recreation and
+policy/evidence details. The two Room tests cover database reopen and transaction rollback. Tests are
+not marked passed until executed on a device/emulator. Activity recreation is not proof of actual
+process-death recovery. P0-1 results and device setup are tracked in P0_PHONE_VALIDATION.md.
+
+Connected tests are configured to leave APKs installed afterward to preserve saved demo history.
+Do not uninstall the app or clear its storage to resolve a test failure without user authorization.
+
+## Optimized local phone build
+
+Use the `performance` variant when evaluating responsiveness. It is non-debuggable and signed
+with the existing local debug certificate so it can update this
+machine's debug installation without clearing history. This is a local test build, not a production
+release. Debug remains the default variant for development.
+
+    .\gradlew.bat -PwithAndroid=true :app:assemblePerformance :app:lintPerformance
+    .\gradlew.bat -PwithAndroid=true -PphoneTestBuildType=performance :app:assemblePerformanceAndroidTest
+
+App: android/app/build/outputs/apk/performance/app-performance.apk.
+Matching tests: android/app/build/outputs/apk/androidTest/performance/app-performance-androidTest.apk.
+Install both with `adb install -r` before running direct instrumentation. For Gradle device execution,
+select the matching variant:
+
+    .\gradlew.bat -PwithAndroid=true -PphoneTestBuildType=performance :app:connectedPerformanceAndroidTest
+
+R8 and resource shrinking are disabled in this local variant: candidate minified builds launched,
+but the existing Compose instrumentation harness depended on shared runtime APIs removed by R8.
+An external test harness is needed before adopting that candidate. No dependency was added.
+Actual timings and functional results belong in P0_PHONE_VALIDATION.md; a faster launch is not
+proof of smoother scrolling. The standard debug APK remains available for debugging and `run-as`.

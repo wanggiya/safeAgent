@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 from typing import BinaryIO, Any
+from .measurement import valid_measurement
 
 MAX_LINE_BYTES = 8192
 SCHEMA = Path(__file__).resolve().parents[3] / "protocol" / "event.schema.json"
@@ -40,6 +41,8 @@ def validate_stream(stream: BinaryIO, schema: dict[str, Any], *, hardware: bool 
                 event = json.loads(raw.decode("utf-8"), parse_constant=reject_constant)
                 if not validator.is_valid(event):
                     reason = "schema_violation"
+                elif not valid_measurement(event["type"], event["data"]):
+                    reason = "measurement_inconsistent"
                 elif not math.isfinite(event["ts"]):
                     reason = "nonfinite_timestamp"
             except (UnicodeDecodeError, ValueError, RecursionError, OverflowError):

@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json
+from .sensor_decode import decode_event
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -13,18 +13,10 @@ class Event:
     seq: int | None = None
 
     @staticmethod
-    def from_json(line: str) -> "Event | None":
-        try:
-            o = json.loads(line)
-            if not isinstance(o, dict) or o.get("v") != 1 or not isinstance(o.get("type"), str):
-                return None
-            data = o.get("data", {})
-            if not isinstance(data, dict):
-                return None
-            return Event(ts=float(o.get("ts", 0)), src=str(o.get("src", "?")),
-                         type=o["type"], data=data, seq=o.get("seq"))
-        except (ValueError, TypeError):
-            return None
+    def from_json(line: str | bytes) -> "Event | None":
+        obj = decode_event(line)
+        return None if obj is None else Event(ts=float(obj["ts"]), src=obj["src"],
+            type=obj["type"], data=obj["data"], seq=obj.get("seq"))
 
 @dataclass
 class Finding:

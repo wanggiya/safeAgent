@@ -1,0 +1,320 @@
+[
+  {
+    "name": "deauth-threshold",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":9,\"ch\":6}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "channels-do-not-combine",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":1}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":11}}"
+    ],
+    "expected": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "quiet-breaks-sustain",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":0,\"ch\":6}}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":4,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":5,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "window-inclusive",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":30000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":60000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "outside-window-then-slide",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":30000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":60000.5,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":60001,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "duplicate-timestamps",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":1}",
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":2}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":3}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":4}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "beacon-cooldown-boundary",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":199,\"ch\":6}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":200,\"ch\":6}}",
+      "{\"v\":1,\"ts\":60000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":200,\"ch\":6}}",
+      "{\"v\":1,\"ts\":60001,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":200,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [
+        "beacon_flood"
+      ],
+      [],
+      [
+        "beacon_flood"
+      ]
+    ]
+  },
+  {
+    "name": "uptime-rollback",
+    "lines": [
+      "{\"v\":1,\"ts\":100000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":300,\"ch\":6}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":300,\"ch\":6}}"
+    ],
+    "expected": [
+      [
+        "beacon_flood"
+      ],
+      [
+        "beacon_flood"
+      ]
+    ]
+  },
+  {
+    "name": "source-isolation",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:01\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"esp32\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:02\",\"auth\":0,\"ch\":6,\"rssi\":-50}}",
+      "{\"v\":1,\"ts\":2,\"src\":\"esp32\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:03\",\"auth\":3,\"ch\":6,\"rssi\":-50}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [
+        "evil_twin"
+      ]
+    ]
+  },
+  {
+    "name": "sequence-gap-breaks-evidence",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":1}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":3}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":4}",
+      "{\"v\":1,\"ts\":4,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":5}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "duplicate-sequence",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":1}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":2}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "old-sequence",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":1}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":0}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6},\"seq\":2}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "bad-line-breaks-evidence",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "not json",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":3,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+      "{\"v\":1,\"ts\":4,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}"
+    ],
+    "expected": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ]
+  },
+  {
+    "name": "evil-twin-one-alert",
+    "lines": [
+      "{\"v\":1,\"ts\":0,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:01\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+      "{\"v\":1,\"ts\":1,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:02\",\"auth\":0,\"ch\":6,\"rssi\":-50}}",
+      "{\"v\":1,\"ts\":2,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:03\",\"auth\":0,\"ch\":6,\"rssi\":-50}}"
+    ],
+    "expected": [
+      [],
+      [
+        "evil_twin"
+      ],
+      []
+    ]
+  },
+  {
+    "expected": [
+      [],
+      [],
+      [
+        "deauth_flood"
+      ],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ],
+    "lines": [
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":0}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":1000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":2000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":3000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":4000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":5000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":6000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":7000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":8000}"
+    ],
+    "name": "review-sustained-nine-samples-three-triggers-not-three-incidents"
+  },
+  {
+    "expected": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "deauth_flood"
+      ]
+    ],
+    "lines": [
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":0}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":0,\"ch\":7},\"v\":1,\"ts\":1000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":11000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":0,\"ch\":7},\"v\":1,\"ts\":12000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":22000}"
+    ],
+    "name": "review-hop-visits-combine-within-window"
+  },
+  {
+    "expected": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "lines": [
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":0}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":11000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":0,\"ch\":6},\"v\":1,\"ts\":22000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":33000}"
+    ],
+    "name": "review-quiet-same-channel-breaks-hop-evidence"
+  },
+  {
+    "expected": [
+      [],
+      [],
+      []
+    ],
+    "lines": [
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":0}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":31000}",
+      "{\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":15,\"ch\":6},\"v\":1,\"ts\":62000}"
+    ],
+    "name": "review-three-hop-visits-outside-window-no-trigger"
+  }
+]

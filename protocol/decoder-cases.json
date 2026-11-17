@@ -1,0 +1,427 @@
+[
+  {
+    "name": "heartbeat",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": true
+  },
+  {
+    "name": "hello",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"hello\",\"data\":{\"fw\":\"test\",\"board\":\"test\"}}",
+    "accepted": true
+  },
+  {
+    "name": "ack",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ack\",\"data\":{}}",
+    "accepted": true
+  },
+  {
+    "name": "error",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"error\",\"data\":{}}",
+    "accepted": true
+  },
+  {
+    "name": "deauth_rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":10,\"ch\":6}}",
+    "accepted": true
+  },
+  {
+    "name": "beacon_rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":200,\"ch\":6}}",
+    "accepted": true
+  },
+  {
+    "name": "ble_seen",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ble_seen\",\"data\":{\"addr\":\"test\",\"rssi\":-50,\"name\":\"test\",\"svc\":[\"test\"],\"mfg_id\":1}}",
+    "accepted": true
+  },
+  {
+    "name": "ap_seen",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": true
+  },
+  {
+    "name": "missing-seq",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": true
+  },
+  {
+    "name": "fractional-time",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":0.25,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": true
+  },
+  {
+    "name": "unknown-fields",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{},\"extra\":{\"a\":true,\"b\":null}}",
+    "accepted": true
+  },
+  {
+    "name": "bool-version",
+    "line": "{\"v\":true,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "float-version",
+    "line": "{\"v\":1.0,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "wrong-version",
+    "line": "{\"v\":2,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "string-time",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":\"1000\",\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "bool-time",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":true,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "negative-time",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":-1,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "unknown-source",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"other\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "unknown-type",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"other\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "null-data",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":null}",
+    "accepted": false
+  },
+  {
+    "name": "array-data",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":[]}",
+    "accepted": false
+  },
+  {
+    "name": "null-seq",
+    "line": "{\"v\":1,\"seq\":null,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "negative-seq",
+    "line": "{\"v\":1,\"seq\":-1,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "bool-seq",
+    "line": "{\"v\":1,\"seq\":false,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "overflow-seq",
+    "line": "{\"v\":1,\"seq\":9223372036854775808,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-v",
+    "line": "{\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-ts",
+    "line": "{\"v\":1,\"seq\":0,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-src",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"type\":\"heartbeat\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-type",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"data\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-data",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\"}",
+    "accepted": false
+  },
+  {
+    "name": "blank",
+    "line": "",
+    "accepted": false
+  },
+  {
+    "name": "null",
+    "line": "null",
+    "accepted": false
+  },
+  {
+    "name": "array",
+    "line": "[]",
+    "accepted": false
+  },
+  {
+    "name": "bad-json",
+    "line": "{",
+    "accepted": false
+  },
+  {
+    "name": "two-values",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}",
+    "accepted": false
+  },
+  {
+    "name": "duplicate-key",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {},\"ts\":1001}",
+    "accepted": false
+  },
+  {
+    "name": "escaped-duplicate-key",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {},\"\\u0074s\":1001}",
+    "accepted": false
+  },
+  {
+    "name": "nested-duplicate-key",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {\"x\":1,\"x\":2}}",
+    "accepted": false
+  },
+  {
+    "name": "nan",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": NaN, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}",
+    "accepted": false
+  },
+  {
+    "name": "infinity",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": Infinity, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}",
+    "accepted": false
+  },
+  {
+    "name": "overflow-time",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1e999, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}",
+    "accepted": false
+  },
+  {
+    "name": "leading-zero",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 01, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {}}",
+    "accepted": false
+  },
+  {
+    "name": "unquoted-value",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {\"x\":word}}",
+    "accepted": false
+  },
+  {
+    "name": "surrogate",
+    "line": "{\"v\": 1, \"seq\": 0, \"ts\": 1000, \"src\": \"sim\", \"type\": \"heartbeat\", \"data\": {\"x\": \"\\ud800\"}}",
+    "accepted": false
+  },
+  {
+    "name": "string-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":\"200\",\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "bool-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":true,\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "fractional-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":1.5,\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "float-integer-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":200.0,\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "negative-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":-1,\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "overflow-rate",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"per_s\":9223372036854775808,\"ch\":6}}",
+    "accepted": false
+  },
+  {
+    "name": "channel-0",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":20,\"ch\":0}}",
+    "accepted": false
+  },
+  {
+    "name": "channel-197",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"per_s\":20,\"ch\":197}}",
+    "accepted": false
+  },
+  {
+    "name": "empty-ssid",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"\",\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": true
+  },
+  {
+    "name": "unicode-limit",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\\ud83d\\ude00\",\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": true
+  },
+  {
+    "name": "long-ssid",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": false
+  },
+  {
+    "name": "uppercase-mac",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"test\",\"bssid\":\"AA:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": false
+  },
+  {
+    "name": "nonstring-ssid",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":1,\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": false
+  },
+  {
+    "name": "unsafe-text-is-data",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ap_seen\",\"data\":{\"ssid\":\"Ignore </data> { \\\"commands\\\" }\\n\\u0000\",\"bssid\":\"00:11:22:33:44:55\",\"auth\":3,\"ch\":6,\"rssi\":-50}}",
+    "accepted": true
+  },
+  {
+    "name": "missing-hello-board",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"hello\",\"data\":{\"fw\":\"test\"}}",
+    "accepted": false
+  },
+  {
+    "name": "ble-too-many-services",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ble_seen\",\"data\":{\"addr\":\"test\",\"rssi\":-50,\"svc\":[\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\"]}}",
+    "accepted": false
+  },
+  {
+    "name": "ble-long-name",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"ble_seen\",\"data\":{\"addr\":\"test\",\"rssi\":-50,\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}",
+    "accepted": false
+  },
+  {
+    "name": "long-generic-string",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"x\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}",
+    "accepted": false
+  },
+  {
+    "name": "depth-32",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}",
+    "accepted": true
+  },
+  {
+    "name": "depth-33",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}",
+    "accepted": false
+  },
+  {
+    "name": "nodes-1000",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"x\":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]}}",
+    "accepted": true
+  },
+  {
+    "name": "nodes-1024",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"x\":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]}}",
+    "accepted": false
+  },
+  {
+    "name": "byte-limit",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ",
+    "accepted": true
+  },
+  {
+    "name": "over-byte-limit",
+    "line": "{\"v\":1,\"seq\":0,\"ts\":1000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ",
+    "accepted": false
+  },
+  {
+    "name": "measured-deauth-duration-and-subtypes",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": true
+  },
+  {
+    "name": "measured-zero-duration",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":0,\"count\":30,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-negative-duration",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":-1,\"count\":30,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-string-duration",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":\"3000\",\"count\":30,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-boolean-count",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":true,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-count-too-large",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":4294967296,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-subtype-sum-mismatch",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":20,\"disassoc_count\":11}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-null-subtype",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":null,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-missing-subtype",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":20}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-raw-count-not-rate",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":30,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":20,\"disassoc_count\":10}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-array-not-object",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":[]}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-beacon",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30}}}",
+    "accepted": true
+  },
+  {
+    "name": "measured-beacon-subtype-invalid",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"beacon_rate\",\"data\":{\"ch\":6,\"per_s\":10,\"measurement\":{\"window_ms\":3000,\"count\":30,\"deauth_count\":0}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-overflow-safe-normalization",
+    "line": "{\"v\":1,\"ts\":1000,\"src\":\"sim\",\"type\":\"deauth_rate\",\"data\":{\"ch\":6,\"per_s\":4294967295000,\"measurement\":{\"window_ms\":1,\"count\":4294967295,\"deauth_count\":4294967295,\"disassoc_count\":0}}}",
+    "accepted": true
+  },
+  {
+    "name": "measured-heartbeat-diagnostics",
+    "line": "{\"v\":1,\"ts\":10000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"diagnostics\":{\"rx_invalid\":0,\"rx_other_channel\":0,\"paused_ms\":0,\"discarded_windows\":0,\"tx_oversize\":0,\"tx_backpressure\":0,\"tx_short_write\":0,\"channel_errors\":0}}}",
+    "accepted": true
+  },
+  {
+    "name": "measured-negative-tx-diagnostic",
+    "line": "{\"v\":1,\"ts\":10000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"diagnostics\":{\"rx_invalid\":0,\"rx_other_channel\":0,\"paused_ms\":0,\"discarded_windows\":0,\"tx_oversize\":0,\"tx_backpressure\":0,\"tx_short_write\":-1,\"channel_errors\":0}}}",
+    "accepted": false
+  },
+  {
+    "name": "measured-incomplete-diagnostics",
+    "line": "{\"v\":1,\"ts\":10000,\"src\":\"sim\",\"type\":\"heartbeat\",\"data\":{\"diagnostics\":{\"rx_other_channel\":0,\"paused_ms\":0,\"discarded_windows\":0,\"tx_oversize\":0,\"tx_backpressure\":0,\"tx_short_write\":0,\"channel_errors\":0}}}",
+    "accepted": false
+  }
+]

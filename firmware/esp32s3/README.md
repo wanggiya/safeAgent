@@ -1,5 +1,16 @@
 # ESP32-S3 firmware (radio sensor, later trusted companion)
 
+Current source is fw 0.3.0 (F1-M): build/native tests verified; flashed once and
+short Windows steady measurement check passed. Phone measured-stream check is
+pending; inter-session restart cause remains UNVERIFIED. See
+docs/status/F1_MEASUREMENT_HARDWARE_2026-11-16.md for failures/limits. The F1
+one-hour evidence below applies to historical fw 0.2.2 only.
+Measured windows now exclude explicit send/channel/scan pauses, filter invalid or
+other-channel RX, separate deauth/disassoc observations, normalize per_s by actual
+window duration, and report cumulative pause/RX/TX/channel diagnostics. Command set
+unchanged. Update the phone parser/report before flashing. Exact compatibility,
+tests and one later batched hardware validation: docs/status/F1_MEASUREMENT_2026-11-16.md.
+
 Status: F1 DONE on one ESP32-S3 N8R8: build/upload, smoke, commands and a clean one-hour recording.
 See docs/status/F1_SENSOR_VALIDATION.md for actual evidence, the earlier failed run and limits.
 

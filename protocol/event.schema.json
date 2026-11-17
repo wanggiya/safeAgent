@@ -29,7 +29,8 @@
      "then": {"properties": {"data": {
        "required": ["per_s", "ch"],
        "properties": {
-         "per_s": {"type": "integer", "minimum": 0, "description": "Frames counted in the last ~1 s window while tuned to ch."},
+         "per_s": {"type": "integer", "minimum": 0, "description": "Legacy approximate raw count; with measurement metadata, floor(count*1000/window_ms). Deauth combines deauthentication and disassociation observations, including retries."},
+         "measurement": {"$ref": "#/$defs/measurement"},
          "ch": {"type": "integer", "minimum": 1, "maximum": 196}}}}}},
     {"if": {"properties": {"type": {"const": "ble_seen"}}},
      "then": {"properties": {"data": {
@@ -40,5 +41,36 @@
          "rssi": {"type": "integer"},
          "svc": {"type": "array", "items": {"type": "string"}, "maxItems": 16},
          "mfg_id": {"type": "integer"}}}}}}
-  ]
+    ,{"if": {"properties": {"type": {"const": "deauth_rate"}}},
+      "then": {"properties": {"data": {"properties": {"measurement": {"required": ["deauth_count", "disassoc_count"]}}}}}},
+    {"if": {"properties": {"type": {"const": "beacon_rate"}}},
+      "then": {"properties": {"data": {"properties": {"measurement": {"not": {"anyOf": [{"required": ["deauth_count"]}, {"required": ["disassoc_count"]}]}}}}}}},
+    {"if": {"properties": {"type": {"const": "heartbeat"}}},
+      "then": {"properties": {"data": {"properties": {"diagnostics": {"$ref": "#/$defs/diagnostics"}}}}}}
+  ],
+  "$defs": {
+    "u32": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "measurement": {
+      "type": "object", "required": ["window_ms", "count"],
+      "description": "Optional additive v1 profile. Receivers also enforce normalized per_s and deauth count=sum of required deauth_count/disassoc_count; beacon metadata omits subtype counts. Observation window excludes explicit pauses, not proof of complete RF reception.",
+      "properties": {
+        "window_ms": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "count": {"$ref": "#/$defs/u32"},
+        "deauth_count": {"$ref": "#/$defs/u32"},
+        "disassoc_count": {"$ref": "#/$defs/u32"}
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": ["rx_invalid", "rx_other_channel", "paused_ms", "discarded_windows", "tx_oversize", "tx_backpressure", "tx_short_write", "channel_errors"],
+      "description": "Cumulative since boot; last heartbeat snapshot, not a live delivery guarantee. Short writes may corrupt a row; firmware attempts newline resynchronization.",
+      "properties": {
+        "rx_invalid": {"$ref": "#/$defs/u32"}, "rx_other_channel": {"$ref": "#/$defs/u32"},
+        "paused_ms": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+        "discarded_windows": {"$ref": "#/$defs/u32"},
+        "tx_oversize": {"$ref": "#/$defs/u32"}, "tx_backpressure": {"$ref": "#/$defs/u32"},
+        "tx_short_write": {"$ref": "#/$defs/u32"}, "channel_errors": {"$ref": "#/$defs/u32"}
+      }
+    }
+  }
 }

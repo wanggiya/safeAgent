@@ -1,8 +1,21 @@
 {
   "_comment": "Expected finding kinds, in order, when each fixture is replayed through a fresh default rule set. Shared by tools/host (Python) and android/core (Kotlin) tests. Change only together with the rules and a note in docs/status/IMPLEMENTATION_STATUS.md.",
-  "evil_twin_and_deauth.ndjson": ["evil_twin", "deauth_flood"],
-  "deauth_while_hopping.ndjson": ["deauth_flood"],
+  "evil_twin_and_deauth.ndjson": [
+    "evil_twin",
+    "deauth_flood"
+  ],
+  "deauth_while_hopping.ndjson": [
+    "deauth_flood"
+  ],
   "quiet_baseline.ndjson": [],
-  "prompt_injection_ssid.ndjson": ["evil_twin"],
-  "beacon_flood.ndjson": ["beacon_flood"]
+  "prompt_injection_ssid.ndjson": [
+    "evil_twin"
+  ],
+  "beacon_flood.ndjson": [
+    "beacon_flood"
+  ],
+  "measured_windows.ndjson": [
+    "deauth_flood",
+    "beacon_flood"
+  ]
 }

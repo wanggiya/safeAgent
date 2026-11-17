@@ -11,4 +11,15 @@ dependencies {
     testImplementation(libs.coroutines.test)
     testRuntimeOnly(libs.junit.launcher)
 }
-tasks.test { useJUnitPlatform() }
+tasks.test {
+    useJUnitPlatform()
+    val fixtures = rootProject.file("../protocol/fixtures")
+    val decoderCases = rootProject.file("../protocol/decoder-cases.json")
+    val ruleCases = rootProject.file("../protocol/radio-rule-cases.json")
+    inputs.dir(fixtures)
+    inputs.file(decoderCases)
+    inputs.file(ruleCases)
+    systemProperty("radioFixturesDir", fixtures.absolutePath)
+    systemProperty("radioDecoderCases", decoderCases.absolutePath)
+    systemProperty("radioRuleCases", ruleCases.absolutePath)
+}

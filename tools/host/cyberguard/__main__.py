@@ -1,5 +1,4 @@
 import argparse, os, sys
-from .events import Event
 from .agents import Orchestrator
 from .llm.router import LLMRouter, OpenAICompat
 
@@ -42,10 +41,7 @@ def main():
         p.error("use --simulate, --replay FILE or --serial PORT")
     orch = Orchestrator(None if a.no_llm else build_router())
     for l in lines(a):
-        e = Event.from_json(l)
-        if not e:
-            continue
-        for r in orch.handle(e):
+        for r in orch.handle_line(l):
             f = r["finding"]
             print(f"[{f.severity.upper()}] {f.kind}: {r['explanation']} (via {r['via']})")
             print("   actions:", [x.name for x in r["actions"]])

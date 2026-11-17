@@ -45,6 +45,11 @@ dependencies {
     implementation(libs.compose.material)
     implementation(libs.activity.compose)
     implementation(libs.coroutines)
+    // MIT; CDC serial adapter for the ESP32 native USB port. See ADR-14.
+    implementation(libs.usb.serial)
+    // Explicitly pin the already transitive compat receiver API for USB permissions.
+    implementation(libs.androidx.core)
+    implementation(libs.serialization)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.compose)
     androidTestImplementation(platform(libs.compose.bom))

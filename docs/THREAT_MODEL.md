@@ -1,5 +1,41 @@
 # Threat model and security claims
 
+A2 v7 queued-read experiment (2026-11-17): replacing periodic USB bulk-read timeouts
+does not establish the old corruption cause or guarantee delivery. Blocking native
+read/close may stall; bounded caller wait and a process lease prevent accumulating
+replacement readers,without force-killing native workers. Fake lifecycle tests and
+offline UI passed; actual USB delivery/cancel remain UNTESTED. Core validation and
+data-quality warnings stay strict. See status/A2_QUEUED_READ_2026-11-17.md.
+
+F1-M correction (2026-11-16): firmware source 0.3.0 adds measured windows, subtype
+counts, RX validity/channel filtering and explicit pause/drop/error metadata.
+Software tests/build pass, hardware UNTESTED. This addresses source-level
+measurement gaps; it does not retroactively validate earlier readings or prove
+the cause of old JSON failures. Legacy metadata-free events remain approximate.
+Even measured counts include retries and cannot prove malicious intent, victim
+impact, continuous RF coverage or unique incidents. See ADR-16 and
+status/F1_MEASUREMENT_2026-11-16.md.
+
+Radio evidence review (2026-11-16): clean USB data quality does not validate sensor
+classification or calibrated rates. Firmware 0.2.2 combines deauth/disassoc counts,
+does not normalize actual window duration or bin callbacks by received channel,
+and pauses sensing during scans. DeauthFloodRule fires per three qualifying
+same-channel observations within 60 s and has no incident grouping/cooldown;
+hopping gaps are unobserved time, not proven continuous high traffic. Repeated
+triggers are not distinct attacks. Threshold tuning remains F2; no tuning in this
+A2 review. See status/A2_V6_RADIO_REVIEW_2026-11-16.md.
+
+## A2 v6 data-quality boundary (2026-11-16)
+
+An uninterrupted USB connection can still carry an incomplete/malformed stream.
+Per-connection quality exposes known rejections, sequence anomalies and explicit
+phone queue loss; NO_ANOMALIES_OBSERVED is not a security or reliability guarantee.
+Serial-API byte accounting cannot prove firmware/driver delivery. Shutdown discards
+and concurrent counter snapshots must not be treated as confirmed active loss.
+Only bounded numeric/enum syntax metadata is saved, never bad-row bytes or parser
+exception text. Root cause of the v5 field errors remains unverified. See
+status/A2_STREAM_QUALITY_2026-11-16.md.
+
 ## Assets
 Phone connectivity and availability; user privacy; enforcement policy; model/backend credentials; incident integrity; accessory identity and approval keys.
 
@@ -44,3 +80,67 @@ Bound block scope/duration, validate proposals, support rollback, minimize data,
 
 ## Claims permitted after testing
 Use precise wording: 'blocked these scripted destinations under these tested conditions'; 'identified X of Y labeled scenarios'; 'accessory rejected these altered/replayed requests.' Do not generalize a small demonstration into universal protection.
+
+
+## Radio detector limits verified in A1 (2026-11-14)
+
+Radio findings are heuristics, not authenticated attack confirmation and never
+initiate enforcement. Mixed-security APs can be legitimate. Channel hopping and
+state caps can miss evidence. Receivers bound input before parsing; detector state
+is bounded by channel range and 2048 SSIDs with 32 BSSIDs each. New identities are
+ignored at capacity while retained identities can update. No TTL is implemented,
+so old AP evidence can persist until reset. Invalid lines, sequence gaps, source
+changes and uptime rollback clear evidence; duplicate/older sequence numbers are
+ignored. Missing sequence numbers cannot prove continuity. The USB adapter must
+reset state at connection boundaries. Synthetic parity checks passed, but real
+baseline false-positive tuning remains F2 and live phone integration remains A2.
+
+
+## A2 transport bounds (2026-11-14; hardware UNTESTED)
+
+Native USB identifiers select the sensor but are not authentication. Only valid
+ESP32-source events are consumed. A 64 KiB chunk queue and 8192-byte line bound
+limit retained input. Overflow ends a session, invalid lines reset evidence,
+15 seconds without valid events triggers retry, and each connection gets fresh
+rules. A hostile device can still flood CPU or force retry/denial of service;
+these bounds do not prove timing or power safety. No external strings are copied
+to live diagnostics or used as commands. The sole configuration command is
+structured JSON with locally validated channel 1..11 or hopping. A2 findings are
+counted only and cannot authorize enforcement. Physical phone/board power and
+reconnect reliability still require the recorded acceptance procedure.
+
+A2 diagnostic v3: rejection details are fixed validation codes and a bounded byte
+count, not raw frames, field values or exception messages. Finding diagnostics use
+a closed type enum and counts/timestamps only. Such counts do not establish an
+attack, unique incidents, or safe thresholds in the field. Repeated rejected rows
+reset evidence and may reduce detection coverage; do not silently relax validation
+to hide them. Root cause of the user-reported v2 rejections remains unresolved.
+
+A2 v4 saves only numeric/closed-enum diagnostic metadata on the phone, one latest
+atomic snapshot capped at 128 KiB, reads bounded/strict UTF-8, with explicit stale
+labelling. No raw event, SSID/BSSID or free-text finding summary is retained. An
+old saved report never establishes a live connection or protection status. Sensor
+mode acknowledgements and sequence counters remain unauthenticated observations.
+Numeric deauth evidence reports the firmware's window counts; it does not establish
+normalized rates, distinct attackers, or six distinct incidents. Source counting
+limitations and still-UNVERIFIED findings are recorded in the batched A2 report.
+
+A2 v5 replaces an independent timeout around channel receive with a select idle
+clause to avoid cancelling an already-selected byte chunk while continuing the
+same connection. A virtual-time regression reproduces old loss and preserves
+new delivery. Actual service cancellation still ends/discards its connection; this
+is not a guarantee against sensor/USB loss. Field rejection root cause remains
+unproven. See status/A2_RECEIVE_RACE_2026-11-15.md.
+
+## Phone posture v1 limitations (A4, 2026-11-15)
+
+Read-only metadata checks do not inspect app code/messages, prove malware absence,
+audit every profile or establish vendor patch support. Patch age depends on device
+date and a documented 180-day review heuristic. Installer attribution, accessibility,
+admin/CA/VPN/proxy presence and permission combinations are clues, not compromise
+proof. Requested install/overlay capability is distinct from an actual grant.
+Caps/missing metadata are explicit; UNKNOWN cannot become PASS through absence
+of visibility. No automatic remediation or model access to SDK handles. New normal
+QUERY_ALL_PACKAGES visibility is scoped to personal local metadata inventory with
+manual Run; labels sanitized/bounded, held in memory, omitted from exported summary.
+No network upload. See ADR-15 and status/A4_PHONE_POSTURE_VALIDATION.md.

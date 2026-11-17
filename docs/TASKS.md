@@ -53,6 +53,29 @@ Record ≥30 min in: home, a café/public place (receive-only), and fixed-channe
 Redact SSIDs/BSSIDs, add to protocol/fixtures with expected.json entries (normally `[]` = no false alarms).
 Done when: no false positives on real baselines; thresholds and rationale noted in docs/THREAT_MODEL.md.
 
+### F1-M Correct passive measurement windows — `DOING` (partial hardware verified; phone stream acceptance failed)
+Read: docs/status/A2_V6_RADIO_REVIEW_2026-11-16.md, docs/ESP32_PROTOCOL.md,
+firmware/esp32s3/README.md, protocol/event.schema.json, core/radio and tools/host.
+Scope: additive v1 measured-rate metadata, subtype counts, RX validation, channel
+attribution, window/pause and TX-drop diagnostics; matching Python/Kotlin validation.
+Keep legacy fixtures/thresholds and passive-only minimal commands. No flash in software phase.
+Verify: native C++ receive/window tests, firmware build, both shared replay/decoder
+suites, Android build/lint. Hardware is UNTESTED until one later batched flash/check.
+Do not work on A2 acceptance, F2 tuning or A3 grouping in this card.
+Verified: native C++ tests; fw 0.3.0 build SUCCESS (5.72 s), 258 JVM tests,
+160 Python tests in Ubuntu, Android build/lint. No flash/app install. Exact results,
+limits and later hardware commands: docs/status/F1_MEASUREMENT_2026-11-16.md.
+Continuation: app/test APKs installed on Samsung; report/offline UI instrumentation
+passed `OK (1 test)`, 7.791 s. Subsequent one flash to0.3.0 succeeded. Windows
+steady probe passed212/212 rows,140 measured samples,zero gaps/invalid rows or
+TX-drop/channel-error deltas; first failed capture retained, inter-probe reboot
+cause UNVERIFIED. Phone measured stream still UNTESTED. Details:
+docs/status/F1_MEASUREMENT_HARDWARE_2026-11-16.md.
+2026-11-17 phone report:56m58.062s,9947 valid,6382 measured/0 legacy,
+but2 PREFLIGHT JSON_SYNTAX rows (both225 bytes),6 missing positions. No queue/
+framer discard or reported firmware TX errors. Quality DEGRADED; no clean pass.
+No further blind soak/reflash. See docs/status/F1_PHONE_MEASUREMENT_2026-11-17.md.
+
 ### F3 BLE passive scan → `ble_seen` — `TODO` (needs F1)
 NimBLE-Arduino passive scan; rate-limited events; schema already defines `ble_seen`. Measure how much
 Wi-Fi sensing time is lost (radio coexistence). Add tracker-detection rule spec (same unknown device
@@ -64,7 +87,7 @@ Add `jsonschema` validation of fixtures to pytest; add `--stats` (events/s, seq 
 ---
 
 ## Phase 2 — Android
-### A1 Port radio rules to Kotlin core with shared fixtures — `TODO` (can start now, no hardware)
+### A1 Port radio rules to Kotlin core with shared fixtures — `DONE` (2026-11-14; no hardware required)
 Read: tools/host/cyberguard/{events,rules}.py, protocol/fixtures/*, android/core sources, docs/PROJECT_STRUCTURE.md.
 Do: new package `dev.phonedefender.core.radio`: `SensorEvent` (strict NDJSON decoder, rejects like the
 Python `from_json`), `Finding`, `DeauthFloodRule` (per-channel, window), `EvilTwinRule` (bounded memory),
@@ -74,17 +97,98 @@ Tests: parametrized test that loads every `protocol/fixtures/*.ndjson` (path fro
 pointing at `../../protocol/fixtures`) and asserts `expected.json`; plus unit tests mirroring tools/host/tests.
 Done when: `gradlew.bat :core:test :simulation:test` green on Windows (existing 41 tests + new ones); test count recorded.
 
-### A2 USB-OTG sensor link — `TODO` (needs A1, F1)
-`usb-serial-for-android`; device filter for ESP32-S3 native USB (VID 0x303A); permission flow; line reader
-with max line length; bounded queue; foreground service type `connectedDevice`; reconnect; "sensor offline" state.
-Sends `set_channel_mode fixed` with the phone's current AP channel when known, else hop.
-Done when: on your phone, live events flow into RadioRules; unplug/replug 20× without crash (log it).
+Verified: 138 JVM tests (104 core, 34 simulation); 136 Python tests on Windows and WSL.
+Shared fixtures, 68 decoder cases and 14 rule traces pass. See docs/status/A1_RADIO_VALIDATION.md.
+Live USB/UI remain UNVERIFIED; no dependencies added, commit or push.
+
+### A2 USB-OTG sensor link ? `DOING` (batched phone update; hardware acceptance pending)
+Active 2026-11-17 scope: preserve measured report,offline fragmentation/preflight
+and pinned-driver review,then queued-read experiment with fake lifecycle and phone
+UI checks. No F1-M firmware edits,acceptance relaxation,reflash or blind soak.
+Preserved later11636-event report; three synthetic probes added,261 JVM tests
+passed (simulation up-to-date). No preflight/framer production defect reproduced;
+timed USB reads/SDK buffering remain hypotheses. No runtime/firmware update.
+Evidence,next bounded experiment: docs/status/A2_RECEIVE_INVESTIGATION_2026-11-17.md.
+Queued-read continuation: v7 experiment uses queued requests with close-before-wait,
+2s caller budget and process lease to prevent stalled-reader accumulation. Batched
+phone lifecycle/report/UI tests and installation; no firmware change. Actual USB
+still UNTESTED. See docs/status/A2_QUEUED_READ_2026-11-17.md.
+v7 installed: build/lint passed,261 JVM XML tests retained (tasks up-to-date),
+device `OK (17 tests)` in89.09s. Original USB wake0 restored/read back0. No board
+use/flash; next action requires phone to ESP32 USB-OTG. No commit/push.
+Subsequent v7 user USB sample:8m48.954s,1625 valid,0 rejected/gaps/interruptions,
+1006 measured/0 legacy,250903 bytes accounted,framing balanced. Short reception
+evidence only; native Stop/cancel/detach and intermittent fix UNVERIFIED. Next is
+one Stop check with the cable unchanged. A2 remains DOING; no further blind soak.
+User Stop report:2377 valid,0 rejected/gaps,1470 measured/0 legacy;closed summary
+present,no shutdown timeout shown. Same run extended to12m59.100s. One reception/
+cleanup observation,not reliability or reconnect acceptance. No more sensor tests
+for this batch; next Windows/Git review. A2 remains DOING.
+Read: docs/status/A2_USB_VALIDATION.md, docs/status/A2_BATCHED_PHONE_VALIDATION.md,
+docs/ESP32_PROTOCOL.md, android/core/.../radio and android/app/.../sensor.
+Scope: native USB CDC filter 303A:1001, permission flow, bounded framing/queue,
+connectedDevice foreground service, reconnect/offline state, safe numeric diagnostics.
+Request supported known AP channel or hopping; label mode requested until matching ack.
+Done when: live events reach RadioRules on the phone and 20 physical reconnect outcomes
+are recorded without crash. Offline simulations do not replace USB acceptance.
+
+Software: strict shared parser/rules, diagnostic v4 installed; 175 JVM tests passed,
+Android build/lint passed. Saved-report device tests: OK (3 tests), 0.31 s.
+Full UI run: six existing checks passed; new copy feedback hit a UI-thread error,
+fixed and targeted check passed: OK (1 test), 7.047 s. Expanded saved-clipboard
+check passed: OK (1 test), 6.857 s. Actual process restart preserved saved report
+(hash comparison PASS); keep-awake restored to 0. All seven UI checks passed across
+separate runs, plus three file tests. No new dependencies or firmware flash.
+V4 batches numeric trigger evidence, sequence diagnostics, mode ack and one bounded
+private saved snapshot so one later hardware session can collect these together.
+
+Hardware evidence: five historical recoveries plus three cumulative v2 recoveries
+across builds, not a 20-cycle pass. Two v2 invalid rows remain unexplained. Latest
+user-supplied v3 sample: 1400 events, zero rejected/interrupted, six DEAUTH_FLOOD
+heuristic firings (not confirmed attacks). V4 user report (2026-11-15): 14084 rows, 6 JSON_SYNTAX rejections in
+connection 1, 0 findings, hopping acknowledged, one intentional unplug/recovery.
+Connection 2: 2626 samples with zero sequence anomalies. Nine recoveries across
+builds, not full acceptance; syntax rejection root cause remains UNRESOLVED.
+Offline escape/framing probes passed: 178 JVM tests, BUILD SUCCESSFUL in 1m 28s;
+no production/device update or additional physical cycle. User requests minimizing cable swaps; keep board disconnected
+through phone checks. Record historical outcomes separately; do not demand a new
+physical cycle solely to test report controls.
+
+2026-11-15 receive fix v5: selected-chunk loss under an independent receive timeout
+reproduced offline; idle select helper preserves the chunk under the same schedule.
+180 JVM tests, build/lint passed; v5 installed, report UI check OK (1 test),
+7.205 s. Keep-awake restored/read 0; app reopened.
+Later saved v4 report had two missing seq positions; neither these nor the six
+syntax failures are proven caused by the race. Actual v5 USB remains UNTESTED.
+Details: docs/status/A2_RECEIVE_RACE_2026-11-15.md.
+
+Details, exact commands, previous failures and open limits: the two A2 validation
+reports. No commit/push; do not mark DONE until hardware acceptance is complete.
+
+2026-11-16 user-supplied long v5 report: 30351 valid events, 5 JSON_SYNTAX rows,
+361 missing sequence positions, 220 DEAUTH_FLOOD heuristic firings, no interruptions.
+No clean stream/attack/root-cause pass. Stay on A2 for loss/failure attribution and
+explicit stream-quality reporting. Diagnostic v6 now implements per-connection
+quality state, byte/framing accounting and content-free syntax metadata; hardware
+attribution remains UNVERIFIED. See docs/status/A2_STREAM_QUALITY_2026-11-16.md.
+v6 installed: 235 JVM tests, 136 Python tests, build/lint and nine real-phone UI
+tests passed (84.309 s); USB stay-awake restored/read back 0. No firmware write.
+No new blind soak requested. Evidence/limits: docs/status/A2_USB_VALIDATION.md.
+
+2026-11-16 user-supplied v6 sample: 900.109 s, 2662 valid events, zero rejected
+rows/sequence anomalies/interruptions; all 293014 serial-API bytes accounted for,
+framing balanced. 47 DEAUTH_FLOOD triggers remain heuristics. Offline source review
+and four shared synthetic traces document repeated triggers, hopping/window limits
+and firmware measurement gaps without tuning thresholds. No production update or
+firmware flash. See docs/status/A2_V6_RADIO_REVIEW_2026-11-16.md. A2 remains DOING.
+Review verification: 239 JVM tests (zero failures/errors; simulation up-to-date),
+140 Python tests passed. Measurement corrections remain proposed, not implemented.
 
 ### A3 Radio findings UI + notifications — `TODO` (needs A2)
 Findings list/detail; template explanations (port `TEMPLATES` from tools/host agents.py); notification
 channel per severity; must label simulated vs live findings.
 
-### A4 Posture Auditor v1 ("loophole" checks) — `TODO` (can start after A1)
+### A4 Posture Auditor v1 ("loophole" checks) — `DONE` (2026-11-15; Android v1 with explicit visibility limits) (can start after A1)
 Core: `PostureCheck` interface + pure logic over a `DeviceState` snapshot (testable on JVM).
 App: `AndroidDeviceStateReader` collecting: screen lock set (KeyguardManager), OS version + security patch
 level, developer options/USB debugging (Settings.Global), unknown-sources installers, apps with
@@ -93,6 +197,16 @@ current Wi-Fi security type, apps not installed from a store (installer package)
 permission combos (SMS + accessibility, overlay + accessibility, etc.).
 Each finding: severity, plain explanation, a "fix it" Settings deep link. Read-only — never changes settings.
 Done when: JVM tests for every check; real run on your phone listed in IMPLEMENTATION_STATUS.md.
+
+Verified: 14 pure-core checks, Android reader and live read-only screen installed.
+228 JVM tests (48 new posture cases), build/lint passed with the documented
+single package-visibility lint exception (ADR-15). Samsung device UI OK (1 test)
+14.096 s; main UI + real reader OK (9 tests), 86.133 s. Actual snapshot: API33,
+reported patch 2024-05-01, 368 app records, partial inventory due permission limit.
+No automatic changes/model/network calls, new dependencies, board use or data clear.
+USB keep-awake restored/read 0. Scope/coverage/initial stalled UI attempt and remaining
+UNVERIFIED platform limits: docs/status/A4_PHONE_POSTURE_VALIDATION.md.
+No commit/push. A2 hardware acceptance remains a separate open card.
 
 ### A5 Persist sensor events/findings in Room — `TODO`
 New entities + **migration 1→2 with migration test** (schema v1 is exported). Bounded retention.
@@ -132,6 +246,25 @@ I2 SwiftUI shell + CoreBluetooth link. I3 DNS filter via NetworkExtension. I4 Lo
 ---
 
 ## Git maintenance
+### G3 Checkpoint accumulated verified work — `DONE` (local checkpoint 2026-11-17; no push)
+Read: AGENTS.md, docs/PROJECT_STRUCTURE.md, docs/ARCHITECTURE.md,
+docs/status/IMPLEMENTATION_STATUS.md and feature validation reports.
+User requests continued work with Git checkpoints when needed. Scope: review
+accumulated A1/A2/A4/F1-M changes, scan publication candidates for credentials and
+generated/private artifacts, create focused local commits using configured human
+identity, retain unresolved validation limits. No push/history rewrite in this card.
+Keep schema/firmware/Python/Kotlin measurement contract in the same commit.
+Done: reviewed path manifest,clean staged checks,local commits/identities checked,
+final clean working tree or remaining files explained. Preserve existing source
+and prior test evidence; no feature implementation/device operations in G3.
+Reviewed89 candidate files in4 groups; heuristic credential scan0 matches and
+generated/private samples confirmed ignored. Local branch checkpoint/phase2-2026-11-17:
+5fc952b shared radio/measurement contract,776f8be pure posture,d01be83 Android
+integration,then validation/phase-gate documentation commit. Configured human
+identity retained,no AI trailers. Final staged/tree checks are part of this
+checkpoint; no source tests rerun because runtime content unchanged. Main/remote
+untouched. Scope/results: docs/status/GIT_CHECKPOINT_2026-11-17.md.
+
 ### G2 Publish consolidated main and require owner review — `DONE` (2026-11-13)
 Read: AGENTS.md, docs/PROJECT_STRUCTURE.md, docs/status/IMPLEMENTATION_STATUS.md.
 Scope: publish the already staged consolidation using the configured human identity; retain public

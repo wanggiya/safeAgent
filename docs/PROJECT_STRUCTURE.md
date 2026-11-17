@@ -1,5 +1,16 @@
 # Project structure
 
+A2 v7 adds app/sensor/QueuedSensorReader.kt and fake-transport Android lifecycle
+tests. Native handles stay in app; no core Android imports,new modules or
+dependencies. See status/A2_QUEUED_READ_2026-11-17.md.
+
+F1-M additions: firmware/esp32s3/include/measurement.h (platform-independent
+measurement logic), test/native/measurement_test.cpp (offline C++ verification),
+core/radio/SensorMeasurement.kt and tools/host/cyberguard/measurement.py (matching
+contract validation). Existing modules and dependency directions are unchanged.
+Status: software and partial hardware verified; phone measured profile observed
+but malformed rows/gaps persist. See docs/status/F1_PHONE_MEASUREMENT_2026-11-17.md.
+
 ```text
 safeAgent/
 ├── AGENTS.md                  ← rules for every AI coding agent (read first)
@@ -32,10 +43,10 @@ safeAgent/
 │
 ├── android/                   ← Gradle multi-project (Kotlin)
 │   ├── core/                  ← pure Kotlin/JVM: domain, PolicyEngine, Investigation, recovery, ports
-│   │                             (planned packages: radio/, posture/, model/ — no Android imports)
+│   │                             (implemented: radio/, posture/; planned: model/ — no Android imports)
 │   ├── simulation/            ← fake provider/clock/enforcer, scenario runner, CLI demo
 │   ├── storage/               ← Room adapter (Android library)
-│   ├── app/                   ← Compose UI, ViewModels, (planned) services: sensor link, VPN, posture
+│   ├── app/                   ← Compose UI, ViewModels, USB sensor service, posture screen; planned: VPN
 │   └── gradle/                ← wrapper + version catalog
 │
 ├── tools/
@@ -65,3 +76,25 @@ safeAgent/
 | A new allowed action | `PolicyEngine` + `Policy` + THREAT_MODEL "permitted actions" | rejection tests first |
 | UI | `android/app` | Compose UI test |
 | Firmware feature | `firmware/esp32s3/src` | serial log on real board, recorded to `lab/recordings` |
+
+
+A2 software update (2026-11-14): `android/app/.../sensor/` implements Android USB
+permission, CDC transport, foreground lifetime and aggregate live status UI.
+`core.radio.SensorLineFramer` supplies bounded byte framing without Android imports.
+The adapter has partial user-supplied live evidence; full hardware acceptance remains pending; see
+status/A2_USB_VALIDATION.md. VPN/posture/model adapters remain planned.
+
+A2 v4 adds pure core SensorTelemetry and numeric-only evidence projection. The
+Android SensorReportStore keeps one bounded private diagnostic file, not raw events
+or the planned A5 Room event archive. See status/A2_BATCHED_PHONE_VALIDATION.md.
+
+A4 (2026-11-15): core/posture contains pure DeviceState/check logic; app/posture
+contains Android metadata collection, ViewModel, non-exported Activity and fixed
+Settings navigation. Inventory stays in memory; copied summary excludes app names.
+This is independent of ESP32/USB and has no enforcement or model handle.
+Scope and actual tests: status/A4_PHONE_POSTURE_VALIDATION.md.
+
+A2 v6 (2026-11-16): core/radio/SensorStreamQuality.kt defines byte/frame accounting,
+per-connection data quality and content-free syntax metadata. app/sensor collects
+and displays it, retaining bounded closed-session summaries in the existing private
+report. No module/dependency/schema change. See status/A2_STREAM_QUALITY_2026-11-16.md.

@@ -1,5 +1,30 @@
 # Architecture
 
+A2 v7 experiment: app/sensor/QueuedSensorReader owns blocking USB read/close,
+with close-before-wait,bounded completion and a lease against stalled replacements.
+Core select/framing/validation stay unchanged. One short real reception/Stop
+observation is user-reported; intermittent root cause/full reliability UNVERIFIED.
+See status/A2_QUEUED_READ_2026-11-17.md and ADR-17.
+
+F1-M (software and partial hardware verified; phone stream errors unresolved): additive measured-window v1 metadata is
+produced by pure firmware measurement.h plus the ESP32 adapter, validated by pure
+core SensorMeasurement/Python measurement, and projected numerically by existing
+SensorTelemetry into the app report. No module/dependency or agent/tool changes.
+Rate rules use normalized per_s for measured events and retain legacy replay
+behavior. RF pauses/drop limits stay separate from USB session quality. See
+status/F1_MEASUREMENT_2026-11-16.md and ADR-16.
+
+## A2 receive diagnostics v6 (2026-11-16)
+
+The Android serial reader feeds a bounded channel, core line framer and strict
+decoder, then deterministic radio rules. Pure core snapshots assess per-connection
+data quality; Android status/UI/private report display it. Explicit byte accounting
+starts at the serial API, not at firmware transmission. A degraded stream remains
+visibly incomplete while valid rows continue to detection. Model interpretation and
+policy enforcement are not connected to this diagnostic path. Content-free syntax
+metadata and bounded closed-session summaries assist attribution without storing
+raw rows. Details and honest verification: status/A2_STREAM_QUALITY_2026-11-16.md.
+
 Status 2026-11-13: unified design. Merges the original "Phone Defender" plan (Android VPN + bounded
 investigation agents, ESP32 as approval companion) with the "ESP32 CyberGuard" plan (ESP32 as passive
 Wi-Fi/BLE sensor, cloud/local LLM router). The original documents are kept in `docs/archive/`.
@@ -101,7 +126,7 @@ else                                                   -> TemplateProvider (no L
 ## 7. ESP32 ↔ phone transports
 | Phone | Primary | Notes |
 |---|---|---|
-| Android | USB-C OTG, CDC serial (`usb-serial-for-android`) | Phone powers the board; most reliable; needs USB host permission. |
+| Android | USB-C OTG, CDC serial (`usb-serial-for-android`) | Phone acts as USB host; power/cable compatibility must be tested; needs USB permission. |
 | Android | BLE GATT (fallback) | Same NDJSON, chunked with seq/last framing. |
 | iPhone | BLE GATT only | Generic USB serial is not available to iOS apps; Lightning needs MFi. |
 Implement BLE in firmware by Phase 5 so iOS is not blocked later.
@@ -132,3 +157,56 @@ work profiles, and other VPN apps need explicit testing. Android 11+ package vis
 
 ## 11. Code layout mapping
 See PROJECT_STRUCTURE.md. Detailed core workflow/state machine design: CORE_WORKFLOW_DESIGN.md.
+
+
+## Implemented radio core (A1, 2026-11-14)
+
+`core.radio` now provides a bounded protocol-v1 decoder and passive deauth, beacon
+and mixed-security AP heuristics. Python and Kotlin share replay expectations and
+boundary vectors. This layer returns data-only findings without a model or
+enforcement path. Android USB input (A2), findings UI (A3) and investigation
+integration (A6) remain planned. See status/A1_RADIO_VALIDATION.md for verified scope.
+
+
+## Android USB adapter (A2 software, 2026-11-14)
+
+The app now contains sensor/ with a user-started connectedDevice foreground
+service. Private USB permission handling precedes startup; a 32x2048-byte queue
+and 8192-byte line framer feed strict core.radio decoding. Disconnect, corruption
+and queue loss reset evidence. Reconnect needs an existing grant or a new user
+grant in the visible app. Startup requests a known supported AP channel or hop.
+The UI separates aggregate live connection diagnostics from simulated results.
+Software and offline phone UI checks passed; live phone/board power, events and 20-cycle
+acceptance remain UNTESTED. No findings persistence, attack notifications or
+radio enforcement was added. See status/A2_USB_VALIDATION.md.
+
+A2 diagnostic v3 adds fixed validation-detail and heuristic-kind counts/timestamps
+to the existing bounded connection report. It retains no raw event or identifier.
+Shared decoder acceptance and rule thresholds remain unchanged; A3 finding details
+and notifications are still pending. User-supplied v2 reports support live sensing
+and three recoveries, with two unexplained rejections and five unclassified heuristic
+firings. This is partial evidence, not full USB acceptance. See status/A2_USB_VALIDATION.md.
+
+A2 v4 batches numeric-only diagnostic evidence, per-connection sequence telemetry,
+mode acknowledgement and one private saved report. Android file persistence stays
+in app; core has no Android/storage handle. Saved reports may be stale and never
+set live status on restart. This is diagnostic snapshot storage, not A5 raw/event
+retention. Hardware acceptance remains pending; see status/A2_BATCHED_PHONE_VALIDATION.md.
+
+A2 v5 uses pure-core receiveSensorChunk (coroutines select) for idle wakeups without
+an independent timeout cancelling an already-selected byte chunk. App USB and
+file ownership stay in app; no new dependencies. Regression/source evidence and
+remaining field limits: status/A2_RECEIVE_RACE_2026-11-15.md.
+
+## Implemented phone posture v1 (A4, 2026-11-15)
+
+User-triggered AndroidDeviceStateReader collects current-profile OS/security and
+app-capability metadata; pure core PostureAuditor returns 14 bounded data-only
+results. The phone screen separates observed/review/unknown outcomes and exposes
+only user-initiated Settings links. No model, enforcer or automatic settings write.
+Explicit partial coverage prevents treating missing app/permission data as clean.
+Inventory is local/in-memory; summaries exclude app names. A4 is verified on one
+Samsung Android13 phone; other platform/OEM/profile coverage remains unverified.
+This gives the project a second observation source beyond radio; A6 live incident
+integration and optional LLM explanations remain planned. See
+status/A4_PHONE_POSTURE_VALIDATION.md and ADR-15.

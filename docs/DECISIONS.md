@@ -46,7 +46,7 @@ input events. Any PR adding USB HID is rejected.
 
 **ADR-09 — Kotlin core is canonical; share it with iOS via Kotlin Multiplatform (to be validated).**
 android/core has no Android imports; only `java.net.InetAddress`, `java.security.MessageDigest`,
-`java.util.UUID` need expect/actual replacements. Python tools/host is developer tooling only and mirrors
+`java.util.UUID` and the radio decoder?s `java.nio` UTF-8 support need expect/actual replacements. Python tools/host is developer tooling only and mirrors
 radio rules for desk testing; parity enforced by protocol/fixtures/expected.json. Validate in task I1.
 
 **ADR-10 — Firmware: Arduino-on-PlatformIO for Phase 1, re-decide before Phase 5.**
@@ -77,3 +77,111 @@ Exact board/module/USB wiring; phone OS/RAM and host power; forwarding-library l
 
 ## Terminology
 Real time means measured detection/enforcement latency within the tested scope, not instantaneous model reasoning. Learning means retaining verified evidence and evaluating candidate improvements. Private model may mean fully on-phone, self-hosted on your infrastructure, or an external API with account-specific settings; record which one applies.
+
+
+## ADR-13: bounded v1 receivers and connection-scoped evidence (2026-11-14)
+
+Keep the firmware/schema contract unchanged and accept a bounded subset on host
+and Kotlin receivers. Share decoder and rule trace vectors in protocol/ in addition
+to existing fixture expectations. Reject duplicate keys, invalid Unicode and
+out-of-range values before detector use. Retain at most 2048 SSIDs and 32 APs per
+SSID, ignoring new identities at capacity while allowing retained updates; this
+bounds memory but can miss new identities and retains stale evidence until reset.
+Use one serialized RadioRules instance per connection. Invalid input, sequence
+gaps, source changes and uptime rollback reset evidence; duplicate/older sequences
+are ignored. Future transports must reset on reconnect. Findings remain data-only.
+No TTL, sensor authentication, live transport or enforcement is claimed by A1.
+
+
+## ADR-14: Android USB adapter isolation and user-controlled lifetime (2026-11-14)
+
+Use usb-serial-for-android 3.9.0 (MIT; notice packaged in APK) for native CDC, with
+JitPack restricted to that module. Pin AndroidX core 1.15.0 explicitly for private
+compat receiver registration; it was already transitive. Use existing serialization
+1.9.0 for structured command JSON. Keep Android and USB dependencies in app.
+Filter the verified board's VID/PID 303A:1001, which does not authenticate it.
+Start the connectedDevice foreground service only after user USB permission;
+never auto-start on boot or request permission from the reconnect worker.
+Fail a session on bounded-queue overflow or 15 seconds without valid telemetry;
+reset evidence on retry rather than silently bridging missing input. Request fixed
+channel only when a supported channel 1..11 is known, otherwise hop. Keep aggregate
+connection diagnostics in memory with no raw identifiers; persistence is A5.
+Actual power, permission and reconnect acceptance remains UNTESTED.
+
+Sources: https://github.com/mik3y/usb-serial-for-android/tree/v3.9.0 ;
+https://github.com/mik3y/usb-serial-for-android/blob/v3.9.0/LICENSE.txt ;
+https://developer.android.com/develop/connectivity/usb/host ;
+https://developer.android.com/develop/background-work/services/fgs/service-types#connected-device
+
+ADR-14 diagnostic refinement (A2 v4): keep one private atomic phone snapshot,
+128 KiB cap, strict bounded reads, off-main writes and explicit stale label; save
+on monitoring transitions/periodically/orderly cleanup and user Copy. Do not
+restore live status from disk. Project only numeric finding evidence, whitelist
+kinds and cap recent entries to 20. This is not the A5 raw/event Room archive.
+Batch offline phone checks before one later hardware session to reduce connector
+swaps. Firmware counting concerns are documented without a firmware change or
+claim that they caused the reported findings. Source review and actual results:
+status/A2_BATCHED_PHONE_VALIDATION.md. No new dependencies.
+
+ADR-14 receive refinement (2026-11-15): an idle deadline must compete with channel
+receipt via select, not cancel a separately suspended receive and continue the same
+connection. A deterministic test shows a selected chunk lost by the old pattern
+and preserved by the replacement under an identical delayed dispatch. Service
+cancellation still ends the session. This fixes a demonstrated code defect without
+claiming it caused all field failures. Experimental idle-clause opt-in is confined
+to the small core helper on the existing pinned coroutines version. No dependency
+change. See status/A2_RECEIVE_RACE_2026-11-15.md.
+
+## ADR-15: user-triggered read-only posture metadata (2026-11-15)
+
+Keep policy logic in core/posture and SDK reads/Settings navigation in app/posture.
+No automatic fixes, app-content reads or posture model calls. Distinguish UNKNOWN
+from PASS and OBSERVED from trust; installer attribution, accessibility/admin/CA
+presence and permission combinations are review clues, not malware diagnoses.
+Use a documented 180-day patch-age review heuristic based on the device date,
+without inferring vendor support/available updates. Bound local app metadata and
+labels; copied summaries omit app names. No new dependency; java.time remains JVM
+code and needs review in the later KMP feasibility task.
+
+Declare QUERY_ALL_PACKAGES for this personal sideloaded security inventory including
+non-launcher apps. The existing architecture permits this use. Scoped launcher or
+intent queries do not generally provide the needed inventory. Suppress only
+QueryAllPackagesPermission on that single declaration with the rationale in the
+manifest; do not suppress other lint errors or claim Play approval. Distribution
+requires separate current policy/privacy review. No READ_SMS, installation, overlay,
+accessibility-service or device-admin permission is requested for safeAgent.
+Android limits still mean partial inventory, unknown per-app install/overlay grants,
+profile-restricted observations and implementation-specific CA alias coverage.
+References and actual validation: status/A4_PHONE_POSTURE_VALIDATION.md.
+
+## ADR-16: additive measured windows before radio threshold tuning (2026-11-16)
+
+Keep v1 envelope/event names and legacy metadata-free replay. Add optional strict
+measurement metadata and cumulative heartbeat diagnostics to schema first; require
+consistent count/duration/rate arithmetic in Python/Kotlin and host validator.
+New firmware emits separate subtype counts and floor-normalized per_s using
+overflow-safe arithmetic. Existing thresholds remain, so borderline outcomes may
+change appropriately with measured duration. F2 tuning is deferred until baselines.
+
+Pause count collection while emitting/switching/scanning, close/discard partial
+windows on mode/scan boundaries, and accept only valid same-channel RX callbacks
+in a successfully opened window. This sacrifices explicit observation time rather
+than attributing it to the wrong channel/duration. Pauses/discarded windows and
+RX/TX/channel errors are bounded numeric diagnostics. Retries are observations,
+not unique attacks. No payload retention, transmission command, dependency or
+permission added. Legacy/older receivers ignore optional fields and cannot enforce
+the new consistency profile; update phone first. RF gaps remain distinct from
+transport quality. Software build/tests pass; hardware UNTESTED. Detailed limits,
+compatibility and future batched validation: status/F1_MEASUREMENT_2026-11-16.md.
+
+## ADR-17: queued-read experiment with owned native shutdown (2026-11-17)
+
+Test the pinned USB3.9.0 timeout0 queued-request path instead of recurring500ms
+bulk reads. Upstream short-timeout risk is a hypothesis for our different workload,
+not a field diagnosis. Keep strict validation/detection and label report v7
+experimental. Native USB read is not coroutine-cancellable: close before waiting,
+use one shared2s caller budget and retain a process lease until read/close finish.
+Stalled native workers block replacements; no forced thread termination or success
+claim. Ownership stays in app; no new dependency,permission,firmware/schema change.
+Fake-transport lifecycle tests and offline phone UI are necessary but do not replace
+real USB validation. Details: status/A2_QUEUED_READ_2026-11-17.md.

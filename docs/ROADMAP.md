@@ -1,5 +1,14 @@
 # Roadmap and timeline
 
+Current checkpoint (2026-11-17): work is partway through Phase2,with Phase1 baseline/
+BLE tasks still open. A1 radio core and A4 posture are implemented; A2 has one clean
+short v7 reception/Stop observation,not full reliability acceptance. A3 live finding
+UI/notifications,A5 persistent radio history and A6 real investigation integration
+remain TODO. LLM providers remain Phase4 work; no live LLM agent runs on the phone.
+Dates below are original estimates,not current delivery commitments. TASKS.md and
+status/IMPLEMENTATION_STATUS.md are the authoritative verified state. Git checkpoint
+review is allowed before a phase is complete if open limitations remain explicit.
+
 Baseline: 2026-11-13. Assumes **one person, ~10–15 h/week, with AI coding agents** doing most typing.
 Dates are estimates; **gates, not dates, decide when a phase is done.** Full-time roughly halves durations.
 Task IDs refer to TASKS.md. Old milestone names (M0–M5 from CORE_WORKFLOW_DESIGN.md) are shown for mapping.

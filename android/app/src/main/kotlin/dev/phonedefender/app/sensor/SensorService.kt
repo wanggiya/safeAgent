@@ -208,6 +208,8 @@ class SensorService : Service() {
                         findingCounts[kind] = (findingCounts[kind] ?: 0) + 1
                         lastFinding = "${kind.name} at ${SystemClock.elapsedRealtime()} ms (connection $sessionId)"
                         val findingQuality = assessStreamQuality(telemetry.snapshot, sessionRejected, accounting.snapshot())
+                        dev.phonedefender.app.findings.RadioFindings.record(this@SensorService, finding,
+                            ObservationSource.LIVE, sessionId, SystemClock.elapsedRealtime(), findingQuality)
                         numericFindings += "${SystemClock.elapsedRealtime()} ms connection $sessionId: ${NumericFindingEvidence.from(finding).report()} quality=${findingQuality.state}"
                         if (numericFindings.size > 20) numericFindings.removeAt(0)
                         if (announcedFindings.add(kind)) SensorStatusStore.note("Connection $sessionId: heuristic ${kind.name}")

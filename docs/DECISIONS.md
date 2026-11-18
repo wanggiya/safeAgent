@@ -185,3 +185,19 @@ Stalled native workers block replacements; no forced thread termination or succe
 claim. Ownership stays in app; no new dependency,permission,firmware/schema change.
 Fake-transport lifecycle tests and offline phone UI are necessary but do not replace
 real USB validation. Details: status/A2_QUEUED_READ_2026-11-17.md.
+
+## ADR-18: bounded observation UI and opt-in alerts before agents (2026-11-17)
+
+Keep numeric projection/templates/grouping in core; Android permissions/notifications
+and UI stay in app. Templates include benign alternatives; no claim VPN prevents
+deauth or that a same-name AP is necessarily fake. At most50 process-local groups,
+keyed by source/kind/channel/connection,with60s quiet boundary. Preserve trigger
+count/latest evidence/worst quality. Not incident/AP identity; A5/A6 remain pending.
+Alerts default off. Explicit Enable action requests POST_NOTIFICATIONS on13+.
+Only new LIVE groups are candidates,globally separated by30s; SIM never alerts.
+One outstanding private notification per severity; immutable intents carry process
+epoch to reject stale IDs. Permission/channel denial and notification failure do
+not stop detection/listing. No protocol/firmware/rule/dependency/model changes.
+References: https://developer.android.com/develop/ui/compose/notifications/notification-permission
+and https://developer.android.com/develop/ui/views/notifications/channels.
+Verification/limits: status/A3_FINDINGS_2026-11-17.md.

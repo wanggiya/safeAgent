@@ -184,9 +184,20 @@ firmware flash. See docs/status/A2_V6_RADIO_REVIEW_2026-11-16.md. A2 remains DOI
 Review verification: 239 JVM tests (zero failures/errors; simulation up-to-date),
 140 Python tests passed. Measurement corrections remain proposed, not implemented.
 
-### A3 Radio findings UI + notifications — `TODO` (needs A2)
+### A3 Radio findings UI + notifications — `DONE-UNTESTED` (software/phone UI verified; live sensor alert pending)
 Findings list/detail; template explanations (port `TEMPLATES` from tools/host agents.py); notification
 channel per severity; must label simulated vs live findings.
+Authorized scope: read-only bounded in-memory observations/explanations,grouping,
+opt-in notification permission and phone tests. A2's short live evidence permits
+development,not full reliability acceptance. A5 persistence/A6 agents excluded.
+Implemented50-group list/detail,offline explanations,source/quality labels,60s
+quiet grouping and30s global alert-candidate rate. Alerts default off; explicit
+POST_NOTIFICATIONS opt-in.266 JVM tests and build/lint passed. Phone21-check run
+had2 substring-assertion failures; corrected A3 UI rerun OK3 tests in8.845s.
+Other19 passed including silent SIMULATION Android notification;21 distinct checks
+passed across runs,not one clean21-run. Wake0,permission denied,alerts-off restored.
+Real USB-triggered finding/alert and permission-dialog walkthrough UNTESTED.
+Details: docs/status/A3_FINDINGS_2026-11-17.md. No firmware/schema/dependency change.
 
 ### A4 Posture Auditor v1 ("loophole" checks) — `DONE` (2026-11-15; Android v1 with explicit visibility limits) (can start after A1)
 Core: `PostureCheck` interface + pure logic over a `DeviceState` snapshot (testable on JVM).

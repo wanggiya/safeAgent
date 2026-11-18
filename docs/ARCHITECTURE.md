@@ -1,5 +1,11 @@
 # Architecture
 
+A3 adds a read-only path from deterministic radio findings to bounded numeric
+observation groups,offline explanations and opt-in Android notifications. LIVE and
+SIMULATION remain separate; degraded trigger quality is sticky within a group.
+Grouping is not incident identity. No persistence/A6 workflow/model/enforcement
+connection is added. See status/A3_FINDINGS_2026-11-17.md and ADR-18.
+
 A2 v7 experiment: app/sensor/QueuedSensorReader owns blocking USB read/close,
 with close-before-wait,bounded completion and a lease against stalled replacements.
 Core select/framing/validation stay unchanged. One short real reception/Stop

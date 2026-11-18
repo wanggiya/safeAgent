@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- A4's local security inventory includes non-launcher apps; scoped intent queries
          cannot provide that inventory. Personal sideloaded prototype, not Play approval.
          Narrow lint exception and distribution limits documented in ADR-15. -->
@@ -27,5 +28,6 @@
         <service android:name=".sensor.SensorService" android:exported="false"
             android:foregroundServiceType="connectedDevice" />
         <activity android:name=".posture.PostureActivity" android:exported="false" />
+        <activity android:name=".findings.RadioFindingsActivity" android:exported="false" />
     </application>
 </manifest>

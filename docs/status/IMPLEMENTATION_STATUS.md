@@ -1,5 +1,33 @@
 # Implementation status
 
+## 2026-11-17 A3 software/phone UI complete; live radio alert pending
+
+Implemented core numeric observations/static explanations/50-group log;Android
+list/detail,SIM preview,sticky degraded evidence and opt-in per-severity alerts.
+Grouping60s quiet boundary/global30s candidate budget preserve counts,not incident
+identity. Raw summaries/identifiers not displayed. POST_NOTIFICATIONS requested
+only on user Enable;alerts default off. No A5/A6,LLM,enforcement,firmware/protocol/
+rule/dependency changes. A2 reliability remains open.
+
+Windows full JVM/app/lint/test build SUCCESS6m38s,127 tasks43/84;XML266 tests
+(232 core/34 simulation),0 failures/errors. Final app/harness build/lint SUCCESS
+1m28s,123 tasks17/106. Final test wait rebuild SUCCESS49s,105 tasks7/98.
+First install failed offline before settings changed;software reconnect then user
+debugging approval restored ADB. Both APKs installed. Old2377-event report preserved.
+
+Samsung SM-A037U Android13:21-check run Time98.15,2 failures in new UI substring
+assertions,19 passed including silent SIMULATION SDK delivery. Expected UI text
+was present. Corrected assertions only,test APK/lint SUCCESS30s (105 tasks7/98),
+reinstalled and A3 UI rerun Time8.845,OK3 tests.21 distinct checks passed across
+runs,not one clean21-run. Test899 cancelled;alerts preferencefalse,notification
+permission denied and USB wake0 restored/read back;MainActivity reopened.
+No data clear/board use/flash. Python/firmware not rerun because unchanged.
+git diff --check passed. Exact commands/failure history:A3_FINDINGS_2026-11-17.md.
+
+A3 DONE-UNTESTED for actual live USB-triggered finding/alert and permission-dialog
+walkthrough. Local checkpoint on its own feature branch using human identity;
+no push. Phone can remain on Windows for next card;no extra sensor soak requested.
+
 ## 2026-11-17 G3 local Git checkpoint (DONE; not pushed)
 
 User requested Git actions at appropriate checkpoints. Reviewed accumulated work

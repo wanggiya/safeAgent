@@ -1,5 +1,10 @@
 # Project structure
 
+A3 work: core/radio/RadioObservation.kt holds numeric summaries,templates and
+bounded grouping; app/findings owns in-memory StateFlow,notification SDK/permission
+and list/detail Activity. No core Android import,model SDK or Room migration.
+Verification: docs/status/A3_FINDINGS_2026-11-17.md.
+
 A2 v7 adds app/sensor/QueuedSensorReader.kt and fake-transport Android lifecycle
 tests. Native handles stay in app; no core Android imports,new modules or
 dependencies. See status/A2_QUEUED_READ_2026-11-17.md.

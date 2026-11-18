@@ -1,5 +1,15 @@
 # Threat model and security claims
 
+A3 observation UI does not confirm attacks or establish victim impact. Grouping
+can combine same-kind/channel observations from different APs and is labelled as
+summary aggregation. Unknown types get fixed fallback explanations; raw finding
+summary/severity and network identifiers are not displayed or notified. Templates
+include benign alternatives and RF/transport limitations. Simulation previews never
+notify; current stream quality is separate from historical trigger quality.
+In-memory eviction/restart can remove entries. Permission/channel denial prevents
+alerts but does not stop the list/detectors; enabling does not replay suppressed
+alerts. No automatic remediation/model action. See ADR-18 and A3 status report.
+
 A2 v7 queued-read experiment (2026-11-17): replacing periodic USB bulk-read timeouts
 does not establish the old corruption cause or guarantee delivery. Blocking native
 read/close may stall; bounded caller wait and a process lease prevent accumulating

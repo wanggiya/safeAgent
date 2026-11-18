@@ -139,6 +139,15 @@ private fun PhoneDemo(
             if (!history && record == null) item { SensorPanel(connectSensor) }
             if (!history && record == null) item {
                 SectionCard {
+                    Text("Radio findings", style = MaterialTheme.typography.titleMedium)
+                    Text("Live heuristic observations, evidence and offline explanations. Examples are labelled simulation.")
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    Button(onClick = { context.startActivity(Intent(context, dev.phonedefender.app.findings.RadioFindingsActivity::class.java)) },
+                        modifier = Modifier.testTag("open-radio-findings")) { Text("Open radio findings") }
+                }
+            }
+            if (!history && record == null) item {
+                SectionCard {
                     Text("Phone security checks", style = MaterialTheme.typography.titleMedium)
                     Text("Read-only checks for lock, updates, powerful app access and network configuration.")
                     val context = androidx.compose.ui.platform.LocalContext.current

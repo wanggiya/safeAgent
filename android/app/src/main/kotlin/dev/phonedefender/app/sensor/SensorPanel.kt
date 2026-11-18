@@ -44,7 +44,7 @@ fun SensorPanel(connect: () -> Unit) {
             if (status.rejected > 0) Text("Last rejected input: ${status.lastRejection}")
             if (status.findings > 0) Text("Heuristic counts: ${status.findingCounts.entries.joinToString { "${it.key}=${it.value}" }}. These are not confirmed attacks.")
             Text(status.channelMode)
-            Text("Receive-only radio sensing. Findings are counted in memory; alerts and protection actions are not enabled here.")
+            Text("Receive-only radio sensing. Open Radio findings for grouped observations and optional alerts. Protection actions are not enabled.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = connect) { Text(if (status.running) "Reconnect / allow USB" else "Connect sensor") }
                 if (status.running) OutlinedButton(onClick = {

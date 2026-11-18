@@ -1,5 +1,30 @@
 # Implementation status
 
+## 2026-11-18 A5 durable numeric history verified; live USB persistence pending
+
+Added pure core history port/4096-byte codec, independent Room radio_history table,
+migration1->2,64-request background writer and historical/source-filtered UI. Caps
+500 LIVE/50 SIMULATION,seven-day prune on write/access. No raw event archive,
+identifiers,model/enforcement,wire/detector/firmware changes. Test-only room-testing
+uses existing pinned2.8.4. No destructive migration or app data clear.
+
+Windows full build/lint SUCCESS7m2s,159 tasks158 executed/1 up-to-date;270 JVM tests
+(236core/34simulation),0 failures/errors. Samsung Android13 direct instrumentation:
+storage OK6(Time4.935),app OK23(Time104.302),separate restart seed OK1(Time0.459),
+external force-stop/cold launch,restart verify OK1(Time0.266).31 device checks pass.
+Saved synthetic group survives new process with counts/degraded quality/source;
+no restored current group or running sensor. All APKs installed without data clear.
+
+Actual v1->v2 database integrity ok.433 audit rows exactly unchanged; full snapshot
+hash initially differed. Inspection/normalization confirms only normal startup
+revision706->707,epoch and cooldown epoch changes. Isolated migration test preserves
+exact fixture JSON/revision/audit. Backups/logs remain ignored. Temporary settings
+restored/read back:wake0,POST_NOTIFICATIONS granted=false;MainActivity reopened.
+
+A5 DONE-UNTESTED for live USB-triggered durable finding; no board needed this turn.
+A2 reliability/F1-M/A6 remain open. Local Git checkpoint authorized; no push.
+Exact commands,limits and manual live acceptance:A5_HISTORY_2026-11-18.md.
+
 ## 2026-11-17 A3 software/phone UI complete; live radio alert pending
 
 Implemented core numeric observations/static explanations/50-group log;Android

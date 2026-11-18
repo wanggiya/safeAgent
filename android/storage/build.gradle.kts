@@ -10,6 +10,7 @@ android {
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -17,6 +18,7 @@ android {
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 kapt { arguments { arg("room.schemaLocation", "$projectDir/schemas") } }
+tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach { dependsOn("kaptDebugKotlin") }
 dependencies {
     implementation(project(":core"))
     implementation(libs.coroutines)
@@ -25,4 +27,6 @@ dependencies {
     kapt(libs.room.compiler)
     androidTestImplementation(libs.android.test.runner)
     androidTestImplementation(libs.android.test.junit)
+    // Pinned to existing Room 2.8.4: validate migration against exported schemas.
+    androidTestImplementation(libs.room.testing)
 }

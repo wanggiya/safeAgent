@@ -1,5 +1,27 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-19: independent numeric history before investigation integration (2026-11-18)
+
+Persist grouped numeric findings, not raw sensor rows, packets or identifiers.
+Core owns a strict versioned 4096-byte codec and storage port; storage owns Room;
+app owns a single 64-request background writer. Save failure/overflow is visible;
+pending writes can be lost on abrupt termination. Stop flushes for at most five
+seconds after USB cleanup. Detection never awaits disk.
+
+Room migration 1 to 2 adds radio_history without destructive fallback. Keep both
+exported schemas. Bound history to 500 LIVE and 50 SIMULATION groups; prune seven-day
+age on writes/history access. Device wall-clock changes affect age expiry; count
+limits remain. No expiry while stopped is promised. A saved group retains numeric
+trigger evidence and worst quality, not AP/incident identity. Historical reads and
+notification links cannot restore sensor state, replay alerts or authorize actions.
+Sudden shutdown before save completion remains a documented loss boundary.
+
+Add only androidx.room:room-testing at existing pinned Room 2.8.4, as an Android
+test dependency to validate the exported v1 schema and exact data preservation.
+No new runtime dependency or model integration. See Android's migration guidance:
+https://developer.android.com/training/data-storage/room/migrating-db-versions
+Verification and remaining live-USB limit: status/A5_HISTORY_2026-11-18.md.
+
 ADR-01..06 come from the original planning pack (2026-11-02). ADR-07..12 were added 2026-11-13 when the
 ESP32 CyberGuard plan was merged in. Superseded ADRs stay listed with a note; never delete history.
 

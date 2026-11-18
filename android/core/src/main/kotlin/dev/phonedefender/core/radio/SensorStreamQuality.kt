@@ -36,8 +36,11 @@ data class SensorFrameSnapshot(
         "discardingOversize=$discardingOversize, balanced=$balanced"
 }
 
+@kotlinx.serialization.Serializable
 enum class StreamQuality { WAITING, NO_ANOMALIES_OBSERVED, DEGRADED }
+@kotlinx.serialization.Serializable
 enum class StreamIssue { REJECTED_ROWS, MISSING_SEQUENCE, SEQUENCE_GAPS, DUPLICATE_SEQUENCE, OLDER_SEQUENCE, UPTIME_ROLLBACK, PHONE_QUEUE_LOSS }
+@kotlinx.serialization.Serializable
 data class StreamQualitySnapshot(val state: StreamQuality = StreamQuality.WAITING, val issues: Set<StreamIssue> = emptySet()) {
     fun report() = "$state issues=${issues.joinToString()} (since this connection opened; not a security verdict)"
 }

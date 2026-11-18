@@ -1,5 +1,14 @@
 # Architecture
 
+A5 adds durable numeric observation history to the A3 path: detection -> in-memory
+grouping -> bounded background writer -> independent Room radio_history table.
+History reads never restore live sensor state, replay notifications or authorize actions.
+Room migration 1 to 2 preserves the existing workflow tables. Retention is 500 LIVE
+and 50 SIMULATION groups, with seven-day pruning on writes/history access. No raw
+sensor archive, identifiers, model integration or A6 enforcement is added.
+See ADR-19 and status/A5_HISTORY_2026-11-18.md. The A3 notes below describe its
+original scope before persistence was added.
+
 A3 adds a read-only path from deterministic radio findings to bounded numeric
 observation groups,offline explanations and opt-in Android notifications. LIVE and
 SIMULATION remain separate; degraded trigger quality is sticky within a group.

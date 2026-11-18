@@ -18,6 +18,7 @@ enum class SensorValidationFailure {
     CHANNEL, AP_RSSI, RATE_VALUE, BLE_ADDRESS, BLE_RSSI, BLE_NAME, BLE_MANUFACTURER, BLE_SERVICES, MEASUREMENT
 }
 
+@kotlinx.serialization.Serializable
 enum class SensorFindingKind {
     DEAUTH_FLOOD, BEACON_FLOOD, EVIL_TWIN, UNKNOWN;
     companion object {

@@ -70,6 +70,7 @@ class RadioFindingsUiTest {
     @Test fun staleNotificationEpochCannotOpenUnrelatedNewFinding() {
         launch(Intent(context, RadioFindingsActivity::class.java).putExtra("observation_id", 1L)
             .putExtra("observation_epoch", "old-process-fixture"))
+        compose.waitUntil(5000) { compose.onAllNodesWithTag("radio-expired").fetchSemanticsNodes().isNotEmpty() }
         scroll("radio-expired"); compose.onNodeWithTag("radio-expired").assertTextContains("no longer available", substring = true)
     }
 }

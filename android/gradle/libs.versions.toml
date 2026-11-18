@@ -6,6 +6,7 @@ junit = "5.11.4"
 room = "2.8.4"
 
 [libraries]
+room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
 usb-serial = { module = "com.github.mik3y:usb-serial-for-android", version = "3.9.0" }
 androidx-core = { module = "androidx.core:core", version = "1.15.0" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }

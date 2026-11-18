@@ -18,21 +18,42 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.*
 import java.util.UUID
+import dev.phonedefender.app.DefenderApplication
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/** Process-local, numeric-only projection. No persisted finding archive or model handle. */
+/** Current-process summaries plus an independent numeric-only history adapter. No model handle. */
 internal object RadioFindings {
     private val log = RadioObservationLog()
     private val mutable = MutableStateFlow<List<RadioObservation>>(emptyList())
     val state = mutable.asStateFlow()
     val epoch: String = UUID.randomUUID().toString()
+    private var writer: RadioHistoryWriter? = null
+    @Synchronized fun attach(context: Context) {
+        if (writer == null) writer = RadioHistoryWriter { (context.applicationContext as DefenderApplication).radioHistory }
+    }
+    val saveState get() = checkNotNull(writer).state
+    suspend fun flush() = checkNotNull(writer).flush()
+    suspend fun saved(context: Context, source: ObservationSource): RadioHistoryPage = withContext(Dispatchers.IO) {
+        attach(context); flush()
+        (context.applicationContext as DefenderApplication).radioHistory.read(source, System.currentTimeMillis())
+    }
+    suspend fun saved(context: Context, epoch: String, id: Long): SavedRadioObservation? = withContext(Dispatchers.IO) {
+        attach(context); flush()
+        (context.applicationContext as DefenderApplication).radioHistory.find(epoch, id, System.currentTimeMillis())
+    }
     @Synchronized fun record(context: Context, finding: Finding, source: ObservationSource,
         connection: Long, now: Long, quality: StreamQualitySnapshot) {
         val update = log.add(finding, source, connection, now, quality)
         mutable.value = log.snapshot
+        attach(context)
+        checkNotNull(writer).save(epoch, update.observation, System.currentTimeMillis())
         if (update.notificationCandidate) try { RadioAlerts.post(context, update.observation) }
         catch (_: RuntimeException) { /* Notification failures must not terminate sensor detection. */ }
     }
-    @Synchronized fun clearExamples() { log.clearSimulation(); mutable.value = log.snapshot }
+    @Synchronized fun clearExamples() {
+        log.clearSimulation(); mutable.value = log.snapshot; writer?.clearExamples()
+    }
     fun example(context: Context) {
         val rules = RadioRules()
         val now = SystemClock.elapsedRealtime()

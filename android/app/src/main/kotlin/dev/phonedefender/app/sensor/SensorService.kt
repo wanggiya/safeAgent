@@ -273,6 +273,7 @@ class SensorService : Service() {
         } finally {
             closing.set(true); chunks.cancel(); rules.reset(); recoveryTracker.endConnection()
             if (managedReader == null) { runCatching { port.close() }; connection.close() }
+            withContext(NonCancellable) { dev.phonedefender.app.findings.RadioFindings.flush() }
         }
     }
 

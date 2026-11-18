@@ -219,8 +219,17 @@ USB keep-awake restored/read 0. Scope/coverage/initial stalled UI attempt and re
 UNVERIFIED platform limits: docs/status/A4_PHONE_POSTURE_VALIDATION.md.
 No commit/push. A2 hardware acceptance remains a separate open card.
 
-### A5 Persist sensor events/findings in Room — `TODO`
+### A5 Persist sensor events/findings in Room — `DONE-UNTESTED` (2026-11-18; live USB finding persistence pending)
 New entities + **migration 1→2 with migration test** (schema v1 is exported). Bounded retention.
+Scope: persist grouped findings with numeric evidence,not raw event/packet archives
+or identifiers. Preserve demo snapshot/timeline,cap500 LIVE/50 SIMULATION groups,
+seven-day pruning on writes/history access. Show historical/source/quality labels,
+pending/error saves; no restored live state or alert replay. A6/model work excluded.
+Verified: Windows build/lint,270 JVM tests; Samsung31 device checks including
+migration,retention,UI and external process restart. Existing433 audit rows retained;
+snapshot differs only by normal startup epoch/revision/cooldown metadata. Original
+wake0/notification denied restored. Live USB-triggered durable finding UNTESTED.
+Details/commands: docs/status/A5_HISTORY_2026-11-18.md.
 
 ### A6 Wire radio/posture findings into the investigation workflow — `TODO` (needs A3–A5)
 Findings create `Observation`s; only notify/explain actions for radio findings (no enforcement exists for

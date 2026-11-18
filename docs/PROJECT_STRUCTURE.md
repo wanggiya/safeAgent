@@ -1,5 +1,11 @@
 # Project structure
 
+A5 adds core/radio/RadioHistory.kt (numeric codec, retention policy and storage port),
+storage/RoomRadioHistory.kt (independent Room table and migration 1 to 2), and
+app/findings/RadioHistoryWriter.kt (bounded background saves). The findings Activity
+shows historical records separately from current observations. Core stays Android-free.
+See status/A5_HISTORY_2026-11-18.md.
+
 A3 work: core/radio/RadioObservation.kt holds numeric summaries,templates and
 bounded grouping; app/findings owns in-memory StateFlow,notification SDK/permission
 and list/detail Activity. No core Android import,model SDK or Room migration.

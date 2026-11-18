@@ -1,5 +1,6 @@
 package dev.phonedefender.core.radio
 
+@kotlinx.serialization.Serializable
 enum class ObservationSource { LIVE, SIMULATION }
 enum class RadioLevel { HIGH, REVIEW, INFO }
 
@@ -31,6 +32,7 @@ object RadioExplanations {
     }
 }
 
+@kotlinx.serialization.Serializable
 data class RadioObservation(
     val id: Long, val source: ObservationSource, val connection: Long,
     val kind: SensorFindingKind, val firstMillis: Long, val lastMillis: Long,

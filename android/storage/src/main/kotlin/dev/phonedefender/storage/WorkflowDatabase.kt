@@ -2,6 +2,8 @@ package dev.phonedefender.storage
 
 import android.content.Context
 import androidx.room.*
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 // Version-one baseline: one atomic authorization snapshot plus separately queryable audit events.
 // Normalize large evidence tables when retention/query requirements warrant it.
@@ -23,14 +25,22 @@ interface WorkflowDao {
     suspend fun timeline(incidentId: String): List<TimelineRow>
 }
 
-@Database(entities = [SnapshotRow::class, TimelineRow::class], version = 1, exportSchema = true)
+@Database(entities = [SnapshotRow::class, TimelineRow::class, RadioHistoryRow::class], version = 2, exportSchema = true)
 abstract class WorkflowDatabase : RoomDatabase() {
     abstract fun workflow(): WorkflowDao
+    abstract fun radioHistory(): RadioHistoryDao
 
     companion object {
+        val MIGRATION_1_2: Migration = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `radio_history` (`epoch` TEXT NOT NULL, `observationId` INTEGER NOT NULL, `source` TEXT NOT NULL, `firstSavedAt` INTEGER NOT NULL, `lastSavedAt` INTEGER NOT NULL, `payload` TEXT NOT NULL, PRIMARY KEY(`epoch`, `observationId`))")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_radio_history_source_lastSavedAt` ON `radio_history` (`source`, `lastSavedAt`)")
+            }
+        }
         fun open(context: Context, name: String = "workflow.db"): WorkflowDatabase =
             Room.databaseBuilder(context.applicationContext, WorkflowDatabase::class.java, name)
                 // No destructive fallback: missing migrations must fail rather than reset budgets.
+                .addMigrations(MIGRATION_1_2)
                 .build()
     }
 }

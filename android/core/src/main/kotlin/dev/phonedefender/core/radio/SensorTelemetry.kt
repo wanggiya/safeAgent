@@ -78,6 +78,7 @@ class SensorTelemetry {
 }
 
 /** Never retain Finding.evidence or summary: evil-twin evidence contains SSIDs/BSSIDs. */
+@kotlinx.serialization.Serializable
 data class NumericFindingEvidence(
     val kind: SensorFindingKind, val channel: Int?, val rates: List<Long>,
     val threshold: Long?, val accessPointCount: Int?

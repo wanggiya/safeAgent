@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.phonedefender.app.sensor.SensorStatusStore
 import dev.phonedefender.core.radio.*
+import kotlinx.coroutines.CancellationException
+import java.time.Instant
 
 class RadioFindingsActivity : ComponentActivity() {
     private val resumed = mutableIntStateOf(0)
@@ -31,16 +33,52 @@ class RadioFindingsActivity : ComponentActivity() {
         setContent { MaterialTheme {
             val observations by RadioFindings.state.collectAsStateWithLifecycle()
             val sensor by SensorStatusStore.state.collectAsStateWithLifecycle()
-            val epochMatches = intent.getStringExtra("observation_epoch") == RadioFindings.epoch
-            var selected by rememberSaveable { mutableStateOf(if (epochMatches) intent.getLongExtra("observation_id", -1) else -1L) }
-            var expired by rememberSaveable { mutableStateOf(intent.hasExtra("observation_id") && !epochMatches) }
+            val saves by RadioFindings.saveState.collectAsStateWithLifecycle()
+            var selected by rememberSaveable { mutableStateOf(intent.getLongExtra("observation_id", -1)) }
+            // Notification links resolve a durable snapshot, never reinterpret an old ID as live.
+            var savedEpoch by rememberSaveable { mutableStateOf(if (intent.hasExtra("observation_id")) intent.getStringExtra("observation_epoch") else null) }
+            var expired by remember { mutableStateOf(intent.hasExtra("observation_id") && savedEpoch == null) }
+            var history by rememberSaveable { mutableStateOf(false) }
+            var filter by rememberSaveable { mutableStateOf(ObservationSource.LIVE) }
+            var revision by remember { mutableIntStateOf(0) }
+            var page by remember { mutableStateOf(RadioHistoryPage(emptyList(), 0, 0)) }
+            var loading by remember { mutableStateOf(false) }
+            var historyError by remember { mutableStateOf(false) }
+            var savedDetail by remember { mutableStateOf<SavedRadioObservation?>(null) }
+            var detailLoading by remember { mutableStateOf(false) }
+            var detailError by remember { mutableStateOf(false) }
+            LaunchedEffect(history, filter, resumed.intValue, revision) {
+                if (history) {
+                    loading = true; historyError = false; page = RadioHistoryPage(emptyList(), 0, 0)
+                    try { page = RadioFindings.saved(this@RadioFindingsActivity, filter) }
+                    catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { historyError = true }
+                    finally { loading = false }
+                }
+            }
+            LaunchedEffect(savedEpoch, selected) {
+                val epoch = savedEpoch
+                if (epoch != null && selected > 0) {
+                    detailLoading = true; detailError = false; expired = false
+                    try {
+                        savedDetail = RadioFindings.saved(this@RadioFindingsActivity, epoch, selected)
+                        expired = savedDetail == null
+                    } catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { detailError = true }
+                    finally { detailLoading = false }
+                }
+            }
             var settingsRevision by remember { mutableIntStateOf(0) }
             val enabled = remember(resumed.intValue, settingsRevision) { RadioAlerts.enabled(this) }
             val permitted = remember(resumed.intValue, settingsRevision) { RadioAlerts.permitted(this) }
             val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                 RadioAlerts.setEnabled(this, granted); settingsRevision++
             }
-            BackHandler(enabled = selected >= 0 || expired) { selected = -1; expired = false }
+            fun back() {
+                if (selected >= 0 || expired) { selected = -1; savedEpoch = null; savedDetail = null; expired = false }
+                else if (history) history = false else finish()
+            }
+            BackHandler(enabled = selected >= 0 || expired || history) { back() }
             Scaffold { padding ->
                 LazyColumn(Modifier.fillMaxSize().padding(padding).testTag("radio-findings-list"),
                     contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -49,22 +87,31 @@ class RadioFindingsActivity : ComponentActivity() {
                         Text("Heuristic observations, not confirmed attacks. No protection actions or LLM investigation.")
                     }
                     item {
-                        Text("Stored only in this app process; up to 50 groups. Restarting the process clears them.")
+                        Text("Current process: up to 50 groups. Saved history: up to 500 live / 50 simulation groups, up to seven days.")
+                        if (saves.pending > 0) Text("Saving ${saves.pending} changes. Sudden shutdown can lose pending changes.", Modifier.testTag("radio-saving"))
+                        if (saves.incomplete) Text("History may be incomplete: a save failed or could not be queued.", Modifier.testTag("radio-save-error"))
                         Text("Current sensor: ${sensor.message}")
                         Text("Current stream quality: ${sensor.quality.state}")
                         if (sensor.quality.state == StreamQuality.DEGRADED) Text("Current sensor evidence is incomplete.")
                     }
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { if (selected >= 0 || expired) { selected = -1; expired = false } else finish() },
-                                modifier = Modifier.testTag("radio-back")) { Text(if (selected >= 0 || expired) "Back to findings" else "Back to app") }
+                            TextButton(onClick = { back() }, modifier = Modifier.testTag("radio-back")) {
+                                Text(if (selected >= 0 || expired) "Back to findings" else if (history) "Back to current" else "Back to app")
+                            }
                         }
                     }
                     if (selected >= 0 || expired) {
-                        val observation = observations.firstOrNull { it.id == selected }
-                        if (expired || observation == null) item { Text("Finding no longer available: process restarted or group evicted.", Modifier.testTag("radio-expired")) }
+                        val observation = if (savedEpoch != null) savedDetail?.observation else observations.firstOrNull { it.id == selected }
+                        if (savedEpoch != null && (detailLoading || (savedDetail == null && !expired && !detailError))) item { Text("Loading saved finding", Modifier.testTag("radio-history-loading")) }
+                        else if (detailError) item { Text("Saved finding could not be loaded; it has not been cleared.") }
+                        else if (expired || observation == null) item { Text("Finding no longer available: not saved, expired or evicted.", Modifier.testTag("radio-expired")) }
                         else {
                             val explanation = RadioExplanations.forKind(observation.kind)
+                            if (savedEpoch != null) item {
+                                Text("HISTORICAL RECORD — not current sensor state", Modifier.testTag("radio-historical"))
+                                Text("Last saved ${Instant.ofEpochMilli(savedDetail!!.lastSavedAtMillis)}. Explanations use current templates.")
+                            }
                             item { Text(observation.source.name, Modifier.testTag("radio-detail-source"), style = MaterialTheme.typography.labelLarge) }
                             item { Text(explanation.title, style = MaterialTheme.typography.titleLarge) }
                             item { Text("Grouped triggers: ${observation.triggers}. This group may cover different access points; it is not an incident identity.") }
@@ -77,6 +124,37 @@ class RadioFindingsActivity : ComponentActivity() {
                             item { Text("Safe next steps", style = MaterialTheme.typography.titleMedium); Text(explanation.nextSteps) }
                         }
                     } else {
+                        item {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { history = false }, modifier = Modifier.testTag("radio-current-tab")) { Text("Current") }
+                                TextButton(onClick = { history = true; revision++ }, modifier = Modifier.testTag("radio-history-tab")) { Text("Saved history") }
+                            }
+                        }
+                        if (history) {
+                            item {
+                                Text("HISTORICAL — saved observations do not reconnect a sensor or replay alerts.")
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    ObservationSource.entries.forEach { source -> TextButton(onClick = { filter = source },
+                                        modifier = Modifier.testTag("radio-filter-${source.name}")) { Text(source.name) } }
+                                }
+                                TextButton(onClick = { revision++ }) { Text("Refresh saved history") }
+                            }
+                            if (loading) item { Text("Loading saved history", Modifier.testTag("radio-history-loading")) }
+                            else if (historyError) item { Text("Saved history could not be loaded; existing records were not cleared.") }
+                            else {
+                                item { Text("Showing ${page.entries.size} of ${page.total} $filter saved groups; latest 100 at most.", Modifier.testTag("radio-history-count")) }
+                                if (page.unreadable > 0) item { Text("Some saved rows are unreadable; history may be incomplete.") }
+                                items(page.entries, key = { "${it.epoch}:${it.observation.id}" }) { entry ->
+                                    OutlinedButton(onClick = { savedDetail = entry; savedEpoch = entry.epoch; selected = entry.observation.id },
+                                        modifier = Modifier.fillMaxWidth().testTag("radio-saved-${entry.epoch}-${entry.observation.id}")) {
+                                        Column {
+                                            Text("HISTORICAL ${entry.observation.source.name} · ${RadioExplanations.forKind(entry.observation.kind).title}")
+                                            Text("${entry.observation.triggers} triggers · ${entry.observation.quality.state}")
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
                         item {
                             Text(when { !enabled -> "Alerts off"; !permitted -> "Alerts enabled in app, blocked by Android"; else -> "Alerts enabled; channel settings also apply" }, Modifier.testTag("radio-alert-status"))
                             Button(onClick = {
@@ -91,7 +169,7 @@ class RadioFindingsActivity : ComponentActivity() {
                         item {
                             OutlinedButton(onClick = { RadioFindings.example(this@RadioFindingsActivity) },
                                 modifier = Modifier.testTag("radio-example")) { Text("Preview example (simulation)") }
-                            TextButton(onClick = { RadioFindings.clearExamples() }) { Text("Clear examples") }
+                            TextButton(onClick = { RadioFindings.clearExamples() }) { Text("Clear examples (including saved)") }
                         }
                         if (observations.isEmpty()) item { Text("No observations in this app process.", Modifier.testTag("radio-empty")) }
                         items(observations, key = { it.id }) { observation ->
@@ -101,6 +179,7 @@ class RadioFindingsActivity : ComponentActivity() {
                                     Text("${observation.triggers} triggers · connection ${observation.connection} · ${observation.quality.state}")
                                 }
                             }
+                        }
                         }
                     }
                 }

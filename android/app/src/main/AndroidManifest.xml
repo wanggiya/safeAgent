@@ -29,5 +29,6 @@
             android:foregroundServiceType="connectedDevice" />
         <activity android:name=".posture.PostureActivity" android:exported="false" />
         <activity android:name=".findings.RadioFindingsActivity" android:exported="false" />
+        <activity android:name=".investigation.InvestigationsActivity" android:exported="false" />
     </application>
 </manifest>

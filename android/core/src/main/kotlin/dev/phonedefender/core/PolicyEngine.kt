@@ -17,6 +17,12 @@ object ProposalDecoder {
 }
 
 class PolicyEngine {
+    /** Informational workflow has no device capability. Unknown action types fail closed. */
+    fun permitsExplanation(actionType: String, observation: Observation): Boolean =
+        actionType == "explain" && observation.origin in setOf(ObservationOrigin.RADIO, ObservationOrigin.POSTURE) &&
+            observation.destination == null && observation.kind == EvidenceKind.METADATA &&
+            observation.atMillis >= 0 && observation.detail.length <= 2048 &&
+            observation.id.isNotBlank() && observation.incidentId.isNotBlank()
     fun digest(proposal: Proposal, mode: Mode): String {
         val normalized = proposal.copy(
             destination = proposal.destination.canonical() ?: proposal.destination,
@@ -56,7 +62,7 @@ class PolicyEngine {
         }
         if (evidence.any {
             it.incidentId != c.incidentId || it.mode != c.mode ||
-            it.destination.canonical() != destination ||
+            it.origin != ObservationOrigin.NETWORK || it.destination?.canonical() != destination ||
             it.atMillis < 0 || it.atMillis > c.nowMillis ||
             c.nowMillis - it.atMillis > policy.evidenceMaxAgeMillis
         }) return reject(Rejection.INVALID_EVIDENCE)

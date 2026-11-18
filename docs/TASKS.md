@@ -231,9 +231,16 @@ snapshot differs only by normal startup epoch/revision/cooldown metadata. Origin
 wake0/notification denied restored. Live USB-triggered durable finding UNTESTED.
 Details/commands: docs/status/A5_HISTORY_2026-11-18.md.
 
-### A6 Wire radio/posture findings into the investigation workflow — `TODO` (needs A3–A5)
+### A6 Wire radio/posture findings into the investigation workflow — `DONE-UNTESTED` (2026-11-18; LIVE radio case pending)
 Findings create `Observation`s; only notify/explain actions for radio findings (no enforcement exists for
 them). Policy must reject any proposal type not enabled. Simulation label rules still apply.
+Implemented explanation-only template workflow with independent16-slot queue,
+150LIVE/50SIMULATION admission and existing Room audit. Nullable destination and
+explicit origin prevent radio/posture evidence from authorizing network blocks.
+Verified278 JVM tests,Windows app build/lint,24 phone checks including real posture
+cases and external restart. No model/enforcer handle or new dependency. Actual
+ESP32-triggered LIVE radio case UNTESTED. A2/A3/A5 field gates remain open.
+Details/commands: docs/status/A6_WORKFLOW_2026-11-18.md.
 
 ---
 

@@ -1,4 +1,12 @@
 # Privacy & ethics
+
+A6 stores only radio numeric/enum evidence and posture check/status/severity in
+explanation cases; app labels, package inventory, SSIDs, MACs and raw rows are
+excluded. Cases remain local in the existing private workflow database. Admission
+is capped at 150 LIVE/50 SIMULATION cases; audit is append-only and has no automatic
+age deletion in this prototype. No cloud/model calls occur. Historical cases are
+not current security verdicts. A future archival/deletion policy must preserve
+authorization records; do not imply A5's seven-day retention applies to workflow audit.
 Defensive only. Passive listening to broadcast management frames/adverts only. Don't capture payloads, don't store
 other people's identifiers longer than needed (hash MACs, rotate). Cloud calls: redacted by default, user opt-in for details.
 Check local laws; only test on equipment you own.

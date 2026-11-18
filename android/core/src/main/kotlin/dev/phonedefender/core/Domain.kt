@@ -27,15 +27,17 @@ data class Destination(val ip: String, val port: Int, val transport: Transport) 
 }
 
 @Serializable enum class EvidenceKind { METADATA, ENABLED_RULE_MATCH, ENDPOINT_ARRIVAL, REQUEST_ATTEMPT }
+@Serializable enum class ObservationOrigin { NETWORK, RADIO, POSTURE }
 @Serializable
 data class Observation(
     val id: String,
     val incidentId: String,
     val mode: Mode,
     val atMillis: Long,
-    val destination: Destination,
+    val destination: Destination?,
     val kind: EvidenceKind,
-    val detail: String
+    val detail: String,
+    val origin: ObservationOrigin = ObservationOrigin.NETWORK
 )
 @Serializable
 data class Proposal(

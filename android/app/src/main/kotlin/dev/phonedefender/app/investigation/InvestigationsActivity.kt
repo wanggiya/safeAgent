@@ -1,0 +1,61 @@
+package dev.phonedefender.app.investigation
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.phonedefender.app.DefenderApplication
+import dev.phonedefender.core.StoredIncident
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class InvestigationsActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val workflow = (application as DefenderApplication).findings
+        setContent {
+            val queue by workflow.state.collectAsStateWithLifecycle()
+            var revision by remember { mutableIntStateOf(0) }
+            var records by remember { mutableStateOf<List<StoredIncident>>(emptyList()) }
+            var failed by remember { mutableStateOf(false) }
+            LaunchedEffect(queue.completed, revision) {
+                try { records = withContext(Dispatchers.IO) { workflow.history() }; failed = false }
+                catch (e: CancellationException) { throw e }
+                catch (_: Exception) { failed = true }
+            }
+            MaterialTheme { Scaffold { padding ->
+                LazyColumn(Modifier.fillMaxSize().padding(padding).testTag("investigations-list"),
+                    contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    item {
+                        TextButton(onClick = { finish() }) { Text("Back") }
+                        Text("Finding investigations", style = MaterialTheme.typography.headlineSmall)
+                        Text("Offline templates; no LLM agent or protection action. Saved evidence is historical, not current phone state.")
+                        Text("Queued: ${queue.pending}. Up to 150 live / 50 simulation saved cases; duplicates do not create new cases. Pending work can be lost on shutdown.")
+                        if (queue.incomplete) Text("Some investigations were not saved: queue, storage or case limit reached.", Modifier.testTag("investigations-error"))
+                        if (failed) Text("History could not be loaded. Existing data was not cleared.")
+                        TextButton(onClick = { revision++ }) { Text("Refresh") }
+                        Text("Saved cases: ${records.size}", Modifier.testTag("investigations-count"))
+                    }
+                    items(records, key = { it.context.incidentId }) { record ->
+                        Card(Modifier.fillMaxWidth().testTag("investigation-${record.context.incidentId}")) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text("${record.mode} / ${record.context.observations.single().origin} / ${record.state}")
+                                Text("HISTORICAL • first accepted finding; later group updates are in Radio findings.")
+                                record.timeline.forEach { Text("${it.sequence}. ${it.detail}") }
+                            }
+                        }
+                    }
+                }
+            } }
+        }
+    }
+}

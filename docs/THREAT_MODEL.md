@@ -1,5 +1,13 @@
 # Threat model and security claims
 
+A6 boundary (2026-11-18): RADIO/POSTURE observations carry no IP destination and
+cannot authorize network blocks, even with a forged ENABLED_RULE_MATCH kind.
+Only explanation is enabled in their policy path. Saved first-trigger cases are
+historical, not confirmed attacks or current protection state. Process queue loss,
+storage failures and lifetime admission caps can leave investigations incomplete;
+the real-time detector and existing alerts remain independent. No model or device
+operation handle is available to this explanation workflow.
+
 A3 observation UI does not confirm attacks or establish victim impact. Grouping
 can combine same-kind/channel observations from different APs and is labelled as
 summary aggregation. Unknown types get fixed fallback explanations; raw finding

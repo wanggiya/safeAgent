@@ -1,5 +1,12 @@
 # Architecture
 
+A6 connects new radio groups and user-triggered posture REVIEW/UNKNOWN results to
+FindingAdapters -> bounded app queue -> FindingInvestigation -> PolicyEngine's
+explain-only gate -> existing WorkflowStore. Explanations use static offline
+templates, not deployed LLM roles. Each accepted case commits evidence and five
+audit steps atomically as CLOSED_NO_ACTION, with no enforcer/model handle. History
+does not resubmit cases. Existing A3 opt-in notifications remain separate.
+
 A5 adds durable numeric observation history to the A3 path: detection -> in-memory
 grouping -> bounded background writer -> independent Room radio_history table.
 History reads never restore live sensor state, replay notifications or authorize actions.

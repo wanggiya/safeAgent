@@ -48,6 +48,10 @@ internal object RadioFindings {
         mutable.value = log.snapshot
         attach(context)
         checkNotNull(writer).save(epoch, update.observation, System.currentTimeMillis())
+        if (update.observation.triggers == 1L) {
+            (context.applicationContext as DefenderApplication).findings.submit(
+                dev.phonedefender.core.FindingAdapters.radio(epoch, update.observation))
+        }
         if (update.notificationCandidate) try { RadioAlerts.post(context, update.observation) }
         catch (_: RuntimeException) { /* Notification failures must not terminate sensor detection. */ }
     }

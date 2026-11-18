@@ -1,5 +1,11 @@
 # Project structure
 
+A6 adds core/FindingInvestigation.kt (finding adapters and atomic explanation audit),
+app/investigation/FindingWorkflow.kt (bounded process queue) and InvestigationsActivity.
+Radio groups and phone-check REVIEW/UNKNOWN results submit numeric/enum metadata.
+Observation destinations are nullable for non-network sources; PolicyEngine excludes
+those sources from network-block authorization. Existing Room workflow tables are reused.
+
 A5 adds core/radio/RadioHistory.kt (numeric codec, retention policy and storage port),
 storage/RoomRadioHistory.kt (independent Room table and migration 1 to 2), and
 app/findings/RadioHistoryWriter.kt (bounded background saves). The findings Activity

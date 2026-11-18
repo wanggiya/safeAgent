@@ -1,5 +1,33 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-20: explanation-only findings in the existing workflow store (2026-11-18)
+
+Use nullable Observation.destination and explicit NETWORK/RADIO/POSTURE origin;
+old stored observations default to NETWORK. Do not fabricate IP destinations for
+radio or posture. Network block policy rejects non-NETWORK evidence even if its
+kind is forged to ENABLED_RULE_MATCH. The informational policy permits only explain;
+it creates no ValidatedAction/device capability. Existing model-driven network
+Investigation remains separate until real providers and enforcers are implemented.
+
+FindingInvestigation has only WorkflowStore and PolicyEngine handles. Commit the
+static explanation and all audit steps atomically, so process death leaves a complete
+case or no case, never a resumable action. Zero model calls. Radio captures the
+first accepted trigger in each process-local group; later evidence/quality updates
+remain in A5 history, not silently rewritten into immutable workflow evidence.
+Posture captures check/status/severity only, excluding app names and details.
+Deduplicate by radio epoch/group or posture process epoch/check/status. No history
+reload or model output can dispatch a device operation.
+
+The single background queue has 16 waiting slots and a five-second coroutine budget
+per case (not a guarantee against a stalled native database call). Admit at most
+150 LIVE and 50 SIMULATION cases; examples cannot consume LIVE admission.
+Overflow/storage/case-limit
+failures remain visible; pending work is process-local and can be lost on abrupt
+termination. Workflow audit is append-only, so bound admission rather than delete
+authorization history. This prototype requires a future reviewed archival policy
+before continuous long-term operation. No dependency, sensor protocol or firmware
+change. Optional model providers remain Phase 4 work.
+
 ## ADR-19: independent numeric history before investigation integration (2026-11-18)
 
 Persist grouped numeric findings, not raw sensor rows, packets or identifiers.

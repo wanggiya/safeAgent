@@ -39,6 +39,11 @@ class PostureViewModel(application: Application) : AndroidViewModel(application)
             try {
                 val results = withContext(Dispatchers.IO) { PostureAuditor.evaluate(AndroidDeviceStateReader(getApplication()).snapshot()) }
                 mutable.value = PostureUiState(results = results)
+                val app = getApplication<dev.phonedefender.app.DefenderApplication>()
+                results.forEach { result ->
+                    dev.phonedefender.core.FindingAdapters.posture(dev.phonedefender.core.RuntimeEpoch.current,
+                        result, android.os.SystemClock.elapsedRealtime())?.let(app.findings::submit)
+                }
             } catch (cancelled: CancellationException) { throw cancelled
             } catch (_: Exception) { mutable.value = PostureUiState(error = true) }
         }

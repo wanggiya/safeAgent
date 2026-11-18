@@ -1,5 +1,10 @@
 # Development milestones and implementation plan
 
+A6 update (2026-11-18): findings now have a separate template-based explanation
+path using the existing workflow store. This does not deploy the planned model
+roles or connect a live network enforcer. See ADR-20 and implementation status;
+the historical baseline below predates this integration.
+
 Historical design baseline follows. Its original "no application or firmware"
 statement describes 2026-11-05,not current implementation. See TASKS.md and
 status/IMPLEMENTATION_STATUS.md for verified progress. At 2026-11-17 the workflow

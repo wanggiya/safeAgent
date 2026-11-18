@@ -155,6 +155,12 @@ private fun PhoneDemo(
                         modifier = Modifier.testTag("open-posture")) { Text("Open phone checks") }
                 }
             }
+            item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                Button(onClick = { context.startActivity(Intent(context,
+                    dev.phonedefender.app.investigation.InvestigationsActivity::class.java)) },
+                    modifier = Modifier.testTag("open-investigations")) { Text("Finding investigations") }
+            }
             if (state.loading || state.running) item {
                 SectionCard {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

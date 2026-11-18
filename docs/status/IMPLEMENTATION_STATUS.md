@@ -1,5 +1,30 @@
 # Implementation status
 
+## 2026-11-18 A6 explanation workflow verified; LIVE radio integration pending
+
+New radio groups and posture REVIEW/UNKNOWN results reach bounded16-slot queue,
+FindingInvestigation and PolicyEngine explain-only gate. Five template/audit steps
+commit atomically to existing workflow tables as CLOSED_NO_ACTION. No LLM/model,
+enforcer,settings handle or new dependency. Observation destination nullable with
+explicit NETWORK/RADIO/POSTURE origin; old JSON defaults NETWORK. Network-block
+policy rejects non-network origins even with forged evidence kind. Caps150LIVE/
+50SIMULATION;pending loss/storage/queue/capacity failures visible. Saved history
+does not replay work. First-trigger evidence immutable;later radio updates remain A5.
+
+Windows build/lint/test SUCCESS5m1s(156tasks50/106);final SUCCESS3m20s(156tasks36/120).
+278 JVM tests(243core/35simulation),0 failures/errors. Phone Samsung Android13:
+app OK17(Time126.567),storage OK6(Time4.557),external force-stop/cold launch then
+restart OK1(Time1.536).24 distinct phone checks pass. Private DB integrity ok;
+11 saved cases(4SIMradio,1SIMposture,6LIVEposture),all zero model calls/no action/
+no destination. Actual posture scan reached saved workflow. No data clear.
+
+First install failed with absent ADB/Windows phone;server restart insufficient;
+user reconnect restored access,all3APKs installed. Wake0 restored/read back;
+notification permission stayed denied;MainActivity reopened. No board/flash or
+Python/firmware rerun(unchanged). Local Git checkpoint authorized,no push.
+A6 DONE-UNTESTED for actual ESP32 LIVE radio case. A2 reliability/A3/A5 field gates
+remain open;Phase2 incomplete. Exact commands/limits:A6_WORKFLOW_2026-11-18.md.
+
 ## 2026-11-18 A5 durable numeric history verified; live USB persistence pending
 
 Added pure core history port/4096-byte codec, independent Room radio_history table,

@@ -22,15 +22,24 @@ class InvestigationsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val workflow = (application as DefenderApplication).findings
+        val linked = intent.hasExtra("case_id")
+        val requestedId = intent.getStringExtra("case_id")?.takeIf { it.matches(Regex("finding-[0-9a-f]{64}")) }
         setContent {
             val queue by workflow.state.collectAsStateWithLifecycle()
             var revision by remember { mutableIntStateOf(0) }
             var records by remember { mutableStateOf<List<StoredIncident>>(emptyList()) }
             var failed by remember { mutableStateOf(false) }
+            var loading by remember { mutableStateOf(true) }
             LaunchedEffect(queue.completed, revision) {
-                try { records = withContext(Dispatchers.IO) { workflow.history() }; failed = false }
+                loading = true
+                try {
+                    val history = withContext(Dispatchers.IO) { workflow.history() }
+                    records = if (linked) history.filter { it.context.incidentId == requestedId } else history
+                    failed = false
+                }
                 catch (e: CancellationException) { throw e }
                 catch (_: Exception) { failed = true }
+                finally { loading = false }
             }
             MaterialTheme { Scaffold { padding ->
                 LazyColumn(Modifier.fillMaxSize().padding(padding).testTag("investigations-list"),
@@ -43,6 +52,13 @@ class InvestigationsActivity : ComponentActivity() {
                         if (queue.incomplete) Text("Some investigations were not saved: queue, storage or case limit reached.", Modifier.testTag("investigations-error"))
                         if (failed) Text("History could not be loaded. Existing data was not cleared.")
                         TextButton(onClick = { revision++ }) { Text("Refresh") }
+                        if (linked) {
+                            Text("Linked radio investigation", Modifier.testTag("investigation-linked"))
+                            if (loading) Text("Loading saved investigation")
+                            else if (!failed && records.isEmpty()) Text(
+                                "No saved investigation is available for this finding. It may be pending, predate investigation support, or not have been saved. Nothing was created or rerun.",
+                                Modifier.testTag("investigation-missing"))
+                        }
                         Text("Saved cases: ${records.size}", Modifier.testTag("investigations-count"))
                     }
                     items(records, key = { it.context.incidentId }) { record ->

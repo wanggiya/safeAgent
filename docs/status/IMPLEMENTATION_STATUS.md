@@ -1,5 +1,22 @@
 # Implementation status
 
+## 2026-11-18 A6 software follow-up: exact radio investigation navigation
+
+Current and saved radio details now open the matching durable investigation using
+the existing epoch/group/source hash. Core identity helper preserves stored IDs;
+destination validates the fixed-format ID and filters to that case. Missing/invalid
+links show unavailable without fallback or resubmission. Existing all-cases view
+remains available. No schema,dependency,policy permission,detector,firmware or model
+change. Original A6 LIVE radio acceptance remains UNTESTED.
+
+Windows build/lint SUCCESS3m45s,127tasks36executed/91up-to-date;279 JVM tests
+(244core/35simulation),0failures/errors. App/test install-r succeeded,no data clear.
+Samsung Android13 targeted instrumentation Time32.227,OK7tests:current/saved detail
+navigation,missing/malformed links and recreation,no work creation,unfiltered view.
+Original wake0 restored/read back;notification denied;MainActivity reopened.
+No cable change,ESP32 or model-agent work. Local Git checkpoint,no push.
+Exact command and earlier evidence:A6_WORKFLOW_2026-11-18.md.
+
 ## 2026-11-18 A6 explanation workflow verified; LIVE radio integration pending
 
 New radio groups and posture REVIEW/UNKNOWN results reach bounded16-slot queue,

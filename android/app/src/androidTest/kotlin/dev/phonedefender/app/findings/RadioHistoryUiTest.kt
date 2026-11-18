@@ -43,5 +43,10 @@ class RadioHistoryUiTest {
         scenario!!.recreate()
         compose.waitUntil(10000) { compose.onAllNodesWithTag("radio-historical").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("radio-historical").assertTextContains("not current", substring = true)
+        scroll("radio-open-investigation"); compose.onNodeWithTag("radio-open-investigation").performClick()
+        val caseId = dev.phonedefender.core.FindingAdapters.radioIncidentId(RadioFindings.epoch, observation.id, observation.source)
+        compose.waitUntil(10000) { compose.onAllNodesWithTag("investigation-$caseId").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("investigations-count").assertTextEquals("Saved cases: 1")
+        compose.onNodeWithText("Back").performClick()
     }
 }

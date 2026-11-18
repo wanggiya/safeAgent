@@ -6,6 +6,9 @@ explain-only gate -> existing WorkflowStore. Explanations use static offline
 templates, not deployed LLM roles. Each accepted case commits evidence and five
 audit steps atomically as CLOSED_NO_ACTION, with no enforcer/model handle. History
 does not resubmit cases. Existing A3 opt-in notifications remain separate.
+Current and saved radio details can link to an exact historical case through the
+same epoch/group/source identity. Opening a link only reads; missing cases remain
+missing and are never recreated from old evidence.
 
 A5 adds durable numeric observation history to the A3 path: detection -> in-memory
 grouping -> bounded background writer -> independent Room radio_history table.

@@ -39,6 +39,11 @@ class RadioFindingsUiTest {
         val id = RadioFindings.state.value.first { it.source == ObservationSource.SIMULATION }.id
         scroll("radio-entry-$id"); compose.onNodeWithTag("radio-entry-$id").performClick()
         compose.onNodeWithTag("radio-detail-source").assertTextEquals("SIMULATION")
+        scroll("radio-open-investigation"); compose.onNodeWithTag("radio-open-investigation").performClick()
+        val caseId = dev.phonedefender.core.FindingAdapters.radioIncidentId(RadioFindings.epoch, id, ObservationSource.SIMULATION)
+        compose.waitUntil(10000) { compose.onAllNodesWithTag("investigation-$caseId").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("investigations-count").assertTextEquals("Saved cases: 1")
+        compose.onNodeWithText("Back").performClick()
         compose.onNodeWithTag("radio-findings-list").performScrollToNode(hasText("Benign alternatives"))
         compose.onNodeWithText("Benign alternatives").assertIsDisplayed()
         compose.onNodeWithTag("radio-findings-list").performScrollToNode(hasText("Safe next steps"))

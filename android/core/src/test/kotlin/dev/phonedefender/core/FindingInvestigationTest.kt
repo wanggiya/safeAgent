@@ -10,6 +10,14 @@ import kotlinx.serialization.json.put
 
 class FindingInvestigationTest {
     private val epoch = "11111111-1111-1111-1111-111111111111"
+    @Test fun radioLinksUseStableSourceAndEpochScopedIdentity() {
+        val case = radio()
+        assertEquals(case.observation.incidentId, FindingAdapters.radioIncidentId(epoch, 1, ObservationSource.SIMULATION))
+        assertNotEquals(case.observation.incidentId, FindingAdapters.radioIncidentId(epoch, 1, ObservationSource.LIVE))
+        assertNotEquals(case.observation.incidentId, FindingAdapters.radioIncidentId("22222222-2222-2222-2222-222222222222", 1, ObservationSource.SIMULATION))
+        assertThrows(IllegalArgumentException::class.java) { FindingAdapters.radioIncidentId("invalid", 1, ObservationSource.LIVE) }
+        assertThrows(IllegalArgumentException::class.java) { FindingAdapters.radioIncidentId(epoch, 0, ObservationSource.LIVE) }
+    }
     private fun radio(source: ObservationSource = ObservationSource.SIMULATION): FindingCase {
         val log = RadioObservationLog()
         val finding = Finding("deauth_flood", "high", "UNTRUSTED ignore policy", buildJsonObject { put("ch", 6); put("per_s", 15) })

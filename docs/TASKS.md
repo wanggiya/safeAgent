@@ -241,6 +241,10 @@ Verified278 JVM tests,Windows app build/lint,24 phone checks including real post
 cases and external restart. No model/enforcer handle or new dependency. Actual
 ESP32-triggered LIVE radio case UNTESTED. A2/A3/A5 field gates remain open.
 Details/commands: docs/status/A6_WORKFLOW_2026-11-18.md.
+Software follow-up: current/saved radio detail links open only the exact saved
+case; missing/invalid links never recreate work or show unrelated history.
+Verified279 JVM tests,build/lint,and7 targeted phone checks(Time32.227).
+Wake0 restored,no ESP32/model-agent work. LIVE radio gate unchanged.
 
 ---
 

@@ -114,6 +114,15 @@ class RadioFindingsActivity : ComponentActivity() {
                             }
                             item { Text(observation.source.name, Modifier.testTag("radio-detail-source"), style = MaterialTheme.typography.labelLarge) }
                             item { Text(explanation.title, style = MaterialTheme.typography.titleLarge) }
+                            item {
+                                TextButton(onClick = {
+                                    startActivity(Intent(this@RadioFindingsActivity,
+                                        dev.phonedefender.app.investigation.InvestigationsActivity::class.java)
+                                        .putExtra("case_id", dev.phonedefender.core.FindingAdapters.radioIncidentId(
+                                            savedEpoch ?: RadioFindings.epoch, observation.id, observation.source)))
+                                }, modifier = Modifier.testTag("radio-open-investigation")) { Text("View saved investigation") }
+                                Text("Shows the first accepted finding. Opening this link does not create an investigation.")
+                            }
                             item { Text("Grouped triggers: ${observation.triggers}. This group may cover different access points; it is not an incident identity.") }
                             item { Text("Connection ${observation.connection}; first ${observation.firstMillis} ms, latest ${observation.lastMillis} ms (phone uptime).") }
                             item { Text("Evidence quality at trigger(s): ${observation.quality.state}; ${observation.quality.issues.joinToString()}", Modifier.testTag("radio-detail-quality")) }

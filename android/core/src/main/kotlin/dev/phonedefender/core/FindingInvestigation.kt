@@ -11,9 +11,13 @@ data class FindingCase(val observation: Observation, val title: String, val alte
 object FindingAdapters {
     private fun id(key: String): String = "finding-" + MessageDigest.getInstance("SHA-256")
         .digest(key.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    fun radioIncidentId(epoch: String, observationId: Long, source: ObservationSource): String {
+        require(RadioHistoryPolicy.validEpoch(epoch) && observationId > 0)
+        return id("radio:$epoch:$source:$observationId")
+    }
     fun radio(epoch: String, radio: RadioObservation): FindingCase {
         require(RadioHistoryPolicy.validEpoch(epoch)); RadioHistoryPolicy.validate(radio)
-        val key = id("radio:$epoch:${radio.source}:${radio.id}")
+        val key = radioIncidentId(epoch, radio.id, radio.source)
         val template = RadioExplanations.forKind(radio.kind)
         val detail = "${radio.kind}; connection=${radio.connection}; triggers=${radio.triggers}; " +
             "quality=${radio.quality.state}; issues=${radio.quality.issues.sortedBy { it.name }}; ${radio.evidence.report()}"

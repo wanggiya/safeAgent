@@ -2,6 +2,11 @@
 
 ## ADR-20: explanation-only findings in the existing workflow store (2026-11-18)
 
+Radio detail navigation reuses the adapter's epoch/group/source hash; it never
+matches by title, timestamp proximity or current-process ID alone. Validate the
+bounded case ID and filter to that exact saved case. Absent/malformed links show
+an explicit unavailable state, not unrelated history or a new investigation.
+
 Use nullable Observation.destination and explicit NETWORK/RADIO/POSTURE origin;
 old stored observations default to NETWORK. Do not fabricate IP destinations for
 radio or posture. Network block policy rejects non-NETWORK evidence even if its

@@ -5,6 +5,9 @@ app/investigation/FindingWorkflow.kt (bounded process queue) and InvestigationsA
 Radio groups and phone-check REVIEW/UNKNOWN results submit numeric/enum metadata.
 Observation destinations are nullable for non-network sources; PolicyEngine excludes
 those sources from network-block authorization. Existing Room workflow tables are reused.
+Radio detail screens now use the same core radioIncidentId helper as the adapter
+to open exactly one saved investigation. The destination Activity validates the
+link and reads history only; absent/invalid links never fall back to another case.
 
 A5 adds core/radio/RadioHistory.kt (numeric codec, retention policy and storage port),
 storage/RoomRadioHistory.kt (independent Room table and migration 1 to 2), and

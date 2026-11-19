@@ -264,7 +264,7 @@ Wrote ACTIONS_AND_AGENT_PLAN.md, ADR-22 (tiered actions for non-expert users),
 ADR-23 (thin in-house agent layer, no framework), reordered ROADMAP/TASKS.
 No code, dependency, phone or board change; no tests rerun (docs only).
 
-### X1 Action catalog in core — `TODO`
+### X1 Action catalog in core — `DONE` (2026-11-18;pure core foundation)
 Read: ACTIONS_AND_AGENT_PLAN.md §3, DECISIONS.md ADR-22, core/PolicyEngine.kt,
 core/Domain.kt, core/FindingInvestigation.kt, core/posture.
 Scope: pure-Kotlin `ActionCatalog` (tier A/B/C/D, id, enabled-by-level, TTL bounds,
@@ -274,6 +274,11 @@ disabled until N3 exists. PolicyEngine rejects unknown/tier-D/disabled actions a
 model-chosen targets. No Android imports, no model work.
 Done when: JVM tests cover every finding kind → action mapping, every rejection,
 level defaults; shared fixtures still pass in Python and Kotlin.
+Verified:305 JVM tests(26 new catalog cases),160 Python tests in Ubuntu,Android
+app build/lint. Catalog results are not execution capabilities;no app wiring.
+Tier B remains disabled,Tier D forbidden,model selections/target overrides rejected,
+SIMULATION read-only,current60s default unchanged. No phone/board/model work.
+Details and GitHub preparation scope:status/X1_ACTION_CATALOG_2026-11-18.md.
 
 ### X2 Action cards UI + guided fix with re-check — `TODO` (needs X1)
 Read: X1 output, app/posture/PostureActivity.kt, app/findings, ADR-22.

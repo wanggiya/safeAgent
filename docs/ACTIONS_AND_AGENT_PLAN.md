@@ -1,5 +1,12 @@
 # Actions, protection path and agent runtime plan
 
+X1 implementation note (2026-11-18):the catalog/gate subset now exists in pure
+core/actions;see ADR-24. It returns descriptive data,not device capabilities.
+Network actions remain disabled with1..60s placeholder bounds;the original1h
+examples below are not enabled policy. Sensor-mode changes are not automatic
+catalog actions. X2 guided UI/rechecks and all model work remain unimplemented.
+The original X0 plan below is retained as the design baseline.
+
 Status 2026-11-18: **plan only (card X0).** Nothing in this document is implemented
 beyond what is marked "exists". Decisions: DECISIONS.md ADR-22 (actions for
 non-expert users) and ADR-23 (thin in-house agent layer). Timeline: ROADMAP.md.

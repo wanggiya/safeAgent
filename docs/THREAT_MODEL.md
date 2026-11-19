@@ -1,5 +1,13 @@
 # Threat model and security claims
 
+X1 catalog recommendations are UI data,not execution capabilities. A trusted
+adapter supplies actor/mode/notification-consent context;never derive those trust
+flags from model JSON. Any proposed target override is rejected,even if it names
+the expected screen. MODE mismatch,unknown/forbidden/unimplemented actions and
+simulation device guidance are rejected. Notification eligibility does not bypass
+Android permission/channel checks. No sensor configuration or network block is
+enabled by X1;the existing default60s network policy limit is unchanged.
+
 N1 design boundary (2026-11-18;UNTESTED):planned DNS refusal does not contain IP
 traffic,terminate existing flows or prevent radio disconnections. Direct IP,
 custom/in-app encrypted DNS,caches and other profiles can bypass its scope.

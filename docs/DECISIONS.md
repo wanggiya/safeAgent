@@ -1,5 +1,33 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-24: catalog recommendations are not execution capabilities (2026-11-18)
+
+X1 implements a bounded subset of ADR-22 as pure data and a separate PolicyEngine
+recommendation gate. Do not reinterpret a CatalogRecommendation as ValidatedAction.
+No Enforcer,Android intent,model or repository handle is exposed by the catalog.
+Only core-derived enum targets are returned. Model-originated selections and all
+caller target strings are rejected. Trusted actor/mode/consent context must come
+from adapters,not model data. Existing simulation dispatch remains unchanged.
+
+All radio kinds(including UNKNOWN) recommend an explanation. Posture LIVE REVIEW
+recommends user-guided Settings with its check ID;UNKNOWN and simulated REVIEW get
+explanation only;PASS/OBSERVED get no primary action. Pure mapping does not assert
+that opening Settings fixes anything. Guidance execution,rechecks and unavailable
+OEM screens are X2 work. Notification eligibility requires LIVE radio plus consent;
+SDK permission/channel checks still belong to the existing Android adapter.
+
+Simple is the default and unknown stored levels fall back to it. Careful currently
+shares its enabled subset while Tier B is unavailable. Expert additionally permits
+an optional manual save-evidence card;existing background persistence is unaffected.
+Tier-B domain/app/link entries are UNIMPLEMENTED at every level with Undo required
+and1..60s metadata bounds. The original one-hour X0 examples are future design ideas,
+not a change to the current60s Policy default. No capability flag can enable these
+entries. Sensor channel control is not included as an automatic catalog action.
+Known silent-device change is Tier D/FORBIDDEN;unknown IDs fail closed.
+
+Template fields are keys only;no new UI wording,network rule,model request,schema,
+dependency or device operation. See status/X1_ACTION_CATALOG_2026-11-18.md.
+
 ## ADR-23: thin in-house agent layer; no agent framework (2026-11-18)
 
 Accepted direction (planning card X0; nothing implemented). The protection path

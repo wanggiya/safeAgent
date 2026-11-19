@@ -1,5 +1,9 @@
 # Project structure
 
+X1 adds pure core/actions/ActionCatalog.kt:closed finding/target types,action metadata,
+levels and template keys. PolicyEngine.recommend/evaluateCatalog return descriptive
+catalog results,not ValidatedAction. App UI/storage/model integration remains X2/M.
+
 N1 is documentation only:NETWORK_GUARD_PLAN.md/ADR-21 define planned core/network
 pure DNS policy/state,app/network VPN/engine adapters and simulation fakes. These
 packages are not implemented yet;no dependency or runtime structure changed.

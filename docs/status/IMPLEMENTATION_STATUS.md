@@ -1,5 +1,30 @@
 # Implementation status
 
+## 2026-11-18 X1 pure action catalog complete;GitHub publication prepared
+
+core/actions adds8 metadata-only entries,closed finding/target types,default
+Simple/Careful/Expert levels,template keys and bounded TTL/Undo metadata. Separate
+PolicyEngine recommendation gate rejects all12 defined failure categories;
+MODEL selections and all supplied target strings cannot select an action.
+All radio kinds explain;LIVE posture REVIEW maps to existing SettingsTarget/check;
+UNKNOWN/SIMULATION REVIEW explain;PASS/OBSERVED have no primary action. No actual
+navigation,notification or device operation. Tier B hard-disabled,Tier D forbidden;
+original60s policy default and existing network simulation stay unchanged.
+
+Windows JVM suite BUILD SUCCESSFUL1m43s,8tasks7executed/1up-to-date;305tests
+(270core/35simulation),0 failures/errors/skips.26 new catalog tests. Ubuntu Python
+suite160passed2.88s;shared fixtures unchanged and green in both languages. Windows
+app build/lint BUILD SUCCESSFUL2m14s,96tasks23executed/73up-to-date. No dependency,
+schema,detector,firmware,app UI or model changes;no phone install/device test.
+X2 UI and live-radio acceptance remain UNTESTED/open.
+
+Read-only remote check:origin/main f54c51e;no feature branch published. X1 branch
+includes11 earlier local checkpoint commits;pre-X1 outgoing history reviewed200
+blobs/128paths with heuristic credential/generated checks0 matches and no AI
+trailers. Explicit candidate review/local human checkpoint and post-commit push
+dry-run are part of publication preparation,not an actual GitHub push. Main and
+access controls unchanged. Exact commands,scope and limits:X1_ACTION_CATALOG_2026-11-18.md.
+
 ## 2026-11-18 X0 action tiers and agent-runtime plan (documentation only)
 
 Owner discussion recorded as ACTIONS_AND_AGENT_PLAN.md, ADR-22 (tiered action catalog

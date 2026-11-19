@@ -1,5 +1,11 @@
 # Architecture
 
+X1 catalog foundation:typed radio/posture finding -> ActionCatalog primary ID ->
+PolicyEngine catalog gate -> descriptive recommendation. Targets are derived enum
+values,not caller/model strings. No action execution or app wiring is added. Tier B
+is hard-disabled;Tier D forbidden;MODEL-originated selections rejected. Existing
+network simulation and A6 explanation APIs retain their separate contracts.
+
 N1 design (2026-11-18):planned Network Guard starts with DNS-endpoint-only routing,
 manual rule configuration and truthful limited/off/degraded states. Hev2.20.0 is
 the preferred unadopted engine-spike candidate. No VPN is implemented or activated;

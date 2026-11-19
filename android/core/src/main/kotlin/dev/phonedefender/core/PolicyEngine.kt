@@ -2,6 +2,7 @@ package dev.phonedefender.core
 
 import kotlinx.serialization.json.Json
 import java.security.MessageDigest
+import dev.phonedefender.core.actions.*
 
 object ProposalDecoder {
     private val json = Json {
@@ -17,6 +18,32 @@ object ProposalDecoder {
 }
 
 class PolicyEngine {
+    /** Recommendation gate only: creates no ValidatedAction, approval, device operation or model call. */
+    fun recommend(finding: CatalogFinding, context: CatalogContext): CatalogDecision? =
+        ActionCatalog.primaryAction(finding)?.let { evaluateCatalog(CatalogRequest(it), finding, context) }
+
+    fun evaluateCatalog(request: CatalogRequest, finding: CatalogFinding, context: CatalogContext): CatalogDecision {
+        fun reject(reason: CatalogRejection) = CatalogDecision.Rejected(reason)
+        val definition = ActionCatalog.find(request.actionId) ?: return reject(CatalogRejection.UNKNOWN_ACTION)
+        if (context.actor == CatalogActor.MODEL) return reject(CatalogRejection.MODEL_SELECTION)
+        if (request.proposedTarget != null) return reject(CatalogRejection.TARGET_OVERRIDE)
+        if (finding.mode != context.mode) return reject(CatalogRejection.MODE_MISMATCH)
+        if (definition.tier == ActionTier.NEVER || definition.availability == ActionAvailability.FORBIDDEN)
+            return reject(CatalogRejection.FORBIDDEN)
+        // No adapter/capability flag supplied by a caller can enable an unimplemented entry.
+        if (definition.availability == ActionAvailability.UNIMPLEMENTED) return reject(CatalogRejection.UNIMPLEMENTED)
+        if (!definition.enabledAt(context.level)) return reject(CatalogRejection.LEVEL_DISABLED)
+        if (request.ttlSeconds != null && definition.ttl?.let {
+                request.ttlSeconds in it.minimumSeconds..it.maximumSeconds } != true) return reject(CatalogRejection.INVALID_TTL)
+        val target = ActionCatalog.target(definition.id, finding) ?: return reject(CatalogRejection.INAPPLICABLE)
+        if (definition.tier == ActionTier.GUIDED) {
+            if (finding.mode != Mode.LIVE) return reject(CatalogRejection.SIMULATION_READ_ONLY)
+            if (context.actor != CatalogActor.USER) return reject(CatalogRejection.USER_INTERACTION_REQUIRED)
+        }
+        if (definition.id == ActionCatalog.NOTIFY && (finding.mode != Mode.LIVE || !context.notificationConsent))
+            return reject(CatalogRejection.NOTIFICATION_NOT_ALLOWED)
+        return CatalogDecision.Recommended(CatalogRecommendation(definition, target, finding.mode, context.level))
+    }
     /** Informational workflow has no device capability. Unknown action types fail closed. */
     fun permitsExplanation(actionType: String, observation: Observation): Boolean =
         actionType == "explain" && observation.origin in setOf(ObservationOrigin.RADIO, ObservationOrigin.POSTURE) &&

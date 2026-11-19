@@ -11,7 +11,8 @@ import org.junit.Rule
 import org.junit.Test
 
 class PostureUiTest {
-    @get:Rule val compose = createAndroidComposeRule<PostureActivity>()
+    @get:Rule(order = 0) val preferences = dev.phonedefender.app.actions.ActionPreferencesRule()
+    @get:Rule(order = 1) val compose = createAndroidComposeRule<PostureActivity>()
     @Before fun unlocked() {
         compose.activityRule.scenario.onActivity {
             assertFalse("Unlock phone for the posture UI test", it.getSystemService(KeyguardManager::class.java).isKeyguardLocked)

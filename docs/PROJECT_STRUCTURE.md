@@ -1,5 +1,10 @@
 # Project structure
 
+X2 adds app/actions (plain action cards,local preference/daily-suggestion adapter,
+static guidance copy) and core/actions/GuidedRecheck.kt (pure outcome assessment).
+PostureActivity owns the user-started Settings/return lifecycle through its ViewModel;
+radio details use the same catalog-backed card. No model or network adapter added.
+
 X1 adds pure core/actions/ActionCatalog.kt:closed finding/target types,action metadata,
 levels and template keys. PolicyEngine.recommend/evaluateCatalog return descriptive
 catalog results,not ValidatedAction. App UI/storage/model integration remains X2/M.

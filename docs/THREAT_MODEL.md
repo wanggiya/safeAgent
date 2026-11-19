@@ -1,5 +1,14 @@
 # Threat model and security claims
 
+X2 cards never write Android settings. Only explicit user taps open a core-derived
+Settings destination,with unavailable/fallback states. Return checks report
+observed change,not a fix or causal attribution. Missing/UNKNOWN results cannot
+claim verification. Simulation radio cards cannot navigate to device settings.
+Daily dismissal preferences contain enum/date flags only;no private app inventory,
+model output or raw sensor strings are persisted by this feature. A process restart
+drops pending guidance rather than reopening Settings. Recheck tokens prevent
+late results from overwriting a closed or newer guide.
+
 X1 catalog recommendations are UI data,not execution capabilities. A trusted
 adapter supplies actor/mode/notification-consent context;never derive those trust
 flags from model JSON. Any proposed target override is rejected,even if it names

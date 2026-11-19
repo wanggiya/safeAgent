@@ -17,7 +17,7 @@ Start: ../AGENTS.md (rules) → TASKS.md (work queue) → ROADMAP.md (timeline).
 | ESP32_PROTOCOL.md | §A sensor stream v1, §B companion protocol (Phase 5) |
 | VALIDATION_PLAN.md | Test matrix V01–V24, metrics, release gates |
 | DEV_ENVIRONMENT.md | Windows 11 vs WSL2 roles |
-| DECISIONS.md | ADR-01..24, references, open questions |
+| DECISIONS.md | ADR-01..25, references, open questions |
 | status/ | IMPLEMENTATION_STATUS (truth about what works), ANDROID_BUILD_REPORT, PHONE_DEMO |
 | archive/v0-planning-pack/ | Original Phone Defender planning pack (unchanged, with SHA256SUMS) |
 | archive/esp32-cyberguard-zip/ | Docs from esp32-cyberguard.zip as imported 2026-11-13 |

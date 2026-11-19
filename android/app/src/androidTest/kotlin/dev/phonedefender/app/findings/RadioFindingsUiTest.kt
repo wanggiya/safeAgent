@@ -18,7 +18,8 @@ import org.junit.Rule
 import org.junit.Test
 
 class RadioFindingsUiTest {
-    @get:Rule val compose = createEmptyComposeRule()
+    @get:Rule(order = 0) val preferences = dev.phonedefender.app.actions.ActionPreferencesRule()
+    @get:Rule(order = 1) val compose = createEmptyComposeRule()
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private var scenario: ActivityScenario<RadioFindingsActivity>? = null
     private fun launch(intent: Intent = Intent(context, RadioFindingsActivity::class.java)) {
@@ -44,6 +45,9 @@ class RadioFindingsUiTest {
         compose.waitUntil(10000) { compose.onAllNodesWithTag("investigation-$caseId").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("investigations-count").assertTextEquals("Saved cases: 1")
         compose.onNodeWithText("Back").performClick()
+        scroll("radio-action-primary")
+        compose.waitUntil(5000) { compose.onAllNodesWithTag("radio-action-primary").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("radio-action-primary").performClick()
         compose.onNodeWithTag("radio-findings-list").performScrollToNode(hasText("Benign alternatives"))
         compose.onNodeWithText("Benign alternatives").assertIsDisplayed()
         compose.onNodeWithTag("radio-findings-list").performScrollToNode(hasText("Safe next steps"))
@@ -66,6 +70,7 @@ class RadioFindingsUiTest {
         compose.waitUntil(5000) { RadioFindings.state.value.any { it.triggers == 2L } }
         val entry = RadioFindings.state.value.first { it.source == ObservationSource.SIMULATION }
         scroll("radio-entry-${entry.id}"); compose.onNodeWithTag("radio-entry-${entry.id}").performClick()
+        scroll("radio-action-more"); compose.onNodeWithTag("radio-action-more").performClick()
         compose.onNodeWithTag("radio-findings-list").performScrollToNode(hasTestTag("radio-detail-quality"))
         compose.onNodeWithTag("radio-detail-quality").assertTextContains("DEGRADED", substring = true)
         compose.onNodeWithTag("radio-detail-quality").assertTextContains("SEQUENCE_GAPS", substring = true)

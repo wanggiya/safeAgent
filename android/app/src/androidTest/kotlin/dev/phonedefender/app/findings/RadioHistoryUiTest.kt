@@ -14,7 +14,8 @@ import org.junit.Rule
 import org.junit.Test
 
 class RadioHistoryUiTest {
-    @get:Rule val compose = createEmptyComposeRule()
+    @get:Rule(order = 0) val preferences = dev.phonedefender.app.actions.ActionPreferencesRule()
+    @get:Rule(order = 1) val compose = createEmptyComposeRule()
     private var scenario: ActivityScenario<RadioFindingsActivity>? = null
     @After fun finish() {
         scenario?.close(); RadioFindings.clearExamples(); runBlocking { RadioFindings.flush() }

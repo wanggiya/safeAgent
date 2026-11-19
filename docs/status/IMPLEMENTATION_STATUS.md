@@ -1,5 +1,35 @@
 # Implementation status
 
+## 2026-11-19 X2 action cards and guided Settings review complete
+
+Added app/actions plain what/why/primary/Not now/Learn more cards,inline persisted
+detail level and source-separated bounded enum/date dismissal keys. Guided slots
+limited per UTC day;manual reopening explicit. Radio SIMULATION remains read-only;
+incomplete evidence/history/source labels preserved. LIVE posture REVIEW uses the
+X1 gate before guidance/opening fixed Settings intents;fallback/unavailable states.
+Fresh relevant-check result on return:Changed/Unchanged/Could not verify,not proof
+of a fix. Pending guide not persisted across process death;tokens reject late
+results and completed awaiting flag cleared. No settings write/model/network action.
+
+Windows full build/lint/harness SUCCESS3m19s,127tasks39executed/88up-to-date;
+309JVM(274core/35simulation),0 failures/errors/skips. Phone Samsung Android13:
+prefs/fallback OK5(Time0.388);UI OK15(Time145.738),including real debugging review
+with ADB_ENABLED1 unchanged. An ADB direct private-Activity launch was denied;
+instrumentation used app context instead,without changing export/permissions.
+Lifecycle review then fixed awaiting/token handling;build/lint SUCCESS1m47s,
+123tasks17executed/106up-to-date. Extended guided test failed1(Time24.321) because
+daily suppression correctly hid its expected defer button after rotation. Test
+corrected to explicitly Show recommendation,then Not now. Harness/lint SUCCESS49s,
+105tasks7executed/98up-to-date;final guided OK1(Time22.464).20 distinct phone checks
+passed across runs,not a single final20-run. Failure evidence retained in ignored
+artifacts/x2. Original wake0 restored/read back,notification denied,MainActivity
+reopened;test preferences restored. No app data clear,dependency/schema/firmware
+change,ESP32 use or GitHub push. Python/storage/firmware not rerun(unchanged).
+
+X2 DONE for software and read-only actual-phone walkthrough;changed-setting and
+other OEM paths UNTESTED. No non-expert usability/performance claim. Prior live
+radio gates remain open. Exact commands and limitations:X2_ACTION_CARDS_2026-11-19.md.
+
 ## 2026-11-18 X1 pure action catalog complete;GitHub publication prepared
 
 core/actions adds8 metadata-only entries,closed finding/target types,default

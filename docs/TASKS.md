@@ -280,14 +280,21 @@ Tier B remains disabled,Tier D forbidden,model selections/target overrides rejec
 SIMULATION read-only,current60s default unchanged. No phone/board/model work.
 Details and GitHub preparation scope:status/X1_ACTION_CATALOG_2026-11-18.md.
 
-### X2 Action cards UI + guided fix with re-check — `TODO` (needs X1)
+### X2 Action cards UI + guided fix with re-check — `DONE` (2026-11-19;software/read-only phone walkthrough)
 Read: X1 output, app/posture/PostureActivity.kt, app/findings, ADR-22.
 Scope: one card per finding (what happened / why it matters / one button / Not now /
 Learn more); tier-C guided flow opens the existing Settings intent, shows 1–3 steps,
-re-runs the relevant posture check on return and shows Fixed / Still on; daily
+re-runs the relevant posture check on return and shows Changed / Unchanged /
+Could not verify (not proof of a fix); daily
 reminder limit; one-time protection-level choice; Simulation labels unchanged.
 Done when: app build/lint, device UI tests for card, guided return/re-check and
 Not now; one real posture finding walked through on the phone; wording reviewed.
+Verified309 JVM tests,app build/lint,20 distinct phone checks across runs. Real
+debugging guide opened Settings and returned Unchanged without toggling it;
+completed-result rotation/manual reopening/Not now passed after documented test
+correction. Preferences/fallback checks pass. All actual changed-setting/OEM paths
+remain UNTESTED;no automatic settings/model/network actions. Wake0 restored,no push.
+Exact results/limits:status/X2_ACTION_CARDS_2026-11-19.md.
 
 ---
 

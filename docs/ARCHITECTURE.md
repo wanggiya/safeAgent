@@ -1,5 +1,12 @@
 # Architecture
 
+X2 connects catalog recommendations to user-facing cards. Only an explicit user
+tap can open a fixed SettingsTarget;the ViewModel revalidates the catalog target
+before opening,then reads the relevant posture check again on return. Outcomes
+are Changed/Unchanged/Could not verify,not proof of remediation. Simulation radio
+cards explain only. Preferences store enum-level choices and bounded enum/date
+reminder keys,not external labels or observation content.
+
 X1 catalog foundation:typed radio/posture finding -> ActionCatalog primary ID ->
 PolicyEngine catalog gate -> descriptive recommendation. Targets are derived enum
 values,not caller/model strings. No action execution or app wiring is added. Tier B

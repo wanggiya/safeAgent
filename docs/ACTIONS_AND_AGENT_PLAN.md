@@ -1,10 +1,15 @@
 # Actions, protection path and agent runtime plan
 
+X2 implementation note (2026-11-19):catalog-backed phone/radio cards,inline detail
+level,Not now/hide controls and guided Settings review now exist. Rechecks report
+Changed/Unchanged/Could not verify,not Fixed. Settings remain user-controlled;
+unsupported screens fall back or report unavailable. See ADR-25 and dated status.
+
 X1 implementation note (2026-11-18):the catalog/gate subset now exists in pure
 core/actions;see ADR-24. It returns descriptive data,not device capabilities.
 Network actions remain disabled with1..60s placeholder bounds;the original1h
 examples below are not enabled policy. Sensor-mode changes are not automatic
-catalog actions. X2 guided UI/rechecks and all model work remain unimplemented.
+catalog actions. At X1,X2 guided UI/rechecks and all model work were unimplemented.
 The original X0 plan below is retained as the design baseline.
 
 Status 2026-11-18: **plan only (card X0).** Nothing in this document is implemented

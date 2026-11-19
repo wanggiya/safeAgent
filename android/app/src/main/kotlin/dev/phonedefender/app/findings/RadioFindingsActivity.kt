@@ -24,6 +24,9 @@ import dev.phonedefender.app.sensor.SensorStatusStore
 import dev.phonedefender.core.radio.*
 import kotlinx.coroutines.CancellationException
 import java.time.Instant
+import dev.phonedefender.app.actions.*
+import dev.phonedefender.core.Mode
+import dev.phonedefender.core.actions.*
 
 class RadioFindingsActivity : ComponentActivity() {
     private val resumed = mutableIntStateOf(0)
@@ -35,8 +38,12 @@ class RadioFindingsActivity : ComponentActivity() {
             val sensor by SensorStatusStore.state.collectAsStateWithLifecycle()
             val saves by RadioFindings.saveState.collectAsStateWithLifecycle()
             var selected by rememberSaveable { mutableStateOf(intent.getLongExtra("observation_id", -1)) }
+            val actionPrefs = remember { ActionPreferences(this@RadioFindingsActivity) }
+            var actionLevel by remember { mutableStateOf(actionPrefs.level()) }
             // Notification links resolve a durable snapshot, never reinterpret an old ID as live.
             var savedEpoch by rememberSaveable { mutableStateOf(if (intent.hasExtra("observation_id")) intent.getStringExtra("observation_epoch") else null) }
+            var detailsExpanded by rememberSaveable(selected, savedEpoch) { mutableStateOf(false) }
+            LaunchedEffect(resumed.intValue) { actionLevel = actionPrefs.level() }
             var expired by remember { mutableStateOf(intent.hasExtra("observation_id") && savedEpoch == null) }
             var history by rememberSaveable { mutableStateOf(false) }
             var filter by rememberSaveable { mutableStateOf(ObservationSource.LIVE) }
@@ -86,6 +93,7 @@ class RadioFindingsActivity : ComponentActivity() {
                         Text("Radio findings", style = MaterialTheme.typography.headlineMedium)
                         Text("Heuristic observations, not confirmed attacks. No protection actions or LLM investigation.")
                     }
+                    item { ActionLevelPicker(actionLevel) { actionLevel = it } }
                     item {
                         Text("Current process: up to 50 groups. Saved history: up to 500 live / 50 simulation groups, up to seven days.")
                         if (saves.pending > 0) Text("Saving ${saves.pending} changes. Sudden shutdown can lose pending changes.", Modifier.testTag("radio-saving"))
@@ -113,7 +121,14 @@ class RadioFindingsActivity : ComponentActivity() {
                                 Text("Last saved ${Instant.ofEpochMilli(savedDetail!!.lastSavedAtMillis)}. Explanations use current templates.")
                             }
                             item { Text(observation.source.name, Modifier.testTag("radio-detail-source"), style = MaterialTheme.typography.labelLarge) }
-                            item { Text(explanation.title, style = MaterialTheme.typography.titleLarge) }
+                            item {
+                                if (observation.quality.state == StreamQuality.DEGRADED) Text("Evidence is incomplete; some sensor observations may be missing.")
+                                FindingActionCard(CatalogFinding.Radio(observation.kind,
+                                    if (observation.source == ObservationSource.LIVE) Mode.LIVE else Mode.SIMULATION),
+                                    actionLevel, "radio-action", explanation.title,
+                                    "This pattern has benign explanations and is not a confirmed attack.",
+                                    onExpandedChange = { detailsExpanded = it }) { }
+                            }
                             item {
                                 TextButton(onClick = {
                                     startActivity(Intent(this@RadioFindingsActivity,
@@ -123,6 +138,7 @@ class RadioFindingsActivity : ComponentActivity() {
                                 }, modifier = Modifier.testTag("radio-open-investigation")) { Text("View saved investigation") }
                                 Text("Shows the first accepted finding. Opening this link does not create an investigation.")
                             }
+                            if (detailsExpanded) {
                             item { Text("Grouped triggers: ${observation.triggers}. This group may cover different access points; it is not an incident identity.") }
                             item { Text("Connection ${observation.connection}; first ${observation.firstMillis} ms, latest ${observation.lastMillis} ms (phone uptime).") }
                             item { Text("Evidence quality at trigger(s): ${observation.quality.state}; ${observation.quality.issues.joinToString()}", Modifier.testTag("radio-detail-quality")) }
@@ -131,6 +147,7 @@ class RadioFindingsActivity : ComponentActivity() {
                             item { Text("Benign alternatives", style = MaterialTheme.typography.titleMedium); Text(explanation.alternatives) }
                             item { Text("Limits and uncertainty", style = MaterialTheme.typography.titleMedium); Text(explanation.limits) }
                             item { Text("Safe next steps", style = MaterialTheme.typography.titleMedium); Text(explanation.nextSteps) }
+                            }
                         }
                     } else {
                         item {

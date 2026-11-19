@@ -1,5 +1,16 @@
 # Privacy & ethics
 
+M1 cloud adapter is dormant: no app caller/INTERNET permission or real cloud test.
+Synthetic fake-server requests do not contain phone/radio identifiers. The adapter
+bounds input and escapes data delimiters, but is NOT a redactor or consent gate.
+M4 must provide those controls before any finding is passed to it. No API key is
+committed or placed in the APK. Optional personal credentials use private AES-GCM
+ciphertext and a non-exportable Android Keystore wrapping key; plaintext exists
+temporarily in process memory and cannot be perfectly zeroized on the JVM.
+Provider error bodies are never read/logged, exceptions contain closed reason codes,
+and credentials/config/wire response diagnostics are redacted. Distributed builds
+still require an authenticated backend rather than embedded shared credentials.
+
 A6 stores only radio numeric/enum evidence and posture check/status/severity in
 explanation cases; app labels, package inventory, SSIDs, MACs and raw rows are
 excluded. Cases remain local in the existing private workflow database. Admission

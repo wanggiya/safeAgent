@@ -122,7 +122,7 @@ sealed interface EnforcementStatus {
     data class Applied(val receipt: ActionReceipt, val digest: String, val active: Boolean) : EnforcementStatus
 }
 interface Verifier { suspend fun check(receipt: ActionReceipt): Verification }
-enum class Role { INVESTIGATOR, CHALLENGER, PLANNER }
+enum class Role { INVESTIGATOR, CHALLENGER, PLANNER, EXPLAINER }
 @Serializable
 data class InvestigationContext(
     val incidentId: String,

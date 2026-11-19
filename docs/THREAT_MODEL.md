@@ -1,5 +1,13 @@
 # Threat model and security claims
 
+M1 model boundary (2026-11-19): cloud output is untrusted explanation JSON only.
+No tools, execution capability or catalog action/target selection. Bounds, strict
+explanation fields, delimiter escaping, refusal/truncation handling and no redirects
+reduce transport/parser risks; prompt instructions are not a security boundary.
+Keystore wrapping does not prevent a compromised app process from using credentials.
+Provider truthfulness/availability and real TLS behavior are not established by a
+loopback fake server. No app cloud activation until M4 consent/redaction/budgets.
+
 X2 cards never write Android settings. Only explicit user taps open a core-derived
 Settings destination,with unavailable/fallback states. Return checks report
 observed change,not a fix or causal attribution. Missing/UNKNOWN results cannot

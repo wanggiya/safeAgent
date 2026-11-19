@@ -40,7 +40,7 @@ cd tools/host && python3 -m venv .venv-wsl && .venv-wsl/bin/pip install -e ".[de
 ```
 ```powershell
 # Windows: Kotlin core + simulation tests, Android demo
-cd android; .\gradlew.bat :core:test :simulation:test
+cd android; .\gradlew.bat :core:test :simulation:test :cloud:test
 .\gradlew.bat -PwithAndroid=true :app:assembleDebug
 ```
 

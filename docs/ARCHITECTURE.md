@@ -157,6 +157,25 @@ catalog designed for non-expert users (ADR-22). See ACTIONS_AND_AGENT_PLAN.md.
 - Model failure, timeout or garbage output ⇒ incident marked inconclusive, real-time path unaffected.
 
 ## 6. Model routing (online API + offline Qwen)
+
+M1 foundation (2026-11-19): `android/cloud` implements the existing ModelProvider
+port for the new EXPLAINER role only; the simulated three-role investigation is
+unchanged. OpenAI-compatible Chat Completions and Anthropic Messages requests use
+JSON-schema output and no tools. The returned `{explanation: string}` is untrusted
+advisory data, not a Proposal or ValidatedAction. ProposalDecoder still applies
+only to the existing simulated planner path. Cloud response decoding rejects
+refusal/truncation/tool blocks/malformed or unknown explanation fields.
+
+M1 is deliberately dormant: no app caller, cloud settings screen, real key,
+INTERNET permission or remote request. The public transport requires HTTPS with
+platform certificate/hostname verification; local fake HTTP is internal to tests.
+Credentials use AES-GCM private ciphertext with a non-exportable Keystore wrapping
+key. Per-instance atomic attempt reservation (failed attempts count), request/output
+size/token caps and deadlines are backstops; they do not implement daily billing
+limits. M4 must add consent,redaction,durable budgets and fallback routing before
+M5 connects findings. No model can choose catalog buttons or receive action handles.
+
+The routing below remains the target, not current runtime behavior:
 ```
 if user enabled cloud AND network up AND budget left  -> CloudProvider (redacted context)
 elif local model loaded and fits RAM/battery policy   -> LocalProvider (Qwen, on-device llama.cpp)

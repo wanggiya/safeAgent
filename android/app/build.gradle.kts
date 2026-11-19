@@ -38,6 +38,7 @@ android {
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 dependencies {
     implementation(project(":core"))
+    implementation(project(":cloud"))
     implementation(project(":simulation"))
     implementation(project(":storage"))
     implementation(platform(libs.compose.bom))

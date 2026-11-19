@@ -1,5 +1,43 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-26: dormant explanation-only cloud boundary (2026-11-19)
+
+Implement M1 in a separate JVM/Android-compatible cloud module behind the core
+ModelProvider port. Core stays free of Android and HTTP/provider SDK imports.
+Use existing pinned serialization/coroutines and platform URLConnection, not a
+new SDK/dependency. Support OpenAI-compatible Chat Completions response_format
+json_schema/strict and Anthropic Messages output_config.format json_schema.
+No tool definitions or automatic retries, redirects, streaming or action fields.
+Only EXPLAINER is accepted. The old simulated Investigator/Challenger/Planner
+workflow is unchanged; those cloud roles remain deferred under ADR-23.
+
+Bound request bytes, observations, string lengths, output tokens, response bytes,
+explanation length and attempt/deadline limits. Failures consume attempt reservations.
+This instance-local cap is not a durable incident/daily budget; M4 owns those.
+No silent fallback to JSON mode or plain text when schema support is unavailable.
+Known refusal, truncation and tool content fail closed; transport/provider errors
+become closed reason codes without raw content. HTTPS uses platform TLS verification;
+only an internal test override can use numeric-loopback HTTP. Cancellation closes
+the connection before awaiting the I/O worker; platform DNS/close cancellation is
+best-effort and a configured deadline is not a hard real-time guarantee.
+
+Personal API credentials are AES-GCM private ciphertext with provider identity as
+authenticated data and a non-exportable Android Keystore wrapping key. New IV on
+each write; invalid/missing wrapping material fails closed. App backup is already
+disabled. No SDK tools, model shell, enforcer or storage handle is in the prompt.
+
+Do not wire the provider into findings or add INTERNET permission yet. M4 consent,
+redaction and durable budgets must precede M5 optional text. No real cloud call/key
+is needed for M1 tests; fake-server compatibility is not a live provider claim.
+Production endpoint/model must be explicitly configured and schema-capable; API
+compatibility is a dialect contract, not a promise every compatible gateway works.
+
+Primary references checked 2026-11-19:
+- [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)
+- [Anthropic structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create)
+- [Android Keystore](https://developer.android.com/privacy-and-security/keystore)
+
 ## ADR-25: user-guided Settings review and honest re-checks (2026-11-19)
 
 X2 uses the X1 catalog to render one primary recommendation,Not now and Learn

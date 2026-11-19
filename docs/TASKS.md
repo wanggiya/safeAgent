@@ -326,8 +326,23 @@ N3 Live `Enforcer` adapter for exact-destination temporary blocks; reconcile on 
 N4 Owned test endpoint + client (lab/), independent verification of V02/V07/V09/V13.
 
 ## Model cards (scheduled in Phase 3 since 2026-11-18; ADR-23 — thin in-house layer)
-M1 `CloudProvider` (OpenAI-compatible + Anthropic) behind `ModelProvider`, key in Keystore, budgets, timeouts,
-   JSON-schema structured output only. No tools exposed to the model.
+### M1 Cloud provider foundation — `DONE` (2026-11-19; synthetic foundation only)
+Read: PROJECT_STRUCTURE.md, ARCHITECTURE.md section 6, ACTIONS_AND_AGENT_PLAN.md
+section 4, ADR-23/24/25, CORE_WORKFLOW_DESIGN.md (existing port),
+PRIVACY_AND_ETHICS.md and status/IMPLEMENTATION_STATUS.md.
+`CloudProvider` (OpenAI-compatible + Anthropic) behind `ModelProvider`, encrypted
+credentials using Android Keystore, bounded attempts/input/output/time,
+JSON-schema explanation output only. No tools exposed to the model. Test with
+synthetic data and a loopback fake server; no real provider call or API key.
+First cloud role is EXPLAINER; existing simulated three-role workflow stays unchanged.
+No live finding/UI integration or INTERNET permission before M4/M5 consent/redaction.
+Per-instance attempt cap is a backstop; durable daily/incident budgets are M4.
+Done: provider/transport failure tests, Android build/lint, Keystore tests with
+synthetic credentials, documented unverified live-provider/TLS/OEM behavior.
+Verified327 JVM checks (274core/35simulation/18cloud), build/lint/harness and
+Samsung Android13 Keystore OK2(Time0.428). No real cloud/INTERNET permission,
+ESP32 change or GitHub push. Report: status/M1_CLOUD_PROVIDER_2026-11-19.md.
+
 M4 `ModelRouter` (port of tools/host router + privacy mode + budget) and redaction tests (V11, V15);
    per-kind explanation cache and visible daily cloud budget.
 M5 Explainer-only role for radio/posture findings: rewrites template text; never selects action/target;

@@ -1,5 +1,15 @@
 # Project structure
 
+M1 adds the JVM/Android-compatible cloud module (depends on core, never the reverse):
+CloudProvider implements ModelProvider for EXPLAINER only; UrlConnectionTransport
+owns bounded HTTP I/O. JVM tests use an internal numeric-loopback override; public
+configuration requires HTTPS. app/models/KeystoreCloudKeys encrypts credentials
+with an Android Keystore AES-GCM wrapping key. No provider is wired into the app,
+no INTERNET permission is added, and existing findings/templates remain local.
+M4 owns consent/redaction/durable budgets/router; M5 owns optional explanation UI.
+No external library dependency added; cloud reuses existing pinned Kotlin,
+coroutines,serialization and JUnit versions. Java/platform networking replaces an SDK.
+
 X2 adds app/actions (plain action cards,local preference/daily-suggestion adapter,
 static guidance copy) and core/actions/GuidedRecheck.kt (pure outcome assessment).
 PostureActivity owns the user-started Settings/return lifecycle through its ViewModel;

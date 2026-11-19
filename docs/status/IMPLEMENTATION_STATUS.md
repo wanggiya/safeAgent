@@ -1,5 +1,29 @@
 # Implementation status
 
+## 2026-11-19 M1 dormant cloud foundation complete
+
+Added separate cloud JVM/Android-compatible module implementing ModelProvider for
+EXPLAINER only, OpenAI-compatible/Anthropic schema requests, bounded HTTPS I/O,
+safe failures, cancellation and atomic per-instance attempt cap. Untrusted strict
+explanation JSON only, no tools/actions. app/models encrypts personal credentials
+with an Android Keystore AES-GCM wrapping key. No app caller, INTERNET permission,
+real key/remote request, UI/firmware/protocol change or GitHub push. M4 owns consent,
+redaction,durable budget/router/cache before M5 optional explanation UI.
+
+Windows final BUILD SUCCESSFUL1m26s,131tasks16executed/115up-to-date;327JVM
+(274core/35simulation/18cloud),0failures/errors/skips. Build/lint/test APKs pass.
+Initial socket timeout check failed NETWORK instead of TIMEOUT; targeted rerun
+reproduced; worker cancellation handling fixed and full reruns pass. Synthetic
+fake-server checks cover both dialects, invalid/hostile responses, concurrency,
+socket timeout/cancellation and size limits; live provider/TLS remains UNTESTED.
+Phone SM-A037U Android13 synthetic Keystore checks:Time0.428,OK2;encrypted
+roundtrip/reopen/removal/fresh ciphertext/AAD/corruption;original ciphertext
+preferences restored. No cable change or screen/wake-setting change. Android
+HTTP on-device and OEM key invalidation/reinstall UNTESTED. No Python/storage/
+firmware rerun(unchanged),no UI/performance claim. Local human Git checkpoint.
+Details/exact commands: status/M1_CLOUD_PROVIDER_2026-11-19.md. Earlier field gates
+remain open; this foundation does not activate an AI agent on the phone yet.
+
 ## 2026-11-19 X2 action cards and guided Settings review complete
 
 Added app/actions plain what/why/primary/Not now/Learn more cards,inline persisted

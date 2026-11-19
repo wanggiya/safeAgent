@@ -43,6 +43,8 @@ class FindingWorkflowUiTest {
             compose.waitUntil(10000) { compose.onAllNodesWithTag("investigation-${posture.observation.incidentId}").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithTag("investigations-list").performScrollToNode(hasText("SIMULATION / POSTURE / CLOSED_NO_ACTION"))
             compose.onNodeWithText("SIMULATION / POSTURE / CLOSED_NO_ACTION").assertIsDisplayed()
+            compose.onNodeWithTag("investigations-outcomes").assertTextContains("Counters reset", substring = true)
+            compose.onNodeWithTag("investigations-failures").assertDoesNotExist()
             scenario.recreate()
             compose.waitUntil(10000) { compose.onAllNodesWithTag("investigations-count").fetchSemanticsNodes().isNotEmpty() }
         }

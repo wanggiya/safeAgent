@@ -18,5 +18,6 @@ class FindingRestartTest {
         assertEquals(IncidentState.CLOSED_NO_ACTION, saved.state)
         assertEquals(5, saved.timeline.size); assertEquals(0, saved.modelCalls); assertNull(saved.actionId)
         assertEquals(0, workflow.state.value.pending); assertEquals(0L, workflow.state.value.completed)
+        assertEquals(FindingQueueState(), workflow.state.value)
     }
 }

@@ -2,6 +2,13 @@
 
 ## ADR-20: explanation-only findings in the existing workflow store (2026-11-18)
 
+Queue diagnostics distinguish successful saves, duplicates, policy rejection,
+admission-cap refusal, overflow, timeout and storage exceptions. Count every finished
+attempt so history refresh also follows failures. Counters are process-local,
+not reliability measurements or durable receipts. A timeout may follow a commit;
+show that ambiguity and never automatically replay the case. Explicit resubmission
+still deduplicates through the existing durable case ID.
+
 Radio detail navigation reuses the adapter's epoch/group/source hash; it never
 matches by title, timestamp proximity or current-process ID alone. Validate the
 bounded case ID and filter to that exact saved case. Absent/malformed links show

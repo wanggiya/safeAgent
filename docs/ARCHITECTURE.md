@@ -9,6 +9,10 @@ does not resubmit cases. Existing A3 opt-in notifications remain separate.
 Current and saved radio details can link to an exact historical case through the
 same epoch/group/source identity. Opening a link only reads; missing cases remain
 missing and are never recreated from old evidence.
+The process queue counts saved/duplicate outcomes separately from overflow, case
+capacity, policy rejection, timeout and storage exceptions. A completed attempt is
+not necessarily a saved case. Timeout after commit is ambiguous; history is checked
+without automatic replay. These counters reset on process restart.
 
 A5 adds durable numeric observation history to the A3 path: detection -> in-memory
 grouping -> bounded background writer -> independent Room radio_history table.

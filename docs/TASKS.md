@@ -245,6 +245,10 @@ Software follow-up: current/saved radio detail links open only the exact saved
 case; missing/invalid links never recreate work or show unrelated history.
 Verified279 JVM tests,build/lint,and7 targeted phone checks(Time32.227).
 Wake0 restored,no ESP32/model-agent work. LIVE radio gate unchanged.
+Outcome diagnostics follow-up: saved/duplicate attempts separated from queue,
+capacity,policy,timeout and storage failures;post-commit timeout never auto-replays.
+App build/lint SUCCESS3m16s;12 phone checks pass(11+external restart1),counters
+reset while saved audit survives. No core/schema/firmware/model change.
 
 ---
 

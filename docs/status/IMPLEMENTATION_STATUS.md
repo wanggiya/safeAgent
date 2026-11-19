@@ -1,5 +1,23 @@
 # Implementation status
 
+## 2026-11-18 A6 software follow-up: outcome/failure diagnostics
+
+Queue state/UI distinguish confirmed saves,duplicates,policy rejection,case cap,
+overflow,timeout and storage exceptions. All finished attempts trigger history
+refresh,including timeout after commit. Counters are process-local,not receipts;
+timeout can be ambiguous and never triggers automatic replay. No core policy,
+schema,dependency,firmware or model change. LIVE radio acceptance remains UNTESTED.
+
+Windows app build/lint/harness SUCCESS3m16s,123tasks16executed/107up-to-date.
+After interrupted turn,no active test found;both APK install-r commands succeeded,
+no data clear. Samsung Android13 selected instrumentation OK11(Time35.225),
+including4 isolated fault-injection checks and7 UI/link regressions. External
+force-stop/start then restart OK1(Time1.589):all counters reset,saved audit retained,
+no resubmission.12 distinct phone checks pass. Original wake0 restored/read back,
+notification denied,app reopened. Previous279 JVM result not rerun for app-only
+change;storage/Python/firmware unchanged and not rerun. No ESP32 connection or
+model agents. Local Git checkpoint,no push. Exact commands:A6_WORKFLOW_2026-11-18.md.
+
 ## 2026-11-18 A6 software follow-up: exact radio investigation navigation
 
 Current and saved radio details now open the matching durable investigation using

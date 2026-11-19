@@ -49,7 +49,11 @@ class InvestigationsActivity : ComponentActivity() {
                         Text("Finding investigations", style = MaterialTheme.typography.headlineSmall)
                         Text("Offline templates; no LLM agent or protection action. Saved evidence is historical, not current phone state.")
                         Text("Queued: ${queue.pending}. Up to 150 live / 50 simulation saved cases; duplicates do not create new cases. Pending work can be lost on shutdown.")
-                        if (queue.incomplete) Text("Some investigations were not saved: queue, storage or case limit reached.", Modifier.testTag("investigations-error"))
+                        Text("This process: saved ${queue.saved}; already recorded ${queue.duplicates}. Counters reset when the app process restarts.",
+                            Modifier.testTag("investigations-outcomes"))
+                        if (queue.incomplete) Text("Incomplete attempts: queue full ${queue.dropped}; case limit ${queue.capacity}; policy rejected ${queue.rejected}; timed out ${queue.timeouts}; storage errors ${queue.storageFailures}. A timeout may occur after a commit; check saved history before retrying.",
+                            Modifier.testTag("investigations-failures"))
+                        if (queue.incomplete) Text("Some investigations may not have been saved. Review the counts and saved history.", Modifier.testTag("investigations-error"))
                         if (failed) Text("History could not be loaded. Existing data was not cleared.")
                         TextButton(onClick = { revision++ }) { Text("Refresh") }
                         if (linked) {

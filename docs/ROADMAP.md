@@ -1,5 +1,11 @@
 # Roadmap and timeline
 
+2026-11-18 update:N1 research/design completed independently of the still-open
+Phase2 live-radio gates. A5/A6 software and phone-posture workflow now exist;their
+radio field acceptance and A2 reliability remain open. Network Guard/VPN and model
+providers are not implemented. N2 is staged in NETWORK_GUARD_PLAN.md;older dated
+checkpoint text below is historical,not a rollback of later implementation.
+
 Current checkpoint (2026-11-17): work is partway through Phase2,with Phase1 baseline/
 BLE tasks still open. A1 radio core and A4 posture are implemented; A2 has one clean
 short v7 reception/Stop observation,not full reliability acceptance. A3 live finding
@@ -55,8 +61,10 @@ from at least one real owned-lab condition (e.g. your own open hotspot cloning y
 "sensor offline"; posture audit lists real findings on your phone with fix links. All JVM tests green.
 
 ## Phase 3 — Network Guard (6 weeks) → tasks N1–N4
-Start with a DNS-only VPN filter (simpler than full packet forwarding), blocklists, manual temporary
-blocks; then evaluate full forwarding library. Owned test endpoint for independent verification.
+Start with pure DNS policy/state simulation,then an isolated engine spike and a
+consented DNS-only VPN filter. N1 comparison/ADR-21 is complete;no dependency adopted.
+Exact-destination temporary blocks require separate N3 full forwarding/enforcer
+validation. Owned DNS/endpoint evidence must distinguish DNS refusal from containment.
 **Gate:** VALIDATION_PLAN V02, V07, V09, V13 pass on the phone with server-side evidence.
 
 ## Phase 4 — Model layer (5 weeks) → tasks M1–M5

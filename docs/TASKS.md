@@ -253,8 +253,29 @@ reset while saved audit survives. No core/schema/firmware/model change.
 ---
 
 ## Phase 3 — Network Guard
-N1 Forwarding/DNS-filter library evaluation (license, IPv6, UDP, maintenance) → write ADR.
-N2 DNS-only VpnService with blocklist + allowlist, consent flow, "protection on/off" truthfully shown.
+### N1 Forwarding/DNS-filter evaluation — `DONE` (2026-11-18; research/design only)
+Read: PROJECT_STRUCTURE.md,ARCHITECTURE.md,THREAT_MODEL.md,VALIDATION_PLAN.md,
+DEV_ENVIRONMENT.md and current IMPLEMENTATION_STATUS.md.
+Compare platform DNS-scoped VPN and forwarding libraries using current primary
+sources;record licenses,IPv4/IPv6,TCP/UDP,maintenance evidence and adoption costs.
+Write ADR and scoped N2/N3 implementation/validation plan. No dependencies,VPN
+activation,phone setting changes or model/ESP32 work in N1. Hardware remains UNTESTED.
+Done:platform plus5 upstream candidates compared with pinned revisions/license
+inventory;ADR-21 selects DNS scope first and Hev2.20.0 as an unadopted engine-spike
+candidate. All runtime/build/phone suitability UNTESTED. Exact sources,gates and
+N2 sequence:NETWORK_GUARD_PLAN.md. Documentation checks only,no runtime tests rerun.
+### N2 DNS-only VpnService — `TODO` (staged; no implementation in N1)
+Read:NETWORK_GUARD_PLAN.md,DECISIONS.md ADR-21,THREAT_MODEL.md,VALIDATION_PLAN.md.
+- N2-A:dependency-free pure rule/scope/lifecycle model and simulation;allowlist wins,
+  exact normalized names,input/time/queue bounds,late callbacks and safe defaults.
+  Done when Windows core/simulation tests prove behavior;no live routes or consent.
+- N2-B:isolated pinned-engine source build,complete linked-license/ABI inventory,
+  bounded local DNS adapter,TCP/UDP and IPv4/IPv6/readiness/stop/resource tests.
+  No general-use filtering before this passes;revisit ADR if candidate fails.
+- N2-C:user-started VPN consent/lifetime/UI,owned resolver/endpoint acceptance and
+  API26/34/36 coverage. Limited DNS scope shown truthfully;no always-on or model
+  actions. State remains off/degraded on unsupported configurations or failures.
+Work on one N2 stage at a time;no IP temporary-block claim from DNS refusal.
 N3 Live `Enforcer` adapter for exact-destination temporary blocks; reconcile on restart.
 N4 Owned test endpoint + client (lab/), independent verification of V02/V07/V09/V13.
 

@@ -1,5 +1,34 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-21: DNS scope before full forwarding (2026-11-18)
+
+Accepted direction;no library adoption or runtime implementation in N1. Choose
+Android VpnService for ownership/consent and DNS-endpoint-only routes first.
+Prefer HevSocks5Tunnel2.20.0 (`75dbc1e9ace6c70d3d1b94df7c283efe1de7effc`)
+for an isolated packet-engine spike,subject to reproducible build,linked-license,
+TCP/UDP,IPv4/IPv6,resource and lifecycle gates. It still requires a bounded local
+DNS-only SOCKS5 adapter. No external VPN/proxy server is selected. Root MIT does
+not clear every bundled file;gitlink/license inventory and alternatives are in
+[NETWORK_GUARD_PLAN.md](NETWORK_GUARD_PLAN.md).
+
+Avoid a custom TCP/IP stack or adopting a whole firewall app. Outline SDK is the
+runner-up with Go/cgo integration costs;Intra/Firestack/NetGuard remain comparison
+references. Start N2 with pure rules/state simulation,then validate engine and
+consented phone behavior. No new dependency,manifest permission,APK or networking
+change was made here. All routing/engine/phone claims remain UNTESTED.
+
+DNS filtering is not exact IP/port/transport enforcement;N3 remains separate and
+the existing temporary-block capability stays disabled for this live path.
+Private DNS,custom DNS,DoH/DoT,direct IP,caching and another VPN limit coverage.
+Use truthful limited/off/degraded states;never infer active protection from a
+preference,VPN icon or started native thread. No automatic model/radio/posture rule
+updates. Require owned-server evidence before claiming filtering success.
+
+Primary references:[Android VPN](https://developer.android.com/develop/connectivity/vpn),
+[routing/family API](https://developer.android.com/reference/android/net/VpnService.Builder),
+[Hev release](https://github.com/heiher/hev-socks5-tunnel/releases/tag/2.20.0),
+[DNS TCP requirements](https://www.rfc-editor.org/rfc/rfc7766).
+
 ## ADR-20: explanation-only findings in the existing workflow store (2026-11-18)
 
 Queue diagnostics distinguish successful saves, duplicates, policy rejection,

@@ -5,6 +5,7 @@ Start: ../AGENTS.md (rules) → TASKS.md (work queue) → ROADMAP.md (timeline).
 | Doc | Purpose |
 |---|---|
 | PROJECT_STRUCTURE.md | Folder layout, dependency rules, where new code goes |
+| NETWORK_GUARD_PLAN.md | N1 candidate/license comparison,ADR-21 direction and staged N2/N3 validation gates (UNTESTED runtime) |
 | ROADMAP.md | Phases, estimated dates, completion gates |
 | TASKS.md | Task cards + prompt template for agents |
 | ARCHITECTURE.md | Components, agent roster, real-time vs thinking path, model routing, transports, limits |

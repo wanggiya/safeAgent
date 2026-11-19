@@ -1,5 +1,10 @@
 # Architecture
 
+N1 design (2026-11-18):planned Network Guard starts with DNS-endpoint-only routing,
+manual rule configuration and truthful limited/off/degraded states. Hev2.20.0 is
+the preferred unadopted engine-spike candidate. No VPN is implemented or activated;
+no N3 enforcer/model connection exists. See NETWORK_GUARD_PLAN.md and ADR-21.
+
 A6 connects new radio groups and user-triggered posture REVIEW/UNKNOWN results to
 FindingAdapters -> bounded app queue -> FindingInvestigation -> PolicyEngine's
 explain-only gate -> existing WorkflowStore. Explanations use static offline

@@ -1,5 +1,29 @@
 # Implementation status
 
+## 2026-11-18 N1 Network Guard evaluation complete (documentation only)
+
+Compared Android platform DNS scope and5 upstream candidates using primary docs,
+pinned source/license files and public GitHub metadata. ADR-21 selects DNS scope
+before full forwarding;HevSocks5Tunnel2.20.0 is the preferred unadopted engine-spike
+candidate,not a validated dependency. Pin75dbc1e9ace6c70d3d1b94df7c283efe1de7effc;
+4 gitlink root licenses inventoried,complete linked-file clearance still pending.
+Outline SDK runner-up;Intra,Firestack,NetGuard compared. Maintenance dates are
+observations,not security/compatibility guarantees. Sources checked Nov18 local /
+Nov19 UTC. N2 staged:pure policy/state simulation,engine spike,consented phone
+prototype. DNS refusal is not N3 exact-destination enforcement.
+
+No code/dependency/manifest/phone/network setting changes,no ADB/board use,no
+upstream code execution and no application tests rerun. All engine build,protocol,
+performance and phone behavior remain UNTESTED/UNVERIFIED. Phase2 field gates
+remain open;no deployed model agents. One public metadata read was sandbox-blocked
+(WinError10013);approved read-only retry succeeded. Ignored artifacts/n1 retains
+metadata/review scripts,not publication content.
+
+Documentation verification:local Markdown targets exist,code fences balanced,
+candidate/source gitlink SHAs match fetched metadata,docs-only scope and
+git diff --check clean. Local human Git checkpoint,no push. Decision,tradeoffs,
+sources,remaining risks and exact N2/N3 validation plan:NETWORK_GUARD_PLAN.md.
+
 ## 2026-11-18 A6 software follow-up: outcome/failure diagnostics
 
 Queue state/UI distinguish confirmed saves,duplicates,policy rejection,case cap,

@@ -1,5 +1,9 @@
 # Project structure
 
+N1 is documentation only:NETWORK_GUARD_PLAN.md/ADR-21 define planned core/network
+pure DNS policy/state,app/network VPN/engine adapters and simulation fakes. These
+packages are not implemented yet;no dependency or runtime structure changed.
+
 A6 adds core/FindingInvestigation.kt (finding adapters and atomic explanation audit),
 app/investigation/FindingWorkflow.kt (bounded process queue) and InvestigationsActivity.
 Radio groups and phone-check REVIEW/UNKNOWN results submit numeric/enum metadata.

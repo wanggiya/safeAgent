@@ -1,5 +1,14 @@
 # Threat model and security claims
 
+N1 design boundary (2026-11-18;UNTESTED):planned DNS refusal does not contain IP
+traffic,terminate existing flows or prevent radio disconnections. Direct IP,
+custom/in-app encrypted DNS,caches and other profiles can bypass its scope.
+Malformed DNS/local proxy clients are untrusted;bound parser/session/queue state
+and restrict any local bridge to authenticated DNS-only destinations. Never
+downgrade configured Private DNS or silently displace another VPN. A native start
+or VPN icon is not proof of filtering. Live N3 exact-destination enforcement stays
+disabled. No runtime implementation or device setting change in N1.
+
 A6 boundary (2026-11-18): RADIO/POSTURE observations carry no IP destination and
 cannot authorize network blocks, even with a forged ENABLED_RULE_MATCH kind.
 Only explanation is enabled in their policy path. Saved first-trigger cases are

@@ -132,6 +132,9 @@ Roles may share one model sequentially; their agreement is not independent evide
 (AGENT_AND_LEARNING_SPEC.md). Agents are plain Kotlin classes behind ports
 (`ModelProvider`, `Enforcer`, `Verifier`, `WorkflowStore`, `Clock`) in `android/core`.
 Frameworks such as OpenClaw are **not** in the protection path (ADR-07).
+The protection path needs no LLM or framework; the LLM layer is a thin in-house set of
+providers/router/Explainer built step by step (ADR-23). Actions come only from a tiered
+catalog designed for non-expert users (ADR-22). See ACTIONS_AND_AGENT_PLAN.md.
 
 ## 5. Real-time path vs. thinking path
 - **Real-time (ms–s):** sensor counts → rules → notification; VPN rule match → block. No network,

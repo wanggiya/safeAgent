@@ -8,6 +8,8 @@ Status legend: `TODO` · `DOING` · `DONE` (verified) · `DONE-UNTESTED` (code e
 verification pending) · `BLOCKED(reason)`.
 
 Order of the next few: **P0-1 → F1 → A1 → F2 → A2 → A3 …** (F-tasks need you at the board; A1 can run in parallel.)
+Current order (2026-11-18): **P0-2 → A2 → F2 → Phase-2 live gate (A3/A5/A6 LIVE) → X1 → X2 → M1 → M4 → M5 → M3-S**,
+then N2-B/N2-C → N3 → N4. X1 and N2-A are pure Kotlin and may start before the Phase-2 field gates close.
 
 ---
 
@@ -252,7 +254,39 @@ reset while saved audit survives. No core/schema/firmware/model change.
 
 ---
 
-## Phase 3 — Network Guard
+## Phase 3 — Plain-language actions + first agent (reordered 2026-11-18, ADR-22/23)
+Execution order after Phase 2 gates: X1 → X2 → M1 → M4 → M5 → M3-S, with N2-A
+allowed in parallel (pure Kotlin). N2-B/N2-C and N3/N4 follow in Phase 4.
+Plan: docs/ACTIONS_AND_AGENT_PLAN.md.
+
+### X0 Action tiers, protection path and agent-runtime plan — `DONE` (2026-11-18; documentation only)
+Wrote ACTIONS_AND_AGENT_PLAN.md, ADR-22 (tiered actions for non-expert users),
+ADR-23 (thin in-house agent layer, no framework), reordered ROADMAP/TASKS.
+No code, dependency, phone or board change; no tests rerun (docs only).
+
+### X1 Action catalog in core — `TODO`
+Read: ACTIONS_AND_AGENT_PLAN.md §3, DECISIONS.md ADR-22, core/PolicyEngine.kt,
+core/Domain.kt, core/FindingInvestigation.kt, core/posture.
+Scope: pure-Kotlin `ActionCatalog` (tier A/B/C/D, id, enabled-by-level, TTL bounds,
+undo requirement, template text keys); map each radio/posture finding kind to at most
+one recommended action; protection level Simple/Careful/Expert. Tier B entries stay
+disabled until N3 exists. PolicyEngine rejects unknown/tier-D/disabled actions and
+model-chosen targets. No Android imports, no model work.
+Done when: JVM tests cover every finding kind → action mapping, every rejection,
+level defaults; shared fixtures still pass in Python and Kotlin.
+
+### X2 Action cards UI + guided fix with re-check — `TODO` (needs X1)
+Read: X1 output, app/posture/PostureActivity.kt, app/findings, ADR-22.
+Scope: one card per finding (what happened / why it matters / one button / Not now /
+Learn more); tier-C guided flow opens the existing Settings intent, shows 1–3 steps,
+re-runs the relevant posture check on return and shows Fixed / Still on; daily
+reminder limit; one-time protection-level choice; Simulation labels unchanged.
+Done when: app build/lint, device UI tests for card, guided return/re-check and
+Not now; one real posture finding walked through on the phone; wording reviewed.
+
+---
+
+## Phase 4 — Network Guard (was Phase 3; order changed 2026-11-18)
 ### N1 Forwarding/DNS-filter evaluation — `DONE` (2026-11-18; research/design only)
 Read: PROJECT_STRUCTURE.md,ARCHITECTURE.md,THREAT_MODEL.md,VALIDATION_PLAN.md,
 DEV_ENVIRONMENT.md and current IMPLEMENTATION_STATUS.md.
@@ -279,12 +313,17 @@ Work on one N2 stage at a time;no IP temporary-block claim from DNS refusal.
 N3 Live `Enforcer` adapter for exact-destination temporary blocks; reconcile on restart.
 N4 Owned test endpoint + client (lab/), independent verification of V02/V07/V09/V13.
 
-## Phase 4 — Models
-M1 `CloudProvider` (OpenAI-compatible + Anthropic) behind `ModelProvider`, key in Keystore, budgets, timeouts.
-M2 `LanProvider` (Ollama/llama-server on PC) + reachability check.
-M3 `LocalProvider`: llama.cpp JNI + small Qwen GGUF; benchmark latency/RAM/battery on your phone; ADR with numbers.
-M4 `ModelRouter` (port of tools/host router + privacy mode + budget) and redaction tests (V11, V15).
-M5 Explainer role for radio/posture findings; offline airplane-mode demo.
+## Model cards (scheduled in Phase 3 since 2026-11-18; ADR-23 — thin in-house layer)
+M1 `CloudProvider` (OpenAI-compatible + Anthropic) behind `ModelProvider`, key in Keystore, budgets, timeouts,
+   JSON-schema structured output only. No tools exposed to the model.
+M4 `ModelRouter` (port of tools/host router + privacy mode + budget) and redaction tests (V11, V15);
+   per-kind explanation cache and visible daily cloud budget.
+M5 Explainer-only role for radio/posture findings: rewrites template text; never selects action/target;
+   offline airplane-mode demo falls back to templates.
+M3-S Local Qwen benchmark spike (llama.cpp JNI, small GGUF) on the real phone: latency/RAM/battery/heat;
+   ADR with numbers; adopt `LocalProvider` (M3) only if acceptable, otherwise templates/LAN stay offline path.
+M2 `LanProvider` (Ollama/llama-server on PC) + reachability check — optional, after M5.
+Investigator/Challenger/Planner roles: deferred until M5 is verified and shown insufficient.
 
 ## Phase 5 — ESP32 companion
 F4 BLE GATT transport (notify characteristic, seq/last framing, MTU chunking) + Android BLE client.

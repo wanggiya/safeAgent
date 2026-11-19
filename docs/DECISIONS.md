@@ -1,5 +1,38 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-23: thin in-house agent layer; no agent framework (2026-11-18)
+
+Accepted direction (planning card X0; nothing implemented). The protection path
+(sensor → rules → findings/alerts → policy → enforcer → audit) is deterministic and
+needs no LLM or agent framework. The LLM layer is advisory and built in-house as a
+few small pieces on the existing `android/core` ports: M1 cloud provider, M4 router/
+redaction/budgets, M5 Explainer-only role, then an M3 local-Qwen benchmark spike.
+Multi-role Investigator/Challenger/Planner work waits until the Explainer is verified
+on the phone and shown insufficient.
+
+Rejected: OpenClaw (ADR-07: broad tools, third-party skills, not offline on Android),
+general agent frameworks (dependency and attack surface while the policy gate is still
+required), Codex/Claude Code (development tools, not app runtime). Model calls are
+limited to new finding groups with cached per-kind results and a visible daily cloud
+budget; templates remain the tested fallback. Revisit if a JVM/Android framework gives
+enforceable capability boundaries, works offline and removes more code than it adds.
+Details: [ACTIONS_AND_AGENT_PLAN.md](ACTIONS_AND_AGENT_PLAN.md) §4.
+
+## ADR-22: tiered action catalog designed for non-expert users (2026-11-18)
+
+Accepted direction (planning card X0; nothing implemented). Models propose only
+catalog action types; `PolicyEngine` alone accepts them (hard rule 2), because
+attacker-controlled names/URLs can inject instructions into any model. Tiers:
+A automatic and side-effect free (alerts, evidence, explanation, passive ESP32 mode
+hints); B one-tap, temporary, with Undo (network blocks; requires N2/N3); C guided
+(Android forbids normal apps from doing it, so the app opens the exact screen, gives
+1–3 steps and re-checks on return); D never. UI shows one card with one recommended
+step, plain words, "Not now" always accepted, at most one guided reminder per finding
+per day, and a one-time Simple/Careful/Expert protection level instead of per-action
+settings. Model text may rewrite explanations but never chooses the button, action or
+target. Device Owner mode is not planned (needs factory reset); owner decision only.
+Details: [ACTIONS_AND_AGENT_PLAN.md](ACTIONS_AND_AGENT_PLAN.md) §3.
+
 ## ADR-21: DNS scope before full forwarding (2026-11-18)
 
 Accepted direction;no library adoption or runtime implementation in N1. Choose

@@ -1,5 +1,15 @@
 # Implementation status
 
+## 2026-11-18 X0 action tiers and agent-runtime plan (documentation only)
+
+Owner discussion recorded as ACTIONS_AND_AGENT_PLAN.md, ADR-22 (tiered action catalog
+for non-expert users: automatic / one-tap temporary with Undo / guided with re-check /
+never) and ADR-23 (thin in-house agent layer on existing core ports; no agent framework;
+Explainer-only first). Roadmap reordered: Phase 3 is now actions + first agent, Phase 4
+Network Guard; later phases shift about one week. New cards X1, X2, M3-S; M-cards
+re-scoped. Nothing implemented: no code, dependency, phone, board or network change and
+no tests rerun. All action, model and Android-limit statements remain plans/UNTESTED.
+
 ## 2026-11-18 N1 Network Guard evaluation complete (documentation only)
 
 Compared Android platform DNS scope and5 upstream candidates using primary docs,

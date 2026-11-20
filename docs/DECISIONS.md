@@ -1,5 +1,42 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-27: enum-only cloud context and durable request reservations (2026-11-20)
+
+M4 adds a pure router/controls/ledger port, keeping Android storage/UI in app.
+Follow the Python prototype's cloud->local->template order but do not copy its
+external network probe or raw messages: trusted online indication is passed in.
+Local means on-device only; LAN remains a separately consented future adapter.
+No model SDK/dependency or INTERNET permission is added. Provider/key setup and
+real API testing wait until after M5, per the user's explicit instruction.
+
+Use closed CatalogFinding types, mode and posture severity to construct generic
+context. Omit all arbitrary details and local IDs rather than attempting regex
+redaction of free-form telemetry. This sacrifices case-specific narrative to make
+the first Explainer boundary reviewable. No share-details toggle. Output has one
+bounded string field; reject extra/duplicate fields, nesting, controls and bidi
+format characters. Text cannot choose a catalog action or be evidence of success.
+
+Default-off consent and0..100 requests/day(default10) live in an atomic durable
+single-process ledger. Persist reservation before dispatch; no refund on errors,
+timeouts or cancellation. UTC high-water day prevents budget reset by clock
+rollback. One SHA-256 local case identity/mode is reserved once across days and
+normal restarts. At2048 claims, fail closed rather than evict authorization history.
+This is not a money/token limit or resistance to app-data deletion/root tampering.
+No silent recovery/reset of corrupt ledger; show unavailable and use templates.
+
+Use one AppModelControls singleton for UI and future M5 router. Signal changes
+before disk I/O, block this process during/after failed writes, cancel pending cloud
+work and recheck persisted consent revision before publishing a result. Data already
+transmitted cannot be recalled. Providers must cooperate with cancellation; no
+hard real-time deadline claim. Caller cancellation remains cancellation.
+
+Cache only generic redacted text, max64 entries/24h in process memory, keyed by
+kind/status/severity/mode/template/prompt version and bound to consent revision.
+Provider is fixed for a router instance; replacing provider creates a fresh cache.
+No model response stored in preferences; cache hits spend no request and convey no
+new/current evidence. Detection/alerts/actions remain entirely outside this path.
+M5 will retain immediate templates and explicit model/source/uncertainty labels.
+
 ## ADR-26: dormant explanation-only cloud boundary (2026-11-19)
 
 Implement M1 in a separate JVM/Android-compatible cloud module behind the core

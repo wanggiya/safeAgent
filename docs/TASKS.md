@@ -343,8 +343,25 @@ Verified327 JVM checks (274core/35simulation/18cloud), build/lint/harness and
 Samsung Android13 Keystore OK2(Time0.428). No real cloud/INTERNET permission,
 ESP32 change or GitHub push. Report: status/M1_CLOUD_PROVIDER_2026-11-19.md.
 
-M4 `ModelRouter` (port of tools/host router + privacy mode + budget) and redaction tests (V11, V15);
-   per-kind explanation cache and visible daily cloud budget.
+### M4 Privacy, model routing and budgets — `DONE` (2026-11-20; fake providers only)
+Read: PROJECT_STRUCTURE.md, ARCHITECTURE.md section 6, ACTIONS_AND_AGENT_PLAN.md
+section 4, PRIVACY_AND_ETHICS.md, VALIDATION_PLAN.md V11/V15, ADR-23/26,
+status/IMPLEMENTATION_STATUS.md and M1_CLOUD_PROVIDER_2026-11-19.md.
+Implement pure ModelRouter/ModelControls, closed-data redaction, durable request
+reservations, bounded per-kind explanation cache and visible daily cloud budget.
+Consent defaults off; no raw identifiers/context fields sent. Failed calls count;
+UTC high-water day and one reservation per case survive normal store reopen.
+Cloud outage/denial -> optional injected on-device provider -> offline templates.
+No local Qwen/LAN implementation, INTERNET permission, API key or real provider
+request in this card. User schedules real API setup/testing after M5.
+Done: privacy/budget/restart/cancellation tests, Android build/lint, phone store
+and privacy-screen checks, honest report and local human Git checkpoint.
+Verified342 JVM (289core/35simulation/18cloud), final Android build/lint, Samsung
+phone OK12(Time118.682):2 ledger,1 privacy UI,9 demo regressions. Original model
+preferences restored; USB wake0 restored/read back. Real process-kill/power-loss,
+API/HTTPS and airplane-mode explanation UI UNTESTED. Report:
+status/M4_MODEL_ROUTER_2026-11-20.md. Next separate card M5; real API after M5.
+
 M5 Explainer-only role for radio/posture findings: rewrites template text; never selects action/target;
    offline airplane-mode demo falls back to templates.
 M3-S Local Qwen benchmark spike (llama.cpp JNI, small GGUF) on the real phone: latency/RAM/battery/heat;

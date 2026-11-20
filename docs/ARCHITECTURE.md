@@ -158,6 +158,37 @@ catalog designed for non-expert users (ADR-22). See ACTIONS_AND_AGENT_PLAN.md.
 
 ## 6. Model routing (online API + offline Qwen)
 
+M4 (2026-11-20): core ModelRouter/ModelControls use a default-off consent flag and
+an atomic durable ModelLedgerStore. Android private preferences implement the port
+in a single process, committed before provider dispatch. Each cloud attempt counts
+even on failure/cancellation. Default10/day, user0..100; UTC day increases reset
+only the daily count. Rollback never grants a fresh budget; earlier-day requests
+pause. One hashed case identity can reserve once across normal restarts/days;
+the bounded2048-case ledger fails closed at capacity rather than evicting claims.
+App-data deletion/backup manipulation is not a tamper-resistant budget guarantee.
+
+Requests are rebuilt from CatalogFinding enums, source mode and posture severity.
+Case IDs are hashed locally and omitted from prompts; raw names/addresses/app
+labels/evidence/timestamps/destinations cannot enter this input type. This stronger
+allowlist replaces string-pattern masking; no share-details bypass is offered.
+It still discloses a generic security finding/check to the configured provider.
+
+Cloud calls require consent, online indication, provider and durable reservation.
+Up to64 generic responses are cached in process for24h by kind/status/severity,
+mode/template/prompt version, bound to consent revision and router's fixed provider.
+Cache hits do not spend a request; they are not current evidence or security status.
+Consent/settings changes cancel this process's active cloud task through the shared
+controls object; revision recheck prevents publishing a revoked response. No refund.
+Provider failure, timeout, invalid output, denial or offline state falls back to an
+optional injected on-device provider, then templates. No local model/LAN backend is
+implemented. Caller cancellation propagates. Provider cancellation is cooperative;
+deterministic detection/alerts must never wait for this optional thinking path.
+
+M4 privacy/budget Activity is available from the test lab. It explicitly says no
+API is connected. No INTERNET permission or provider wiring; real API setup/test
+is scheduled after M5 per user instruction. M5 must preserve baseline templates,
+source/uncertainty labels and policy-only action selection while adding model text.
+
 M1 foundation (2026-11-19): `android/cloud` implements the existing ModelProvider
 port for the new EXPLAINER role only; the simulated three-role investigation is
 unchanged. OpenAI-compatible Chat Completions and Anthropic Messages requests use
@@ -182,8 +213,9 @@ elif local model loaded and fits RAM/battery policy   -> LocalProvider (Qwen, on
 elif LAN model configured and reachable               -> LanProvider (Ollama/llama-server on your PC)
 else                                                   -> TemplateProvider (no LLM)
 ```
-- All providers implement the existing `ModelProvider` port and return **untrusted structured output**
-  that `ProposalDecoder` validates strictly.
+- All providers implement the existing `ModelProvider` port and return **untrusted structured output**.
+  `ProposalDecoder` validates the simulated planner; `ExplanationOutput` independently
+  validates the one-field explanation response, never turning it into a proposal.
 - Cloud: any OpenAI-compatible or Anthropic endpoint. For personal use the API key lives in Android
   Keystore-backed storage; for any distribution, put keys behind your own authenticated backend (never in the APK).
 - Local on phone: small instruct Qwen in GGUF Q4 via llama.cpp (JNI) — start with ~1.5–4 B params,

@@ -1,5 +1,14 @@
 # Project structure
 
+M4 adds pure core/models/ModelPrivacy.kt (closed enum projection, controls and
+durable ledger port) and ModelRouter.kt (provider routing, strict untrusted text
+decoder and bounded process-local cache). app/models/PreferenceModelLedger.kt
+stores only consent/counters/UTC high-water day/local case hashes; AppModelControls
+is the shared process singleton. ModelPrivacyActivity shows consent and budget,
+linked from the test lab. No provider is instantiated or given finding data yet.
+M5 must reuse the shared controls instance, present templates immediately and
+connect optional explanations separately from deterministic detection/actions.
+
 M1 adds the JVM/Android-compatible cloud module (depends on core, never the reverse):
 CloudProvider implements ModelProvider for EXPLAINER only; UrlConnectionTransport
 owns bounded HTTP I/O. JVM tests use an internal numeric-loopback override; public

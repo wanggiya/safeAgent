@@ -1,8 +1,10 @@
 # M1 cloud foundation
 
 Dormant provider adapter; no app caller or INTERNET permission. No real key or
-remote request is needed for these tests. M4 must supply consent, redaction,
-durable daily/incident budgets and routing before M5 connects optional explanation UI.
+remote request is needed for these tests. M4 now supplies consent, enum-only
+redaction, durable request budgets and routing in core/models, plus a privacy/budget
+screen. M5 must use those controls when connecting optional explanation UI; the
+user schedules real API setup/testing after M5's fake-provider checks are done.
 Existing deterministic templates/detection work independently.
 
 `CloudProvider : ModelProvider` accepts **EXPLAINER only** and returns untrusted

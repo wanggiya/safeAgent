@@ -1,5 +1,22 @@
 # Privacy & ethics
 
+M4 constructs requests from closed finding/check/status/severity/source enums only.
+No raw sensor row, SSID, MAC/IP, hostname, app label/package, device ID, free-form
+case text, wall time or local case hash is forwarded. Generic check/finding type
+still reveals security-related metadata; cloud consent is off by default. There
+is no share-details override. Model output remains untrusted text with no action
+authority. No actual provider/network/key setup is connected before M5.
+
+Private model-ledger preferences retain consent, revision, daily request limit,
+UTC high-water day, count and at most2048 SHA-256 case hashes. Hashing is not
+anonymization against guessable IDs; hashes remain local. Claims are retained
+without eviction to preserve one-attempt-per-case across days/restarts; at capacity
+cloud reservations stop. No reset button/durable monetary guarantee. User app-data
+deletion resets private state and is outside this request-budget safeguard.
+Generic model text cache is process-memory only, max64 entries/24h, source/version
+separated and consent-revision gated. Revocation cancels pending cloud work but
+cannot recall data already transmitted. Raw API errors and keys never enter UI.
+
 M1 cloud adapter is dormant: no app caller/INTERNET permission or real cloud test.
 Synthetic fake-server requests do not contain phone/radio identifiers. The adapter
 bounds input and escapes data delimiters, but is NOT a redactor or consent gate.

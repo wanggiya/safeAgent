@@ -1,5 +1,16 @@
 # Threat model and security claims
 
+M4 privacy boundary sends only typed finding/check/status/severity/source enums,
+not arbitrary names, evidence strings or local case identity/hash. V11 tests cover
+malicious/private strings in local identity never reaching any prompt field. This
+limits prompt injection surface; it does not prove model truthfulness or hide the
+generic security check/finding. Consent defaults off; pending cloud responses are
+cancelled/revision-checked on revocation via shared process controls. Already-sent
+data cannot be recalled. Pure local fallback is not a LAN permission bypass.
+Durable atomic reservations limit requests across normal restarts, not across
+app-data deletion or compromised private preferences. Clock rollback does not
+replenish budget. Cap exhaustion/storage corruption fail closed for cloud calls.
+
 M1 model boundary (2026-11-19): cloud output is untrusted explanation JSON only.
 No tools, execution capability or catalog action/target selection. Bounds, strict
 explanation fields, delimiter escaping, refusal/truncation handling and no redirects

@@ -161,6 +161,12 @@ private fun PhoneDemo(
                     dev.phonedefender.app.investigation.InvestigationsActivity::class.java)) },
                     modifier = Modifier.testTag("open-investigations")) { Text("Finding investigations") }
             }
+            if (!history && record == null) item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                OutlinedButton(onClick = { context.startActivity(Intent(context,
+                    dev.phonedefender.app.models.ModelPrivacyActivity::class.java)) },
+                    modifier = Modifier.testTag("open-model-privacy")) { Text("AI privacy & budget") }
+            }
             if (state.loading || state.running) item {
                 SectionCard {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

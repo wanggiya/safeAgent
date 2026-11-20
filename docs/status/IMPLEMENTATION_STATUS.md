@@ -1,5 +1,33 @@
 # Implementation status
 
+## 2026-11-20 M4 privacy, model routing and budgets complete
+
+Added pure enum-only prompt projection, default-off controls, durable atomic
+request ledger and ModelRouter. Private Android preferences hold only consent,
+revision,limit/counters/UTC high-water day/local case hashes. Default10/day,
+user0..100; one reservation per case/mode survives normal reopen/days, failures
+count,2048 lifetime claim cap fails closed. Clock rollback cannot reset budget.
+Cloud -> optional injected on-device provider -> templates, no reachability probe.
+Strict one-field output, bounded64/24h memory cache, source/consent separation,
+active cloud cancellation/revision checks. No model action authority or new SDK.
+New AI privacy & budget screen linked from test lab; explicitly no API connected.
+No INTERNET permission, real key/provider request, Qwen/LAN implementation or
+finding-screen model wiring. User schedules real API setup/test after M5.
+
+JVM final BUILD SUCCESSFUL1m27s,12tasks8executed/4up-to-date;342 checks
+(289core/35simulation/18cloud),0failures/errors/skips,15new M4 core checks.
+Android initial build/lint/harness SUCCESS1m41s,125tasks36executed/89up-to-date;
+final packaging/lint SUCCESS1m2s,125tasks21executed/104up-to-date. Phone SM-A037U:
+Time118.682,OK12(2ledger,1privacy UI,9demo regressions). Reopened store retains
+reservations; corrupted state fails closed without reset. Consent/budget persist
+Activity recreation. Original model preferences restored. Original USB wake0
+temporarily2 for tests,restored/read back0;demo reopened. No app-data clear.
+Actual process-kill/power-loss, real API/Android HTTPS and airplane-mode Explainer
+UI remain UNTESTED. No firmware/Python/storage-module rerun(unchanged),ESP32 use,
+protection guarantee or GitHub push. Local human Git checkpoint. Full commands
+and limitations: status/M4_MODEL_ROUTER_2026-11-20.md. M5 next separate card;
+earlier Phase2 radio field gates remain open.
+
 ## 2026-11-19 M1 dormant cloud foundation complete
 
 Added separate cloud JVM/Android-compatible module implementing ModelProvider for

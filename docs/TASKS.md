@@ -376,6 +376,10 @@ Done: JVM lifecycle/privacy regressions, Android build/lint/harness, phone fake
 provider/lifecycle/navigation/Settings regression checks and offline/airplane demo.
 User's phone is upgrading; user explicitly requested continuing without phone tests.
 Device/airplane-mode and real API validation remain UNTESTED; do not close M5 yet.
+Resume attempt: upgrade finished, but USB RSA approval unavailable despite host
+restart/reconnect and user revoke/debug toggle. Existing computer key preserved.
+User defers phone restart; stop phone attempts for now. Two added navigation
+checks compile;10 prepared Android checks remain UNTESTED. M5 stays DOING.
 
 M3-S Local Qwen benchmark spike (llama.cpp JNI, small GGUF) on the real phone: latency/RAM/battery/heat;
    ADR with numbers; adopt `LocalProvider` (M3) only if acceptable, otherwise templates/LAN stay offline path.

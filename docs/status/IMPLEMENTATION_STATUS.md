@@ -1,5 +1,21 @@
 # Implementation status
 
+## 2026-11-30 M5 resume: USB approval unresolved; restart deferred
+
+User reports phone upgrade finished. ADB remains unauthorized/offline; Windows
+server restarted, offline transport refreshed, user tried revoke/debug toggle/
+reconnect. Existing key metadata/auth log confirm key loads/public-key request
+sent; private key untouched. No device shell/install/tests; agent did not write
+phone settings/app data. Root cause UNPROVEN. User chose restart later; stop phone
+attempts until ready. No security feature disabled or ADB key regenerated.
+Added2 fake-provider navigation UI checks for radio example/posture debugging
+review -> template without a model request. Total10 new device checks prepared,
+still UNTESTED. Windows harness/lint SUCCESS33s,then final SUCCESS34s, each107tasks
+7executed/100up-to-date;
+core/provider unchanged, previous347 JVM result not rerun. Exact resumption and
+limitations: status/M5_EXPLAINER_SOFTWARE_2026-11-30.md. No real API or GitHub push;
+M5 remains DOING. Prior hardware records/photos remain separate uncommitted work.
+
 ## 2026-11-30 M5 software checkpoint; phone validation deferred
 
 Shared template-first ExplanationActivity linked from radio/history and posture

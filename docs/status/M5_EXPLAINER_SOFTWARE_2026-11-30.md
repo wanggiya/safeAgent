@@ -1,5 +1,34 @@
 # M5 optional Explainer — software checkpoint, 2026-11-30
 
+## Resume attempt — phone restart deferred by user
+
+User reported the upgrade finished and requested continuing. Windows detects the
+phone, but ADB reports unauthorized/offline. Restarted the same Windows ADB server,
+refreshed offline transport, and user tried revoke approvals/debug off-on/reconnect.
+Computer key metadata and ADB auth log confirm the existing key loads and the host
+sends its public-key approval request. Original keys were not changed/deleted.
+No on-phone shell access, install, test, wake or app-data change in this attempt.
+Phone reboot requested as the next non-destructive user step; cause UNPROVEN.
+User chose "I'll restart it later". Stop phone access attempts until the user is
+ready. No ADB key deletion/regeneration, phone reset or security-feature weakening.
+
+Added ExplanationNavigationUiTest2: radio example detail -> SIMULATION template,
+and actual debugging REVIEW -> LIVE generic template; both assert no model call.
+Fixtures enable consent and inject an online fake so accidental automatic calls
+would reach the counter rather than being hidden by an offline/consent gate.
+Prepared total is now10 new Android checks, none run yet. Windows command:
+
+```powershell
+.\gradlew.bat '-Djava.net.preferIPv4Stack=true' '-Pkotlin.compiler.execution.strategy=in-process' -PwithAndroid=true :app:assembleDebugAndroidTest :app:lintDebug --console=plain --no-daemon
+```
+
+Actual output: `BUILD SUCCESSFUL in 33s`;107 tasks7 executed/100 up-to-date.
+Final fixture-hardened harness/lint rerun: `BUILD SUCCESSFUL in 34s`;107 tasks7
+executed/100 up-to-date. No app runtime change or device test.
+This run compiled navigation checks and linted the app; it did not rerun the
+previous347 JVM checks(unchanged core/provider code). Device acceptance and API
+test remain pending. Add ExplanationNavigationUiTest to the device command below.
+
 **M5 remains DOING. Phone tests and real API tests are UNTESTED.** The user's
 phone is upgrading; user explicitly requested continuing without phone tests.
 Do not add a real API key or make a real API call until the fake-provider phone
@@ -82,7 +111,7 @@ with `adb install -r` to preserve app data. Tests use synthetic keys and .invali
 endpoints and restore original model preferences; no real account is needed.
 
 ```text
-adb shell am instrument -w -e class dev.phonedefender.app.models.CloudSetupTest,dev.phonedefender.app.models.ExplanationUiTest,dev.phonedefender.app.models.CloudSetupUiTest dev.phonedefender.app.test/androidx.test.runner.AndroidJUnitRunner
+adb shell am instrument -w -e class dev.phonedefender.app.models.CloudSetupTest,dev.phonedefender.app.models.ExplanationUiTest,dev.phonedefender.app.models.CloudSetupUiTest,dev.phonedefender.app.models.ExplanationNavigationUiTest dev.phonedefender.app.test/androidx.test.runner.AndroidJUnitRunner
 adb shell am instrument -w -e class dev.phonedefender.app.models.ModelPrivacyUiTest,dev.phonedefender.app.posture.PostureUiTest,dev.phonedefender.app.findings.RadioFindingsUiTest,dev.phonedefender.app.findings.RadioHistoryUiTest,dev.phonedefender.app.PhoneDemoUiTest dev.phonedefender.app.test/androidx.test.runner.AndroidJUnitRunner
 ```
 

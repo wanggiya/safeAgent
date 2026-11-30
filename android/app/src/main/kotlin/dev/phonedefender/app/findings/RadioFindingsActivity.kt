@@ -91,7 +91,7 @@ class RadioFindingsActivity : ComponentActivity() {
                     contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     item {
                         Text("Radio findings", style = MaterialTheme.typography.headlineMedium)
-                        Text("Heuristic observations, not confirmed attacks. No protection actions or LLM investigation.")
+                        Text("Heuristic observations, not confirmed attacks. Optional AI explains generic finding types; it cannot take protection actions.")
                     }
                     item { ActionLevelPicker(actionLevel) { actionLevel = it } }
                     item {
@@ -128,6 +128,16 @@ class RadioFindingsActivity : ComponentActivity() {
                                     actionLevel, "radio-action", explanation.title,
                                     "This pattern has benign explanations and is not a confirmed attack.",
                                     onExpandedChange = { detailsExpanded = it }) { }
+                            }
+                            item {
+                                TextButton(onClick = {
+                                    val request = dev.phonedefender.core.models.ExplanationRequest(
+                                        dev.phonedefender.core.FindingAdapters.radioIncidentId(savedEpoch ?: RadioFindings.epoch,
+                                            observation.id, observation.source),
+                                        CatalogFinding.Radio(observation.kind, if (observation.source == ObservationSource.LIVE) Mode.LIVE else Mode.SIMULATION))
+                                    startActivity(dev.phonedefender.app.models.ExplanationNavigation.intent(this@RadioFindingsActivity,
+                                        request, historical = savedEpoch != null, incomplete = observation.quality.state == StreamQuality.DEGRADED))
+                                }, modifier = Modifier.testTag("radio-open-explanation")) { Text("Explain this finding") }
                             }
                             item {
                                 TextButton(onClick = {

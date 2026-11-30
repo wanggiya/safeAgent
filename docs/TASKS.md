@@ -362,8 +362,21 @@ preferences restored; USB wake0 restored/read back. Real process-kill/power-loss
 API/HTTPS and airplane-mode explanation UI UNTESTED. Report:
 status/M4_MODEL_ROUTER_2026-11-20.md. Next separate card M5; real API after M5.
 
-M5 Explainer-only role for radio/posture findings: rewrites template text; never selects action/target;
-   offline airplane-mode demo falls back to templates.
+### M5 Optional finding Explainer UI — `DOING` (software checkpoint2026-11-30)
+Read: PROJECT_STRUCTURE.md, ARCHITECTURE.md section6, ACTIONS_AND_AGENT_PLAN.md,
+PRIVACY_AND_ETHICS.md, ADR-23/26/27, M1/M4 validation reports and IMPLEMENTATION_STATUS.md.
+Radio detail/history and posture REVIEW/UNKNOWN open one template-first screen.
+Only user tap requests generic enum-only explanation via shared M4 controls/router.
+Untrusted text never selects an action/target. Preserve simulation/history/quality
+labels; cancellation and rotation must not duplicate calls or publish stale text.
+Personal HTTPS endpoint/model/key setup uses Keystore, saves without testing and
+disables consent; no real key/API test until fake-provider phone checks pass.
+Adds INTERNET permission for explicitly requested optional explanations only.
+Done: JVM lifecycle/privacy regressions, Android build/lint/harness, phone fake
+provider/lifecycle/navigation/Settings regression checks and offline/airplane demo.
+User's phone is upgrading; user explicitly requested continuing without phone tests.
+Device/airplane-mode and real API validation remain UNTESTED; do not close M5 yet.
+
 M3-S Local Qwen benchmark spike (llama.cpp JNI, small GGUF) on the real phone: latency/RAM/battery/heat;
    ADR with numbers; adopt `LocalProvider` (M3) only if acceptable, otherwise templates/LAN stay offline path.
 M2 `LanProvider` (Ollama/llama-server on PC) + reachability check — optional, after M5.

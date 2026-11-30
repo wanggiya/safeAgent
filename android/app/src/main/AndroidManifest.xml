@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- M5: optional user-requested HTTPS explanations, gated by consent/privacy/budget. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- A4's local security inventory includes non-launcher apps; scoped intent queries
@@ -15,6 +17,8 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".models.ExplanationActivity" android:exported="false" />
+        <activity android:name=".models.CloudSetupActivity" android:exported="false" />
         <activity android:name=".models.ModelPrivacyActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -198,12 +198,24 @@ class PostureActivity : ComponentActivity() {
                             }
                         }
                         items(state.results, key = { it.id.name }) { result ->
+                            Column {
                             FindingActionCard(CatalogFinding.Posture(result.id, result.status, Mode.LIVE), level,
                                 "posture-${result.id}", PostureActionText.what(result), PostureActionText.why(result.id),
                                 onGuided = { model.guide(result.id) }) {
                                     Text("${result.status} · ${result.severity}")
                                     Text(result.explanation)
                                     result.details.forEach { Text(it) }
+                            }
+                            if (result.status == CheckStatus.REVIEW || result.status == CheckStatus.UNKNOWN) {
+                                TextButton(onClick = {
+                                    FindingAdapters.posture(RuntimeEpoch.current, result, android.os.SystemClock.elapsedRealtime())?.let { case ->
+                                        startActivity(dev.phonedefender.app.models.ExplanationNavigation.intent(this@PostureActivity,
+                                            dev.phonedefender.core.models.ExplanationRequest(case.observation.incidentId,
+                                                CatalogFinding.Posture(result.id, result.status, Mode.LIVE), result.severity),
+                                            incomplete = result.status == CheckStatus.UNKNOWN))
+                                    }
+                                }, modifier = Modifier.testTag("posture-explain-${result.id}")) { Text("Explain this check") }
+                            }
                             }
                         }
                     }

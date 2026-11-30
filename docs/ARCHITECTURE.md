@@ -158,6 +158,29 @@ catalog designed for non-expert users (ADR-22). See ACTIONS_AND_AGENT_PLAN.md.
 
 ## 6. Model routing (online API + offline Qwen)
 
+M5 software (2026-11-30, device validation pending): radio detail/history and phone
+REVIEW/UNKNOWN checks open a shared non-exported ExplanationActivity. It renders
+a built-in template immediately and only starts the M4 route on Explain with AI.
+Source/simulation/history/incomplete labels are independent of model text. Plain
+Text renders untrusted advisory content; no links, action selection or execution.
+Core ExplanationSession admits one task, survives same-request rebinding over
+rotation and rejects old-generation results. Leaving the Activity cancels pending
+work; process recreation shows a template and never auto-replays a request. M4
+durable reservations still count failures/cancellation and enforce case budgets.
+
+CloudSetupActivity accepts an explicit schema-capable HTTPS endpoint/model and
+personal key, with screenshot protection/password keyboard/no Bundle key state.
+Save/remove disable cloud consent before changing profile/key material; saving
+never calls the API. Setup operations serialize; fresh profile revision creates a
+fresh router/cache. The UI shows configured host/model so consent is reviewable.
+Keys use M1 Keystore storage. A one-attempt M1 provider is created only inside an
+M4-reserved call, avoiding an instance-local cap masquerading as daily routing.
+Android validated-network indication supplies online status without a probe.
+No Qwen/LAN runtime is added. INTERNET permission is now present, but no real key,
+configuration or request was used during development. Real API test waits until
+M5 fake-provider phone checks pass, as explicitly requested. Actual phone checks
+are postponed while the user's phone upgrades; no hardware/UI success claimed.
+
 M4 (2026-11-20): core ModelRouter/ModelControls use a default-off consent flag and
 an atomic durable ModelLedgerStore. Android private preferences implement the port
 in a single process, committed before provider dispatch. Each cloud attempt counts

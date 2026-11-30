@@ -1,9 +1,13 @@
 # Phone Defender implementation
 
 Current status: [implementation log](../docs/status/IMPLEMENTATION_STATUS.md).
-M1 adds a dormant [cloud provider module](cloud/README.md) and Android encrypted
-key-storage adapter; no live model call or INTERNET permission. Cloud JVM tests
-use a synthetic loopback fake server. The original skeleton/checkpoint description
+M5 software links a template-first optional Explainer to radio/posture finding
+screens, with M4 privacy/budgets and encrypted personal API setup. INTERNET is
+present for explicit consented HTTPS requests; no real key/API test has run.
+Phone validation is deferred during the user's upgrade; see the
+[M5 software report](../docs/status/M5_EXPLAINER_SOFTWARE_2026-11-30.md).
+The [cloud provider module](cloud/README.md) JVM tests use a synthetic loopback
+fake server. The original skeleton/checkpoint description
 below is historical; it does not describe today's USB/posture/findings capabilities.
 
 This checkpoint implements the durable workflow/recovery slice of ../docs/CORE_WORKFLOW_DESIGN.md. It provides a Kotlin core, disk-backed JVM validation, an executable simulator, an Android Room adapter, and a Compose source skeleton. It does not provide live phone protection.

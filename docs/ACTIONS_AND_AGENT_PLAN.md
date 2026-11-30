@@ -112,7 +112,7 @@ Minimum agent layer (each item is a card; stop after any step if value is not sh
 |---|---|---|---|
 | 1 | M1 | `CloudProvider`: one HTTPS call, JSON-schema structured output, timeout, key in Keystore | small |
 | 2 | M4 | `ModelRouter` + redaction (port of tools/host router) + budgets | small |
-| 3 | M5 | **Explainer only**: rewrites a template explanation in plain language for a finding; output is text plus an enum from the catalog the policy may ignore | small |
+| 3 | M5 | **Explainer only**: optional generic explanation alongside the template; output is one untrusted text field, never a catalog selection or action | small |
 | 4 | M3-S | Local Qwen **benchmark spike** on the real phone (latency/RAM/battery); adopt only if numbers are acceptable, else templates/LAN stay the offline path | medium |
 | 5 | later | Investigator/Challenger/Planner roles, only if M5 shows the explainer alone is insufficient | medium |
 

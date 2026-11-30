@@ -1,5 +1,28 @@
 # Implementation status
 
+## 2026-11-30 M5 software checkpoint; phone validation deferred
+
+Shared template-first ExplanationActivity linked from radio/history and posture
+REVIEW/UNKNOWN. Explicit Explain with AI only, source/mode/history/quality labels,
+plain untrusted text separated from actions/evidence. Pure one-job session has
+generation guards and cancellation/rebind handling. No automatic request/replay.
+API setup uses explicit HTTPS endpoint/model, M1 encrypted key storage, password
+entry/FLAG_SECURE/no Bundle key; save makes no call and revokes consent. Profile
+revisions and locked credential binding prevent stale endpoint/new-key mixing.
+Shared M4 budgets/privacy/router remain mandatory; normal INTERNET permission now
+supports this explicit path. No actual profile/key/provider request configured.
+
+347 JVM checks(294core/35simulation/18cloud),0failures/errors/skips. First full
+build/lint/harness SUCCESS4m2s,131tasks44executed/87up-to-date;follow-up
+SUCCESS3m29s,131tasks13executed/118up-to-date. Five new core lifecycle checks.
+Final Android packaging/lint/harness SUCCESS2m23s,125tasks16executed/109up-to-date.
+Eight new Android tests prepared, not run. User's phone became unavailable during
+an upgrade; user explicitly requested no phone tests for now. No install/wake/
+connectivity/preference changes or ESP32 use. Real device/airplane-mode/navigation/
+Keystore/setup UI and API validation UNTESTED; M5 remains DOING. No real API until
+fake-provider phone acceptance passes. Final packaging result and exact resume
+commands: status/M5_EXPLAINER_SOFTWARE_2026-11-30.md. No GitHub push.
+
 ## 2026-11-20 M4 privacy, model routing and budgets complete
 
 Added pure enum-only prompt projection, default-off controls, durable atomic

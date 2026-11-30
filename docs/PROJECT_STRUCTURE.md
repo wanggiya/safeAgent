@@ -1,5 +1,16 @@
 # Project structure
 
+M5 adds pure core/models/ExplanationSession.kt (one UI-owned task, generation-guarded
+results) and app/models/ExplanationActivity.kt shared by radio/posture finding links.
+Templates render before any optional model request. Navigation passes only bounded
+case identity and enums plus history/quality flags; no raw evidence or labels.
+CloudSetup/CloudSetupActivity store trusted HTTPS profile metadata and encrypted
+Keystore credentials; setup itself never tests/sends. AppExplanations shares the
+M4 controls and per-profile router/cache. INTERNET permission now supports explicit
+consented calls. No actual provider configured/tested by development. Debug-only
+instrumentation injection is not exposed through intents or the release runtime.
+Phone upgrade defers actual-device validation; source/build checks are not UI proof.
+
 M4 adds pure core/models/ModelPrivacy.kt (closed enum projection, controls and
 durable ledger port) and ModelRouter.kt (provider routing, strict untrusted text
 decoder and bounded process-local cache). app/models/PreferenceModelLedger.kt

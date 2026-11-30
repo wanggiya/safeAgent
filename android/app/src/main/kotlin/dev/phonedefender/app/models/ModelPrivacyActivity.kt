@@ -1,6 +1,7 @@
 package dev.phonedefender.app.models
 
 import android.app.Application
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,7 +21,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-data class ModelPrivacyState(val status: CloudBudgetStatus? = null, val busy: Boolean = false, val failed: Boolean = false)
+data class ModelPrivacyState(val status: CloudBudgetStatus? = null, val busy: Boolean = false, val failed: Boolean = false,
+    val providerLabel: String? = null)
 class ModelPrivacyViewModel(app: Application) : AndroidViewModel(app) {
     val state = MutableStateFlow(ModelPrivacyState())
     private val controls = AppModelControls.get(app)
@@ -32,24 +34,36 @@ class ModelPrivacyViewModel(app: Application) : AndroidViewModel(app) {
         if (state.value.busy) return
         state.value = state.value.copy(busy = true, failed = false)
         viewModelScope.launch {
-            try { change(); state.value = ModelPrivacyState(controls.status()) }
+            try {
+                change()
+                val profile = CloudSetup(getApplication()).read()
+                state.value = ModelPrivacyState(controls.status(), providerLabel = profile?.let {
+                    "${it.dialect.name} · ${java.net.URI(it.endpoint).host} · ${it.model}"
+                })
+            }
             catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { state.value = ModelPrivacyState(failed = true) }
         }
     }
 }
 class ModelPrivacyActivity : ComponentActivity() {
+    private lateinit var model: ModelPrivacyViewModel
+    override fun onResume() { super.onResume(); if (::model.isInitialized) model.refresh() }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val vm = ViewModelProvider(this)[ModelPrivacyViewModel::class.java]
+        model = vm
         setContent {
             val state by vm.state.collectAsStateWithLifecycle()
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
                     LazyColumn(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         item { Text("AI privacy & budget", style = MaterialTheme.typography.headlineSmall) }
-                        item { Text("Cloud explanations are not connected yet. No API requests are made by this build. " +
-                            "Real API testing is planned after the explanation screen is ready.") }
+                        item { Text("Optional cloud explanations require your personal API setup and permission. " +
+                            "Only an explicit Explain with AI request can call the provider. No real API test has been performed yet.") }
+                        item { TextButton(onClick = { startActivity(Intent(this@ModelPrivacyActivity, CloudSetupActivity::class.java)) },
+                            modifier = Modifier.testTag("open-cloud-setup")) { Text("Personal API setup") } }
+                        item { Text(state.providerLabel?.let { "Configured provider: $it" } ?: "No API configured. Saving setup does not test it.") }
                         item { Text("When available, cloud explanations will share only the finding type, status, severity and simulation label. " +
                             "Network names, addresses, app names, device IDs and raw evidence are excluded. " +
                             "This still reveals the general security check or finding to the chosen provider.") }

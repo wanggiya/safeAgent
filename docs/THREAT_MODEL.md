@@ -1,5 +1,16 @@
 # Threat model and security claims
 
+M5 software introduces explicit optional HTTPS calls, not model-controlled tools.
+Only the shared M4 consent/redaction/reservation route can reach the provider.
+Setup changes revoke consent first; endpoint/model are explicit trusted user
+configuration, HTTPS-only and no URI credentials/query/fragment. The API key is
+sent to that configured host; malicious/mistyped user configuration is not solved
+by TLS. No profile is preconfigured and no real API was tested. Untrusted model
+text is plain, non-clickable advisory display; action policy/evidence stay separate.
+Debug instrumentation can inject fake providers only in a debuggable app; there is
+no intent/file/plugin injection path or release activation. Device lifecycle,
+network/TLS and setup UI behavior remain UNTESTED during the user's phone upgrade.
+
 M4 privacy boundary sends only typed finding/check/status/severity/source enums,
 not arbitrary names, evidence strings or local case identity/hash. V11 tests cover
 malicious/private strings in local identity never reaching any prompt field. This

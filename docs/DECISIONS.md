@@ -1,5 +1,31 @@
 # Decisions (ADRs), sources, and open questions
 
+## ADR-28: template-first, user-requested explanation screen (2026-11-30)
+
+M5 uses one non-exported Activity shared by radio/history and posture REVIEW/UNKNOWN
+links. Always render the fixed template and source/history/quality disclaimers;
+model text is optional untrusted plain Text. It cannot choose catalog actions or
+replace evidence, direct Settings, or create a successful remediation result.
+No model request on navigation, recreation or detector events. One UI task with
+generation guards; same-request rotation retains it, leaving cancels it. No task
+or response persisted in saved state/Room. M4 reservations survive normal restart.
+
+Add a personal API setup screen so later real tests need no secret source edits.
+Endpoint/model/key are explicit user input, validated by M1 HTTPS configuration.
+Setup serializes, disables consent before replacing metadata/credentials and sends
+no request. No key saved in Bundle, preferences plaintext or logs; Keystore stores
+ciphertext. Password keyboard and FLAG_SECURE reduce accidental exposure, not root/
+process compromise. Config revisions invalidate process router/cache. Create a
+one-attempt M1 provider inside each M4-reserved request; daily/case budget stays
+in durable controls. Add normal INTERNET permission for this explicit path only.
+
+Use validated Android network capabilities, no external probe. No local Qwen/LAN
+implementation or model tools. Debuggable-only test injection is internal process
+code, never externally addressable via intents. Fake provider tests require no
+actual API credentials or traffic. The user postpones phone tests during an OS
+upgrade; mark them UNTESTED. Do not perform real API tests until M5 fake-provider
+phone validation passes and the user supplies personal configuration afterward.
+
 ## ADR-27: enum-only cloud context and durable request reservations (2026-11-20)
 
 M4 adds a pure router/controls/ledger port, keeping Android storage/UI in app.

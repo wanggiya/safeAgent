@@ -1,10 +1,12 @@
-# M1 cloud foundation
+# Cloud provider foundation
 
-Dormant provider adapter; no app caller or INTERNET permission. No real key or
-remote request is needed for these tests. M4 now supplies consent, enum-only
-redaction, durable request budgets and routing in core/models, plus a privacy/budget
-screen. M5 must use those controls when connecting optional explanation UI; the
-user schedules real API setup/testing after M5's fake-provider checks are done.
+M5 software now connects optional explanation UI through M4 consent, enum-only
+redaction, durable request budgets and routing. The app has INTERNET permission,
+but no real profile/key/provider request was configured or tested in development.
+Saving personal API setup sends nothing and revokes consent; an explicit Explain
+with AI tap is required. M5 phone/fake-provider acceptance remains UNTESTED during
+the user's phone upgrade. Real API setup/testing waits until those checks pass.
+JVM tests here still need no real key or remote request.
 Existing deterministic templates/detection work independently.
 
 `CloudProvider : ModelProvider` accepts **EXPLAINER only** and returns untrusted

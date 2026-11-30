@@ -1,5 +1,17 @@
 # Privacy & ethics
 
+M5 software adds optional explicit user-requested HTTPS explanation wiring and
+INTERNET permission. No raw finding text/app inventory is passed: the M4 enum-only
+projection remains mandatory. API setup stores endpoint/model/revision locally and
+the personal credential in M1 Keystore-encrypted storage. Saving makes no request
+and disables consent for explicit review. The configured host/model is visible.
+API-key entry uses a password keyboard, blocks screenshots, is not saved to a
+Bundle and is cleared on disposal/save. JVM strings cannot be perfectly zeroized.
+No shared/API key committed, entered or sent during development. Device fake-provider
+and real API tests remain UNTESTED while the phone upgrades; real key setup waits
+until those fake-provider tests pass. Model text is untrusted plain display only,
+separate from evidence/action controls. No model text is persisted to findings/audit.
+
 M4 constructs requests from closed finding/check/status/severity/source enums only.
 No raw sensor row, SSID, MAC/IP, hostname, app label/package, device ID, free-form
 case text, wall time or local case hash is forwarded. Generic check/finding type

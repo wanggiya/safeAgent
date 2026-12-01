@@ -57,7 +57,7 @@ class ModelPrivacyActivity : ComponentActivity() {
             val state by vm.state.collectAsStateWithLifecycle()
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    LazyColumn(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyColumn(Modifier.padding(16.dp).testTag("model-privacy-list"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         item { Text("AI privacy & budget", style = MaterialTheme.typography.headlineSmall) }
                         item { Text("Optional cloud explanations require your personal API setup and permission. " +
                             "Only an explicit Explain with AI request can call the provider. No real API test has been performed yet.") }

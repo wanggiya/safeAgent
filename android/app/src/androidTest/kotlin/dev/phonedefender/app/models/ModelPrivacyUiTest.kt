@@ -25,12 +25,14 @@ class ModelPrivacyUiTest {
             compose.waitUntil(10_000) { compose.onAllNodesWithTag("cloud-consent").fetchSemanticsNodes().size == 1 }
             compose.onNodeWithTag("cloud-consent").assertIsOff().performClick()
             compose.waitUntil(10_000) { runBlocking { AppModelControls.get(context).status().consent } }
-            compose.onNodeWithTag("budget-less").performScrollTo().performClick()
+            compose.onNodeWithTag("model-privacy-list").performScrollToNode(hasTestTag("budget-less"))
+            compose.onNodeWithTag("budget-less").performClick()
             compose.waitUntil(10_000) { runBlocking { AppModelControls.get(context).status().dailyLimit == 9 } }
             scenario.recreate()
-            compose.waitUntil(10_000) { compose.onAllNodesWithTag("cloud-budget").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithTag("model-privacy-list").performScrollToNode(hasTestTag("cloud-budget"))
             compose.onNodeWithTag("cloud-budget").assertTextContains("0 / 9", substring = true)
-            compose.onNodeWithTag("cloud-consent").performScrollTo().assertIsOn().performClick()
+            compose.onNodeWithTag("model-privacy-list").performScrollToNode(hasTestTag("cloud-consent"))
+            compose.onNodeWithTag("cloud-consent").assertIsOn().performClick()
             compose.waitUntil(10_000) { !runBlocking { AppModelControls.get(context).status().consent } }
             assertEquals(9, runBlocking { ModelControls(PreferenceModelLedger(context), object : dev.phonedefender.core.Clock {
                 override fun nowMillis() = System.currentTimeMillis()

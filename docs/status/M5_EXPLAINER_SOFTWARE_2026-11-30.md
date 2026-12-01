@@ -1,5 +1,36 @@
 # M5 optional Explainer — software checkpoint, 2026-11-30
 
+Actual airplane-mode follow-up on Samsung SM-A037U passed. Windows Gradle
+`:app:assembleDebugAndroidTest` reported `BUILD SUCCESSFUL in 45s`. After installing
+the test APK with `adb install -r`, airplane mode was enabled and Wi-Fi disabled.
+`adb shell am instrument -w -e airplaneCheck true -e class dev.phonedefender.app.models.AirplaneExplanationUiTest dev.phonedefender.app.test/androidx.test.runner.AndroidJUnitRunner`
+returned `OK (1 test)` in 4.296 seconds. The test used the production Android
+connectivity check, simulated finding, temporary consent, and zero cloud attempts.
+The original airplane mode off and Wi-Fi on settings were restored and read back.
+The source now requires the explicit `airplaneCheck` test argument for discovery
+in routine suites. That opt-in guard was added after building the tested APK.
+M5 fake-provider/offline acceptance is complete. Real API validation is pending.
+
+Samsung follow-up: USB approval succeeded. Both APKs installed with `adb install -r`.
+`CloudSetupTest`, `ExplanationUiTest`, `CloudSetupUiTest`,
+`ExplanationNavigationUiTest`, and `ModelPrivacyUiTest` returned `OK (11 tests)`
+in 41.366 seconds. USB wake was restored to 7. Fourteen posture, radio, history,
+and demo regressions passed in a batch that also reported one initialization
+error due to an incorrect package name for `GuidedReviewUiTest`. Running that
+test from `dev.phonedefender.app.actions` returned `OK (1 test)` in 16.665 seconds.
+The offline test used a simulated network state. The actual airplane-mode
+walkthrough and real API test remain pending.
+
+Subsequent emulator validation used the existing Pixel 3a API 34 AVD, since the
+Samsung still reported unauthorized. `CloudSetupTest`, `ExplanationUiTest`, and
+`CloudSetupUiTest` returned `OK (8 tests)` in 15.528 seconds. Simulated radio
+navigation passed. The privacy regression initially failed because it tried to
+find a budget button before the lazy list composed that row. The test now scrolls
+the parent list first. Final app build, test APK build, and lint returned
+`BUILD SUCCESSFUL in 1m 8s`. The radio navigation method and privacy regression
+then returned `OK (2 tests)` in 4.697 seconds. Tests used fake providers. Physical
+phone acceptance, the real airplane-mode walkthrough, and the real API remain pending.
+
 ## Resume attempt — phone restart deferred by user
 
 User reported the upgrade finished and requested continuing. Windows detects the

@@ -60,7 +60,7 @@ This run compiled navigation checks and linted the app; it did not rerun the
 previous347 JVM checks(unchanged core/provider code). Device acceptance and API
 test remain pending. Add ExplanationNavigationUiTest to the device command below.
 
-**M5 remains DOING. Phone tests and real API tests are UNTESTED.** The user's
+At the original software checkpoint, phone tests and real API tests were pending. The user's
 phone is upgrading; user explicitly requested continuing without phone tests.
 Do not add a real API key or make a real API call until the fake-provider phone
 checks below pass. No ESP32 needed; the old board's reassignment/backup is separate.

@@ -169,6 +169,13 @@ allocations. Log counters/enum failure causes,not names,answers or packet dumps.
 
 ## N2 sequence and acceptance gates
 
+N2-A implements ASCII DNS name matching with case folding and a single optional
+trailing dot. International names must be supplied in ASCII A-label form. The
+matcher treats those labels literally and leaves IDNA conversion to the input
+layer. The simulator uses synthetic request handles and an injected sequence of
+virtual time advances. Packet parsing, resolver transport, consent and actual
+interface cleanup remain for the later stages.
+
 1. **N2-A software foundation:**pure explicit-rule policy,scope/state model and
    simulated resolver/engine failures. No real routes or VPN activation. Prove
    default no-rule behavior,allowlist precedence,normalization,malformed inputs,

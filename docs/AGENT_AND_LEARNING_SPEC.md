@@ -1,5 +1,14 @@
 # Agent harness, tools, and learning
 
+A6 implementation (2026-11-18): radio/posture evidence now reaches an explanation-only
+workflow with offline templates and saved audit steps. No Investigator/Challenger/
+Planner LLM provider is deployed. Template audit stages are deterministic, not model
+reasoning or independent corroboration. See ADR-20 and current implementation status.
+
+2026-11-18 plan (ADR-22/23): build the Explainer role first (M5); Investigator/Challenger/
+Planner below are deferred until the Explainer is verified and shown insufficient. Action
+types come from the tiered catalog in ACTIONS_AND_AGENT_PLAN.md §3.
+
 ## Roles
 Full agent roster (detectors, LLM roles, policy gate, approval companion): ARCHITECTURE.md §4. This section covers the LLM investigation roles.
 

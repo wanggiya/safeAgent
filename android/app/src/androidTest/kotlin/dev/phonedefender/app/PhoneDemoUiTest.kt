@@ -16,6 +16,69 @@ import org.junit.runner.RunWith
 class PhoneDemoUiTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun simulatedStreamQualityIsVisibleWithoutClaimingAnAttack() {
+        org.junit.Assume.assumeFalse(dev.phonedefender.app.sensor.SensorStatusStore.state.value.running)
+        waitUntilReady()
+        val original = dev.phonedefender.app.sensor.SensorStatusStore.state.value
+        try {
+            val telemetry = dev.phonedefender.core.radio.SensorTelemetrySnapshot(samples = 1, sequenceGaps = 2)
+            val quality = dev.phonedefender.core.radio.assessStreamQuality(telemetry, 1, dev.phonedefender.core.radio.SensorByteSnapshot())
+            dev.phonedefender.app.sensor.SensorStatusStore.update { it.copy(
+                message = "SIMULATION - stream-quality fixture", events = 1, rejected = 1,
+                telemetry = telemetry, quality = quality, findings = 0) }
+            scrollTo(hasText("SIMULATION - stream-quality fixture")).assertIsDisplayed()
+            scrollTo(hasTestTag("sensor-quality")).assertTextContains("DEGRADED", substring = true)
+            org.junit.Assert.assertEquals(0L, dev.phonedefender.app.sensor.SensorStatusStore.state.value.findings)
+        } finally { dev.phonedefender.app.sensor.SensorStatusStore.update { original } }
+    }
+
+    @Test fun phonePostureEntryOpensAndReturnsWithoutStartingSimulation() {
+        waitUntilReady()
+        scrollTo(hasTestTag("open-posture")).performClick()
+        compose.onNodeWithTag("posture-run").assertIsDisplayed()
+        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithTag("open-posture").assertIsDisplayed()
+    }
+
+    @Test fun liveSensorWithoutBoardStaysOfflineAndSeparateFromSimulation() {
+        org.junit.Assume.assumeTrue(dev.phonedefender.app.sensor.SensorUsb.devices(compose.activity).isEmpty())
+        org.junit.Assume.assumeFalse(dev.phonedefender.app.sensor.SensorStatusStore.state.value.running)
+        waitUntilReady()
+        scrollTo(hasTestTag("live-sensor")).assertIsDisplayed()
+        scrollTo(hasText("Connect sensor")).performClick()
+        scrollTo(hasTestTag("sensor-status")).assertTextContains("Sensor offline", substring = true)
+        scrollTo(hasTestTag("sensor-recoveries")).assertTextContains("Successful reconnects:", substring = true)
+        val report = dev.phonedefender.app.sensor.SensorStatusStore.report()
+        org.junit.Assert.assertTrue(report.contains("diagnostics v7"))
+        org.junit.Assert.assertTrue(report.contains("Session data quality="))
+        org.junit.Assert.assertTrue(report.contains("SerialAPI bytes="))
+        org.junit.Assert.assertTrue(report.contains("Recent syntax shapes"))
+        org.junit.Assert.assertTrue(report.contains("Receive strategy=select"))
+        org.junit.Assert.assertTrue(report.contains("USB read strategy=queued UsbRequest (experimental)"))
+        org.junit.Assert.assertTrue(report.contains("successful recoveries="))
+        org.junit.Assert.assertTrue(report.contains("Rejections by category="))
+        org.junit.Assert.assertTrue(report.contains("Validation failures="))
+        org.junit.Assert.assertTrue(report.contains("Findings by type="))
+        org.junit.Assert.assertTrue(report.contains("Numeric telemetry for current/last connection"))
+        org.junit.Assert.assertTrue(report.contains("Recent numeric finding evidence"))
+        scrollTo(hasText("Copy connection report")).performClick()
+        compose.waitUntil(5000) {
+            kotlinx.coroutines.runBlocking {
+                dev.phonedefender.app.sensor.SensorReportStore(compose.activity).read()?.contains("diagnostics v7") == true
+            }
+        }
+        scrollTo(hasText("Connection tools")).performClick()
+        scrollTo(hasText("Copy saved report")).performClick()
+        compose.waitUntil(5000) {
+            var copied = false
+            compose.activityRule.scenario.onActivity { activity ->
+                val clipboard = activity.getSystemService(android.content.ClipboardManager::class.java)
+                copied = clipboard.primaryClip?.getItemAt(0)?.text?.startsWith("SAVED SNAPSHOT") == true
+            }
+            copied
+        }
+    }
+
     @Before fun requireUnlockedPhoneAndKeepActivityAwake() {
         compose.activityRule.scenario.onActivity { activity ->
             val keyguard = activity.getSystemService(KeyguardManager::class.java)

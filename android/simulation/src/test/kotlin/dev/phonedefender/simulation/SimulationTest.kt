@@ -150,6 +150,7 @@ class SimulationTest {
             override suspend fun respond(role: Role, context: InvestigationContext): String {
                 calls += role
                 return when (role) {
+                    Role.EXPLAINER -> error("Explainer is not part of the simulation investigation")
                     Role.INVESTIGATOR -> "hypothesis"
                     Role.CHALLENGER -> {
                         assertEquals("hypothesis", context.hypothesis)
@@ -164,7 +165,7 @@ class SimulationTest {
             }
         }
         assertEquals(IncidentState.CLOSED_NO_ACTION, runner(model).run(context, policy).state)
-        assertEquals(Role.entries.toList(), calls)
+        assertEquals(listOf(Role.INVESTIGATOR, Role.CHALLENGER, Role.PLANNER), calls)
     }
 
     @Test fun recoveryTimeoutAndCancellationKeepDurableIntent() = runTest {

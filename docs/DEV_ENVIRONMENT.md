@@ -27,6 +27,12 @@ working Gradle build are already on Windows.
    ever hurts, move only Python/model experiments into `~/` — keep the Android project on Windows.
 4. Secrets (API keys) go in environment variables or Android Keystore, never in files in the repo.
 
+For this project, explicitly select the quieter `Ubuntu` distro with
+`wsl -d Ubuntu --exec bash -lc '...'`; leave `Ubuntu-24.04` and its other running
+work untouched. The existing .venv-wsl was verified in Ubuntu on 2026-11-16.
+Do not reuse that environment from another distro; create a separate environment
+if deliberately migrating. No default-distro change is needed.
+
 ## One-time setup checklist
 Windows: Git, JDK 17 or 21, Android Studio (SDK 36 + build-tools 35 already installed), VS Code +
 PlatformIO IDE extension, Python 3.12 (`py`), USB driver if the board's UART port needs CH343 (native

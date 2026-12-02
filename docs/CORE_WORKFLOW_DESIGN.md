@@ -1,5 +1,16 @@
 # Development milestones and implementation plan
 
+A6 update (2026-11-18): findings now have a separate template-based explanation
+path using the existing workflow store. This does not deploy the planned model
+roles or connect a live network enforcer. See ADR-20 and implementation status;
+the historical baseline below predates this integration.
+
+Historical design baseline follows. Its original "no application or firmware"
+statement describes 2026-11-05,not current implementation. See TASKS.md and
+status/IMPLEMENTATION_STATUS.md for verified progress. At 2026-11-17 the workflow
+has executable simulation; real sensor/posture investigation integration and model
+providers remain pending. Do not present the designed agent roles as deployed LLMs.
+
 Status: proposed implementation plan, 2026-11-05. No application or firmware exists yet. This plan expanded archive/v0-planning-pack/FIRST_CODING_TASK.md (T-numbers refer to archive/v0-planning-pack/TODO.md). It is the detailed design of the Kotlin policy/investigation core; the overall schedule is now ROADMAP.md and current work is TASKS.md.
 
 ## Goal and sequence

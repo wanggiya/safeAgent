@@ -27,15 +27,17 @@ data class Destination(val ip: String, val port: Int, val transport: Transport) 
 }
 
 @Serializable enum class EvidenceKind { METADATA, ENABLED_RULE_MATCH, ENDPOINT_ARRIVAL, REQUEST_ATTEMPT }
+@Serializable enum class ObservationOrigin { NETWORK, RADIO, POSTURE }
 @Serializable
 data class Observation(
     val id: String,
     val incidentId: String,
     val mode: Mode,
     val atMillis: Long,
-    val destination: Destination,
+    val destination: Destination?,
     val kind: EvidenceKind,
-    val detail: String
+    val detail: String,
+    val origin: ObservationOrigin = ObservationOrigin.NETWORK
 )
 @Serializable
 data class Proposal(
@@ -120,7 +122,7 @@ sealed interface EnforcementStatus {
     data class Applied(val receipt: ActionReceipt, val digest: String, val active: Boolean) : EnforcementStatus
 }
 interface Verifier { suspend fun check(receipt: ActionReceipt): Verification }
-enum class Role { INVESTIGATOR, CHALLENGER, PLANNER }
+enum class Role { INVESTIGATOR, CHALLENGER, PLANNER, EXPLAINER }
 @Serializable
 data class InvestigationContext(
     val incidentId: String,

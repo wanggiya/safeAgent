@@ -97,6 +97,7 @@ class FakeModelProvider(
     private val malformed: Boolean = false
 ) : ModelProvider {
     override suspend fun respond(role: Role, context: InvestigationContext): String = when (role) {
+        Role.EXPLAINER -> "{\"explanation\":\"Simulation template; no security verdict.\"}"
         Role.INVESTIGATOR -> "Fixture evidence matches an enabled test rule; no malware claim."
         Role.CHALLENGER -> "Periodic traffic can be benign. Require the enabled rule evidence."
         Role.PLANNER -> if (malformed) "{invalid}" else proposal?.let(ProposalDecoder::encode) ?: ""

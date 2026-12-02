@@ -1,5 +1,15 @@
 # Phone Defender implementation
 
+Current status: [implementation log](../docs/status/IMPLEMENTATION_STATUS.md).
+M5 software links a template-first optional Explainer to radio/posture finding
+screens, with M4 privacy/budgets and encrypted personal API setup. INTERNET is
+present for explicit consented HTTPS requests; no real key/API test has run.
+Phone validation is deferred during the user's upgrade; see the
+[M5 software report](../docs/status/M5_EXPLAINER_SOFTWARE_2026-11-30.md).
+The [cloud provider module](cloud/README.md) JVM tests use a synthetic loopback
+fake server. The original skeleton/checkpoint description
+below is historical; it does not describe today's USB/posture/findings capabilities.
+
 This checkpoint implements the durable workflow/recovery slice of ../docs/CORE_WORKFLOW_DESIGN.md. It provides a Kotlin core, disk-backed JVM validation, an executable simulator, an Android Room adapter, and a Compose source skeleton. It does not provide live phone protection.
 
 ## Run JVM checks and the simulation
@@ -8,13 +18,13 @@ Use JDK 17 or 21. The wrapper pins Gradle 8.13 with its official distribution SH
 
 Windows PowerShell, from this directory:
 
-    .\gradlew.bat :core:test :simulation:test
+    .\gradlew.bat :core:test :simulation:test :cloud:test
     .\gradlew.bat :simulation:run
     .\gradlew.bat :simulation:run --args=--recovery
 
 Linux/macOS:
 
-    sh ./gradlew :core:test :simulation:test
+    sh ./gradlew :core:test :simulation:test :cloud:test
     sh ./gradlew :simulation:run
 
 The build produces HTML test reports in core/build/reports/tests/test/ and simulation/build/reports/tests/test/. The simulator prints a SIMULATION banner, the investigation timeline, verification outcome and availability after expiry. It makes no network connections; Gradle itself downloads build dependencies.
@@ -33,6 +43,7 @@ The phone demo now has scenario selection, results, timeline details and saved h
 
 - core: typed domain values, literal destination normalization, strict proposal JSON, deterministic policy decisions and three-role workflow.
 - simulation: fake provider, monotonic clock, exact-rule enforcer, synthetic request client, separate endpoint ledger and verifier.
+- cloud: dormant explanation-only provider, bounded HTTPS transport and synthetic fake-server checks; no UI wiring until M4/M5.
 - app: permanent simulation banner and a timeline rendered from actual simulator results.
 - Tests: rejected actions never reach enforcement; evidence scope; approval binding; timeouts; concurrent duplicate investigation; expiry; rollback; malformed output; prompt-injection metadata; reproducibility.
 

@@ -16,6 +16,10 @@ lab/results/
 artifacts/
 *.zip
 
+# Private hardware reference photos
+/IMG20261128233239.jpg
+/Screenshot 2026-11-28 233300.jpg
+
 # Python host tool
 .venv*/
 __pycache__/

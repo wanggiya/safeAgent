@@ -15,7 +15,14 @@ import kotlinx.coroutines.launch
 
 class DefenderApplication : Application() {
     private val database by lazy { WorkflowDatabase.open(this, "phone-demo.db") }
-    val demo by lazy { PhoneDemoSession(RoomWorkflowStore(database)) }
+    private val workflowStore by lazy { RoomWorkflowStore(database) }
+    val demo by lazy { PhoneDemoSession(workflowStore) }
+    val findings by lazy { dev.phonedefender.app.investigation.FindingWorkflow(workflowStore) }
+    val radioHistory by lazy { dev.phonedefender.storage.RoomRadioHistory(database) }
+    override fun onCreate() {
+        super.onCreate()
+        dev.phonedefender.app.findings.RadioFindings.attach(this)
+    }
 }
 
 data class PhoneUiState(

@@ -1,6 +1,12 @@
 ﻿package dev.phonedefender.app
 
 import android.os.Bundle
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import dev.phonedefender.app.posture.PostureActivity
+import androidx.core.content.ContextCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -27,6 +33,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.phonedefender.core.*
 import dev.phonedefender.simulation.*
+import dev.phonedefender.app.sensor.*
 
 private val Forest = Color(0xFF174D40)
 private val Ink = Color(0xFF172F29)
@@ -36,8 +43,18 @@ private val Lime = Color(0xFFD9F3B4)
 private val Amber = Color(0xFF785500)
 
 class MainActivity : ComponentActivity() {
+    private val usbPermission = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action != SensorUsb.PERMISSION) return
+            val manager = getSystemService(android.hardware.usb.UsbManager::class.java)
+            if (SensorUsb.devices(this@MainActivity).singleOrNull()?.let { manager.hasPermission(it) } == true) {
+                SensorUsb.connect(this@MainActivity)
+            } else SensorStatusStore.transition("USB permission denied — tap Connect to retry", SensorStatusStore.state.value.running)
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ContextCompat.registerReceiver(this, usbPermission, IntentFilter(SensorUsb.PERMISSION), ContextCompat.RECEIVER_NOT_EXPORTED)
         val model = ViewModelProvider(this)[PhoneDemoViewModel::class.java]
         setContent {
             MaterialTheme(colorScheme = lightColorScheme(
@@ -45,10 +62,11 @@ class MainActivity : ComponentActivity() {
                 background = Paper, surface = Color.White, onSurface = Ink
             )) {
                 val state by model.state.collectAsStateWithLifecycle()
-                PhoneDemo(state, model::run, model::open, model::close, model::refresh)
+                PhoneDemo(state, model::run, model::open, model::close, model::refresh) { SensorUsb.connect(this) }
             }
         }
     }
+    override fun onDestroy() { unregisterReceiver(usbPermission); super.onDestroy() }
 }
 
 @Composable
@@ -57,7 +75,8 @@ private fun PhoneDemo(
     run: (PhoneScenario) -> Unit,
     open: (String) -> Unit,
     close: () -> Unit,
-    retry: () -> Unit
+    retry: () -> Unit,
+    connectSensor: () -> Unit
 ) {
     var history by rememberSaveable { mutableStateOf(false) }
     var scenarioName by rememberSaveable { mutableStateOf(PhoneScenario.BLOCK.name) }
@@ -116,6 +135,37 @@ private fun PhoneDemo(
                     Text(state.error)
                     OutlinedButton(onClick = retry, enabled = !state.running && !state.loading) { Text("Retry") }
                 }
+            }
+            if (!history && record == null) item { SensorPanel(connectSensor) }
+            if (!history && record == null) item {
+                SectionCard {
+                    Text("Radio findings", style = MaterialTheme.typography.titleMedium)
+                    Text("Live heuristic observations, evidence and offline explanations. Examples are labelled simulation.")
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    Button(onClick = { context.startActivity(Intent(context, dev.phonedefender.app.findings.RadioFindingsActivity::class.java)) },
+                        modifier = Modifier.testTag("open-radio-findings")) { Text("Open radio findings") }
+                }
+            }
+            if (!history && record == null) item {
+                SectionCard {
+                    Text("Phone security checks", style = MaterialTheme.typography.titleMedium)
+                    Text("Read-only checks for lock, updates, powerful app access and network configuration.")
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    Button(onClick = { context.startActivity(Intent(context, PostureActivity::class.java)) },
+                        modifier = Modifier.testTag("open-posture")) { Text("Open phone checks") }
+                }
+            }
+            item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                Button(onClick = { context.startActivity(Intent(context,
+                    dev.phonedefender.app.investigation.InvestigationsActivity::class.java)) },
+                    modifier = Modifier.testTag("open-investigations")) { Text("Finding investigations") }
+            }
+            if (!history && record == null) item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                OutlinedButton(onClick = { context.startActivity(Intent(context,
+                    dev.phonedefender.app.models.ModelPrivacyActivity::class.java)) },
+                    modifier = Modifier.testTag("open-model-privacy")) { Text("AI privacy & budget") }
             }
             if (state.loading || state.running) item {
                 SectionCard {

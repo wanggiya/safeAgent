@@ -1,6 +1,6 @@
 from __future__ import annotations
 from .events import Event, Finding, Action
-from .rules import default_rules
+from .rules import RadioRules
 from .sanitize import clean
 from .llm.router import LLMRouter
 
@@ -22,9 +22,10 @@ POLICY = {  # allowlist: finding.kind -> actions. LLM can never add to this.
 
 class SensorAgent:
     def __init__(self, rules=None):
-        self.rules = rules or default_rules()
+        self.detectors = RadioRules(rules)
+        self.rules = self.detectors.rules
     def handle(self, e: Event) -> list[Finding]:
-        return [f for r in self.rules if (f := r.feed(e))]
+        return self.detectors.feed(e)
 
 class TriageAgent:
     def __init__(self, router: LLMRouter | None, share_details: bool = False):
@@ -46,6 +47,12 @@ class PolicyAgent:
 class Orchestrator:
     def __init__(self, router: LLMRouter | None = None):
         self.sensor, self.triage, self.policy = SensorAgent(), TriageAgent(router), PolicyAgent()
+    def handle_line(self, line: str) -> list[dict]:
+        event = Event.from_json(line)
+        if event is None:
+            self.sensor.detectors.reset()
+            return []
+        return self.handle(event)
     def handle(self, e: Event) -> list[dict]:
         out = []
         for f in self.sensor.handle(e):

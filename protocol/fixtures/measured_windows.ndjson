@@ -1,0 +1,4 @@
+{"v":1,"ts":1000,"src":"sim","type":"deauth_rate","data":{"ch":6,"per_s":10,"measurement":{"window_ms":1000,"count":10,"deauth_count":6,"disassoc_count":4}},"seq":0}
+{"v":1,"ts":4000,"src":"sim","type":"deauth_rate","data":{"ch":6,"per_s":10,"measurement":{"window_ms":3000,"count":30,"deauth_count":18,"disassoc_count":12}},"seq":1}
+{"v":1,"ts":6000,"src":"sim","type":"deauth_rate","data":{"ch":6,"per_s":10,"measurement":{"window_ms":2000,"count":20,"deauth_count":12,"disassoc_count":8}},"seq":2}
+{"v":1,"ts":7000,"src":"sim","type":"beacon_rate","data":{"ch":6,"per_s":200,"measurement":{"window_ms":2000,"count":400}},"seq":3}

@@ -1,5 +1,11 @@
 # Validation and acceptance plan
 
+N1 adds planned DNS-specific gates under NETWORK_GUARD_PLAN.md:UDP/TCP fallback,
+IPv4/IPv6 scope and ordinary-traffic controls,Private DNS/DoH/direct-IP bypass,
+consent/revoke/other VPN,network changes,native stop stalls and bounded state.
+No gate was run in N1. Keep DNS refusal distinct from V02 exact-destination
+enforcement;V02/V07/V09/V13 full live containment gates remain open.
+
 ## Independent ground truth
 Use an owned test server, separate scenario controller, and test client. Controller records scenario ID, intended condition, start/end timestamps, and benign/suspicious label outside agent-visible context. Server records requests/bytes independently. The phone records observations and enforcement receipts. Correlate using request IDs and clock offsets; use local monotonic durations for latency. A defender screenshot alone is not proof of blocking.
 
